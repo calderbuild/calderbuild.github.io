@@ -1,17 +1,17 @@
 # calderbuild.github.io
-# Minimal Jekyll Configuration
+# Jekyll Configuration
 
 title: "Calder"
-description: "I build AI agents that make decisions for groups of people and show their reasoning. MeetSpot, QualityAgent (IEEE IRAI 2026), and 19 hackathon builds."
+description: "Lin Luo (Calder) builds AI agents with deterministic guardrails and runs preregistered evaluations to test whether model claims hold up."
 url: "https://calderbuild.github.io"
 baseurl: ""
 author: "Calder"
-tagline: "AI agent engineer"
+tagline: "AI agent & evaluation engineer"
 email: johnrobertdestiny@gmail.com
 
 # SEO
 logo: /img/og-image.png
-keywords: "AI agents, multi-agent systems, agent harness, group decision making, MeetSpot, hackathon"
+keywords: "AI agents, empirical AI evaluation, multi-agent systems, guardrails, MeetSpot, QualityAgent, IEEE IRAI 2026"
 
 # Build
 markdown: kramdown
@@ -42,7 +42,8 @@ social:
   links:
     - https://github.com/calderbuild
     - https://x.com/CalderBuild
-    - https://www.linkedin.com/in/lin-luo-58851b421/
+    - https://www.linkedin.com/in/lin-luo-2bb268454/
+    - https://t.me/CalderBuild
 github_username: calderbuild
 twitter_username: CalderBuild
 
@@ -56,23 +57,23 @@ defaults:
 # Analytics
 ga_track_id: G-DNFKJG8R74
 
-# Sidebar
+# Profile
 avatar: https://github.com/calderbuild.png
 
 # Links
 links:
   - title: "GitHub"
+    icon: "github"
     url: "https://github.com/calderbuild"
   - title: "X"
+    icon: "x"
     url: "https://x.com/CalderBuild"
   - title: "LinkedIn"
-    url: "https://www.linkedin.com/in/lin-luo-58851b421/"
+    icon: "linkedin"
+    url: "https://www.linkedin.com/in/lin-luo-2bb268454/"
   - title: "Telegram"
+    icon: "telegram"
     url: "https://t.me/CalderBuild"
-  - title: "CSDN"
-    url: "https://blog.csdn.net/Soulrobert520"
-  - title: "Juejin"
-    url: "https://juejin.cn/user/2637056597039172"
 
 # Exclude
 exclude:
@@ -85,6 +86,13 @@ exclude:
   - AGENTS.md
   - calderprofile.md
   - docs
+  - todo.md
+  - .ruby-version
+  - .claude
+  - .playwright-mcp
+  - homepage-full.png
+  - skills.png
+  - "skills copy.png"
   - "*.sh"
   - vendor
   - .git

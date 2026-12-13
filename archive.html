@@ -1,12 +1,13 @@
 ---
 layout: default
 title: Archive
-description: "Every post by Calder, by year."
+description: "Empirical evaluation notes and systems write-ups by Lin Luo (Calder), listed by year."
 permalink: /archive/
 ---
 
 <header class="page-header container container-narrow">
   <h1 class="page-title">Archive</h1>
+  <p class="page-description">Every published evaluation note and systems write-up, listed chronologically. Browse by <a href="{{ '/tags/' | relative_url }}">topic</a> or return to <a href="{{ '/blog/' | relative_url }}">Writing</a>.</p>
 </header>
 
 <div class="container container-narrow page-body">
@@ -16,9 +17,14 @@ permalink: /archive/
   <h2 class="section-title section-head">{{ year.name }}</h2>
   <ul class="post-list">
     {% for post in year.items %}
+    {% assign words = post.content | number_of_words %}
+    {% assign mins = words | divided_by: 220 | plus: 1 %}
     <li>
-      <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
-      <div><a href="{{ post.url | relative_url }}">{{ post.title }}</a></div>
+      <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}<span class="post-readtime">{{ mins }} min read</span></time>
+      <div>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+      </div>
     </li>
     {% endfor %}
   </ul>

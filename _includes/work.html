@@ -1,20 +1,82 @@
 <ul class="work">
   {% for p in include.projects %}
-  <li class="work-row">
-    <h3 class="work-name">{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
-    <div>
+  {%- assign cat_key = p.category | default: 'systems' -%}
+  {%- assign item_url = nil -%}
+  {%- assign item_external = false -%}
+  {%- if p.url -%}
+    {%- if p.url contains '://' -%}
+      {%- assign item_url = p.url -%}
+      {%- assign item_external = true -%}
+    {%- else -%}
+      {%- assign item_url = p.url | relative_url -%}
+    {%- endif -%}
+  {%- elsif p.writeup -%}
+    {%- assign item_url = p.writeup | relative_url -%}
+  {%- endif -%}
+  <li class="work-row" data-category="{{ cat_key }}">
+    <div class="work-head">
+      <h3 class="work-name">
+        {%- if item_url -%}
+        <a href="{{ item_url }}"{% if item_external %} rel="noopener"{% endif %}>{{ p.name }}</a>
+        {%- else -%}
+        {{ p.name }}
+        {%- endif -%}
+      </h3>
+      {% if p.category_label or p.category %}
+      <span class="work-cat work-cat--{{ cat_key }}">{{ p.category_label | default: p.category }}</span>
+      {% endif %}
+    </div>
+    <div class="work-body">
       <p class="work-problem">{{ p.problem }}</p>
       <p class="work-what">{{ p.what }}</p>
-      <p class="work-tech mono">{{ p.tech | join: " / " }}</p>
+      {% if p.tech.size > 0 %}
+      <ul class="work-tech-list" aria-label="Technologies">
+        {% for t in p.tech %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+      {% endif %}
     </div>
     <div class="work-proof">
-      {% if p.stars %}<p class="mono"><b>{{ p.stars }}</b> stars</p>{% endif %}
-      {% if p.proof %}<p>{{ p.proof }}</p>{% endif %}
-      <p class="work-links">
-        {% if p.url %}<a href="{{ p.url }}">Code</a>{% endif %}
-        {% if p.demo %}<a href="{{ p.demo }}">Live demo</a>{% endif %}
-        {% unless p.url %}<span class="muted">Code not public</span>{% endunless %}
+      {% if p.stars %}
+      <p class="work-stars mono">
+        {% include icon.html name="star" size=14 %}
+        <span><b>{{ p.stars }}</b> stars</span>
       </p>
+      {% endif %}
+      {% if p.proof %}
+      <p class="work-evidence">
+        {% include icon.html name="award" size=14 %}
+        <span>{{ p.proof }}</span>
+      </p>
+      {% endif %}
+      <div class="work-links">
+        {% if p.url %}
+          {%- assign url_href = p.url -%}
+          {%- assign url_ext = false -%}
+          {%- if p.url contains '://' -%}
+            {%- assign url_ext = true -%}
+          {%- else -%}
+            {%- assign url_href = p.url | relative_url -%}
+          {%- endif -%}
+          {%- assign url_icon = 'code' -%}
+          {%- if p.url contains 'github.com' -%}
+            {%- assign url_icon = 'github' -%}
+          {%- elsif p.url contains '/blog/' -%}
+            {%- assign url_icon = 'book' -%}
+          {%- elsif url_ext -%}
+            {%- assign url_icon = 'arrow-up-right' -%}
+          {%- endif -%}
+          <a href="{{ url_href }}"{% if url_ext %} rel="noopener"{% endif %}>{% include icon.html name=url_icon size=14 %}<span>{{ p.link_label | default: "Code" }}</span></a>
+        {% endif %}
+        {% if p.demo %}
+          <a href="{{ p.demo }}" rel="noopener">{% include icon.html name="arrow-up-right" size=14 %}<span>Live demo</span></a>
+        {% endif %}
+        {% if p.writeup and p.writeup != p.url %}
+          <a href="{{ p.writeup | relative_url }}">{% include icon.html name="book" size=14 %}<span>Write-up</span></a>
+        {% endif %}
+        {% unless p.url or p.writeup %}
+          <span class="muted work-private">Code not public</span>
+        {% endunless %}
+      </div>
     </div>
   </li>
   {% endfor %}

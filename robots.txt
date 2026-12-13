@@ -1,5 +1,29 @@
----
----
+# Search and AI retrieval crawler policy for https://calderbuild.github.io/
+# Machine-readable site directory: https://calderbuild.github.io/llms.txt
+# Complete factual reference: https://calderbuild.github.io/llms-full.txt
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 User-agent: *
 Allow: /
-Sitemap: {{ site.url }}/sitemap.xml
+
+Sitemap: https://calderbuild.github.io/sitemap.xml

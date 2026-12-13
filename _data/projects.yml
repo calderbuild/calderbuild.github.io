@@ -1,91 +1,138 @@
-# Stars refreshed 2026-10-02 from `gh repo list calderbuild`.
-# featured: shown on the homepage, in this order.
-
-- name: MeetSpot
-  problem: "A group cannot agree where to meet."
-  what: "Picks a meeting point that is fair to everyone and explains why each venue ranked where it did. It measures fairness in real commute time instead of straight-line distance."
-  proof: "2nd Prize, Soul App Agent Hackathon Final"
-  stars: 535
-  tech: [FastAPI, React, Maps APIs]
-  url: https://github.com/calderbuild/MeetSpot
-  demo: https://meetspot-irq2.onrender.com/
-  featured: true
+# Stars verified 2026-12-13 from `gh repo list calderbuild --source` (76 original public repos, 1,369 total stars).
+# featured: shown on the homepage under Selected work, in this order.
+# category: research | systems | tools (used by /projects/ filter bar).
 
 - name: QualityAgent
-  problem: "Every factory defect has to end up as ISO 9001 paperwork."
-  what: "Three agents turn a defect image into CAPA and PFMEA documents that follow ISO 9001, with a human supervising the output."
-  proof: "First-author paper, IEEE IRAI 2026. IEEE IES SYPA Travel Award."
-  tech: [Multi-Agent, Vision LLMs, ISO 9001]
+  category: research
+  category_label: "Empirical Research"
+  problem: "Factory defect inspections must end up as ISO 9001 CAPA and AIAG-VDA PFMEA paperwork."
+  what: "Three LangGraph agents backed by a 219-entry standards knowledge base convert defect images into compliance reports. Paired ablations on MVTec AD (N=29) showed RAG was the sole statistically significant driver (Cliff's delta = 0.31, p = 0.005), and deterministic lookup fixed a 66% LLM table error rate to 100%."
+  proof: "First-author paper, IEEE IRAI 2026 (Melbourne). IEEE IES SYPA Travel Award & GenAI Challenge Global Finalist (575 teams)."
+  tech: [LangGraph, RAG, Deterministic Verification, Evaluation]
+  writeup: /blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/
+  featured: true
+
+- name: "Who Speaks for Whom?"
+  category: research
+  category_label: "Preregistered Study"
+  problem: "In group chats, people regularly state needs on behalf of another attendee."
+  what: "Preregistered pilot (seed=41, 30 chats per model) testing on-behalf constraint recall. On deepseek-v4-pro, self-stated recall held at 67/68 (98.5%) while relayed recall fell to 44/90 (48.9%, Fisher's exact p ~ 0); rewording one boundary sentence lifted 10-chat relayed recall from 22/34 to 32/34."
+  proof: "Independent preregistered empirical pilot (2026)."
+  tech: [Preregistered Evals, Prompt Sensitivity, Multi-Party LLMs]
+  url: /blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/
+  link_label: "Read study"
+  featured: true
+
+- name: MeetSpot
+  category: systems
+  category_label: "Open-Source Agent"
+  problem: "A group cannot agree on a fair place to meet."
+  what: "Pairs geometric center optimization with LLM constraint parsing to pick a fair venue and explain each candidate's ranking. Group-mediation edge cases here led directly to the Who Speaks for Whom? study."
+  proof: "2nd Prize, Soul App Agent Hackathon Final"
+  stars: 542
+  tech: [FastAPI, Geometry, Maps APIs]
+  url: https://github.com/calderbuild/MeetSpot
+  demo: https://meetspot-irq2.onrender.com/
+  writeup: /blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/
   featured: true
 
 - name: VibeDoc
-  problem: "A rough product idea is not something you can build from."
-  what: "Turns the idea into a PRD, architecture diagrams, and AI coding prompts in a few minutes."
+  category: systems
+  category_label: "Open-Source Agent"
+  problem: "A rough product idea is too vague to build from directly."
+  what: "Turns an early product concept into a PRD, system architecture diagrams, and executable coding prompts in a few minutes."
   proof: "Best Topic Award, OpenManus Hackathon"
   stars: 375
-  tech: [Gradio, Qwen, Prompt Engineering]
+  tech: [Gradio, Qwen, Structured Prompts]
   url: https://github.com/calderbuild/VibeDoc
   featured: true
 
 - name: WeFinance
-  problem: "Bill photos hold financial data nobody types in."
-  what: "Reads bill images with a vision LLM and turns them into spending insights."
+  category: systems
+  category_label: "Open-Source Agent"
+  problem: "Bill photos hold financial records nobody types in by hand."
+  what: "Extracts structured line items from bill images with a vision LLM (90%+ extraction accuracy) and converts them into personal spending summaries."
   proof: "Excellence Award, 12th Nvidia Sky Hackathon"
-  stars: 129
+  stars: 130
   tech: [Vision LLMs, Python]
   url: https://github.com/calderbuild/WeFinance
   featured: true
 
-- name: agentcut
-  problem: "Making a short video takes six different jobs."
-  what: "Six agents split scripting, storyboard, voice, visuals, editing and review, and return a finished video from one prompt."
-  stars: 59
-  tech: [Multi-Agent, Video Generation]
+- name: AgentCut
+  category: systems
+  category_label: "Multi-Agent Pipeline"
+  problem: "Producing a short video from one prompt mixes flaky model calls with strict media assembly."
+  what: "Six-agent pipeline running sequential director and script planning into 3-way parallel visual, voice, and non-blocking music stages assembled with FFmpeg. Backed by FastAPI SSE, JSON retry, and zero-API-cost offline FFmpeg/ffprobe contract tests."
+  stars: 70
+  tech: [Multi-Agent, FastAPI SSE, FFmpeg, Contract Tests]
   url: https://github.com/calderbuild/agentcut
   featured: true
 
 - name: SafeReceipt
-  problem: "When an AI agent fails, nobody can prove who was responsible."
-  what: "Gives each agent an on-chain identity and records its actions as receipts anyone can re-verify."
+  category: systems
+  category_label: "Accountability System"
+  problem: "When an AI agent fails, nobody can prove who authorized what."
+  what: "Gives each agent an on-chain identity and records executed actions as verifiable receipts."
   proof: "Contracts deployed on Monad Testnet, public evidence repo"
-  tech: [Solidity, Monad, Agent Identity]
+  tech: [Solidity, Monad, Agent Accountability]
   url: https://github.com/calderbuild/SafeReceipt
-  featured: true
 
-- name: MD_Audit
-  problem: "Markdown docs ship with SEO problems nobody checks."
-  what: "Combines rule-based checks with AI semantic analysis to audit Markdown for SEO."
-  stars: 23
-  tech: [SEO, Python]
-  url: https://github.com/calderbuild/MD_Audit
+- name: BenchScope
+  category: research
+  category_label: "Evaluation Tool"
+  problem: "New AI benchmarks appear faster than anyone can track manually."
+  what: "Collects and organizes newly published AI benchmarks automatically."
+  stars: 6
+  tech: [Evaluation, Automation, Python]
+  url: https://github.com/calderbuild/BenchScope
+
+- name: Gated Telecom Tabletop
+  category: research
+  category_label: "Guardrail Prototype"
+  problem: "Incident-response models invent citations when coordinating across institutions."
+  what: "Multi-institution telecom incident tabletop enforcing a verbatim-quote gate, digital twin state checks, and a hash-chained audit log."
+  proof: "ITU AI for Good Lab Hackathon UAE 2026"
+  tech: [Guardrails, Audit Log, Python]
+  url: https://github.com/calderbuild/gated-telecom-tabletop
 
 - name: Negotiation Arena
-  problem: "Two people want a deal but not the haggling."
-  what: "Two agents negotiate on behalf of their humans, streamed live so both sides can watch the reasoning."
+  category: systems
+  category_label: "Multi-Agent System"
+  problem: "Two people want a deal without endless manual back-and-forth."
+  what: "Two agents negotiate on behalf of their humans, streaming every step live so both sides can inspect the reasoning."
   stars: 10
   tech: [Multi-Agent, Streaming]
   url: https://github.com/calderbuild/negotiation-arena
 
+- name: MD_Audit
+  category: tools
+  category_label: "Engineering Tool"
+  problem: "Markdown docs ship with technical SEO issues nobody catches."
+  what: "Combines deterministic rule checks with LLM review to audit Markdown documentation for technical SEO."
+  stars: 22
+  tech: [SEO, Python]
+  url: https://github.com/calderbuild/MD_Audit
+
 - name: AgentLens
-  problem: "MCP sessions are hard to debug after the fact."
+  category: tools
+  category_label: "Engineering Tool"
+  problem: "MCP sessions are hard to debug once a run ends."
   what: "Records every JSON-RPC message between client and server, then replays the session in a visual debugger."
   tech: [MCP, JSON-RPC]
   url: https://github.com/calderbuild/agentlens
 
 - name: Groundskeeper
-  problem: "Generated SQL looks right until it runs."
-  what: "Writes dbt models from a real DataHub catalog, then proves the SQL is correct before you see it."
-  tech: [dbt, DataHub, Agents]
+  category: tools
+  category_label: "Engineering Tool"
+  problem: "Generated SQL looks right until it runs against real schemas."
+  what: "Writes dbt models from a live DataHub catalog and verifies the SQL before surfacing results."
+  tech: [dbt, DataHub, Verification]
   url: https://github.com/calderbuild/groundskeeper
 
 - name: Quorum
-  problem: "Agent fleets overwrite each other's memory."
-  what: "Serializable, auditable shared memory for agent fleets on CockroachDB."
-  tech: [CockroachDB, AWS, Agents]
+  category: tools
+  category_label: "Engineering Tool"
+  problem: "Concurrent agent fleets overwrite each other's shared state."
+  what: "Serializable, auditable shared memory for agent fleets backed by CockroachDB."
+  tech: [CockroachDB, Multi-Agent]
   url: https://github.com/calderbuild/quorum
-
-- name: BenchScope
-  problem: "New AI benchmarks appear faster than anyone can track."
-  what: "Collects and scores AI benchmarks every day, automatically."
-  tech: [Automation, Python]
-  url: https://github.com/calderbuild/BenchScope

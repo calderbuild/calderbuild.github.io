@@ -1,0 +1,43 @@
+# Lin Luo (Calder)
+
+> Lin Luo (Calder) builds production multi-agent systems with deterministic guardrails and runs preregistered empirical evaluations to test where language model behavior diverges from headline metrics.
+
+Site: https://calderbuild.github.io/
+Updated: 2026-12-13
+Live GitHub totals (verified 2026-12-13): 76 original public repositories, 1,369 total stars.
+
+## Core pages
+
+- [Homepage](https://calderbuild.github.io/): Summary claim, four-claim linked evidence trace, selected projects, and recent empirical writing.
+- [Projects](https://calderbuild.github.io/projects/): Filterable catalog of 14 research prototypes, open-source agents, and engineering tools plus a 22-build hackathon log (5 awarded or published).
+- [Writing](https://calderbuild.github.io/blog/): Empirical AI evaluation notes and systems write-ups where every figure traces to an experiment log, peer-reviewed paper, or public repository.
+- [About](https://calderbuild.github.io/about/): Experience at MindLight Tech Inc. (Auxora) and DeepWisdom, research summaries, competition awards, methods, FAQ, and direct contact.
+
+## Empirical writing
+
+- [Who Speaks for Whom? Measuring On-Behalf Constraint Loss in Group Chats](https://calderbuild.github.io/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/): Preregistered pilot (seed=41, 30 chats per model) showing deepseek-v4-pro kept 67/68 (98.5%) self-stated constraints while dropping to 44/90 (48.9%) on third-party relayed constraints, and recovering from 22/34 to 32/34 on the first 10 chats after a single-sentence prompt edit.
+- [Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone](https://calderbuild.github.io/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/): Three concrete failures from QualityAgent (IEEE IRAI 2026) and production B2B auditing, including fixing a 66% LLM table lookup error rate to 100% with deterministic code, item-level Cohen's kappa = -0.004 collapse under 4-to-5 scale compression, and an 82.5% to 43.8% OCR benchmark-to-invoice drop.
+
+## Selected research & open-source systems
+
+- [QualityAgent](https://calderbuild.github.io/about/#research): First-author IEEE IRAI 2026 paper (Melbourne, with A. Matharaarachchi, La Trobe University); IEEE IES SYPA Travel Award; GenAI Challenge Global Finalist (575 teams).
+- [MeetSpot](https://github.com/calderbuild/MeetSpot): 542 stars; multi-party fair venue selection agent pairing geometric center optimization with LLM constraint parsing (2nd Prize, Soul App Agent Hackathon Final).
+- [VibeDoc](https://github.com/calderbuild/VibeDoc): 375 stars; product concept to PRD, architecture diagram, and coding prompt generator (Best Topic Award, OpenManus Hackathon).
+- [WeFinance](https://github.com/calderbuild/WeFinance): 130 stars; vision LLM bill line-item extraction and spending summaries (Excellence Award, 12th Nvidia Sky Hackathon).
+- [AgentCut](https://github.com/calderbuild/agentcut): 70 stars; six-agent video pipeline with FastAPI SSE, FFmpeg assembly, and zero-API-cost offline FFmpeg/ffprobe contract tests.
+- [MD_Audit](https://github.com/calderbuild/MD_Audit): 22 stars; Markdown technical SEO auditing agent combining deterministic checks and LLM review.
+- [SafeReceipt](https://github.com/calderbuild/SafeReceipt): On-chain agent identity and verifiable action receipts on Monad Testnet.
+
+## Profiles & contact
+
+- Email: johnrobertdestiny@gmail.com
+- GitHub: https://github.com/calderbuild
+- LinkedIn: https://www.linkedin.com/in/lin-luo-2bb268454/
+- X: https://x.com/CalderBuild
+- Telegram: https://t.me/CalderBuild
+
+## Extended reference
+
+- [Complete factual corpus (llms-full.txt)](https://calderbuild.github.io/llms-full.txt): Full machine-readable summary of experience, research protocols, exact numbers, limitations, open-source repositories, and awards.
+- [Atom feed](https://calderbuild.github.io/feed.xml): Updates for published empirical notes.
+- [XML sitemap](https://calderbuild.github.io/sitemap.xml): Canonical URL index.

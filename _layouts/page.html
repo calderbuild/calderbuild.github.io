@@ -10,3 +10,15 @@ layout: default
 <div class="prose container container-narrow">
   {{ content }}
 </div>
+
+{% if page.next_url %}
+  {% include journey.html
+    next_heading=page.next_heading
+    next_title=page.next_title
+    next_desc=page.next_desc
+    next_url=page.next_url
+    next_label=page.next_label
+    alt_url=page.alt_url
+    alt_label=page.alt_label
+  %}
+{% endif %}

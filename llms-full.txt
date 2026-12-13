@@ -1,0 +1,95 @@
+# Lin Luo (Calder) - Complete Factual Reference
+
+Updated: 2026-12-13
+Canonical URL: https://calderbuild.github.io/
+Directory index: https://calderbuild.github.io/llms.txt
+
+## 1. Identity & Focus
+
+Lin Luo (online handle: Calder; legal name for academic and award records: Lin Luo) is an AI agent and empirical evaluation engineer. His work focuses on the boundary between language-model generation and deterministic verification: building multi-party agent systems, inference-time guardrails, and preregistered behavioral evaluations that test where model behavior splits from clean benchmark scores or automated LLM-as-judge rubrics.
+
+Direct contact and verified profiles:
+- Email: johnrobertdestiny@gmail.com
+- Website: https://calderbuild.github.io/
+- Projects: https://calderbuild.github.io/projects/
+- Writing: https://calderbuild.github.io/blog/
+- About: https://calderbuild.github.io/about/
+- GitHub: https://github.com/calderbuild (76 original public repositories, 1,369 total stars as of 2026-12-13)
+- LinkedIn: https://www.linkedin.com/in/lin-luo-2bb268454/
+- X: https://x.com/CalderBuild
+- Telegram: https://t.me/CalderBuild
+
+## 2. Research & Empirical Studies
+
+### QualityAgent (First Author, IEEE IRAI 2026)
+
+- Citation: QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation (first author Lin Luo, with A. Matharaarachchi, La Trobe University).
+- Venue: Peer-reviewed oral presentation at IEEE IRAI 2026 (Melbourne, September 2026; to appear in IEEE Xplore).
+- Write-up: https://calderbuild.github.io/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/
+- Architecture: Three-agent LangGraph pipeline (Vision, Root Cause, Documentation) grounded in a 219-entry standards-aligned synthetic knowledge base, converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA documentation.
+- Paired ablation (MVTec AD, 15 classes, N=29 paired samples): Retrieval (RAG) was the sole statistically significant driver of root-cause accuracy (Cliff's delta = 0.31, p = 0.005). Extra agent turns without standards grounding did not carry the gain.
+- Deterministic lookup audit: Spot checks found the LLM made errors on 66% of fixed AIAG-VDA Action Priority table lookups (a deterministic function of Severity, Occurrence, and Detection). Moving the lookup into deterministic code brought accuracy to 100%.
+- Human review vs. LLM-as-judge calibration: Blind human review (N=20) directionally supported the root-cause system ranking (Full RAG mean 4.9/5 vs. w/o RAG mean 3.7/5). However, 4-to-5 scale compression and stricter human criteria drove internal cross-dimension exact agreement down to Cohen's kappa = -0.004 (root cause 0.419, consistency 0.375, completeness -0.017, actionability -0.154). As a result, LLM-as-judge was downgraded to a screening layer only rather than treated as an independent oracle.
+- Recognition: IEEE IES SYPA Travel Award (August 2026, cited "top scores from the reviewers", featured on the official IEEE IES YouTube channel) and IEEE IES Generative AI Challenge 2026 Global Finalist (Team GenAgent, out of 575 teams from 57 countries).
+
+### Who Speaks for Whom? (Independent Preregistered Empirical Pilot, 2026)
+
+- Write-up: https://calderbuild.github.io/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/
+- Research question: When an LLM extracts constraints from a multi-party group chat, does it drop constraints stated on behalf of another attendee (on-behalf constraints) relative to direct self-statements?
+- Protocol: Preregistered scoring protocol and decision rule written prior to execution (seed=41, 30 templated multi-party group chats per model). Chats contained self-stated constraints, third-party relayed constraints (mobility, step-free access, transit limits, latest return time, travel-time caps, dietary and noise limits), and casual mentions of non-attendees.
+- Baseline results (30 chats per model):
+  - deepseek-v4-pro: self-stated recall 67/68 (98.5%) vs. on-behalf relayed recall 44/90 (48.9%), Fisher's exact p ~ 0.
+  - deepseek-flash: self-stated recall 66/68 (97.1%) vs. on-behalf relayed recall 84/90 (93.3%).
+  - Pooled across both models (60 runs): self-stated recall 133/136 (97.8%) vs. on-behalf relayed recall 128/180 (71.1%).
+- Single-sentence prompt perturbation (first 10 chats on deepseek-v4-pro): Rewording one boundary sentence separating non-attendees from attendees spoken for raised on-behalf recall from 22/34 (64.7%) to 32/34 (94.1%), while self-stated recall stayed 22/22 (100.0%).
+- Error breakdown: Nickname phrasing was not the primary bottleneck (5 of 48 nickname items missed vs. 1 of 42 full-name items on the affected model). The boundary instruction to ignore "other people mentioned" caused deepseek-v4-pro to drop attendee constraints spoken by someone else.
+- Proposed deterministic gate: Maintain an explicit attendee roster and alias table, require the LLM to tag every rostered attendee mention with a cited constraint or explicit none, and run deterministic coverage checks before passing verified constraints to an explicit travel-time fairness solver.
+- Honest limitations: The 30 chats are templated synthetic conversations rather than consented real-world logs; only two DeepSeek models have been tested so far; an earlier MeetSpot re-ranking check used straight-line distance; applying the original decision rule to the 10-chat reworded subset is post hoc; and run-to-run sampling variance has not yet been measured.
+
+## 3. Industry Experience
+
+### MindLight Tech Inc. (Auxora) - AI Engineer / Evaluation & FDE Intern (Apr 2026 to present, remote)
+
+Client identities and contract figures are anonymized.
+
+- Empirical evaluation audits: Audited internal reporting and halted 3 inflated metrics: an AI-generated test set reported as a human golden set, self-grading bias (same model family generating and grading), and an unmeasured 22% upstream transcription error. Measured a local OCR stack dropping from 82.5% on a clean generic benchmark to 43.8% across 660 fields from real business invoices.
+- Badcase evaluation platform: Built a full-stack regression evaluation console enforcing single-variable Model xor Harness isolation, non-zero timeout accounting in denominators, and pre-release gating (184 passing tests).
+- Customer-support safety guard: Designed a 4-layer guardrail (BM25 coverage gate, intent redlines, honesty-reading injection, deterministic numeric provenance against upstream source fields) lifting accuracy from 65% to 100% with 100% safety-escalation recall on 55 golden cases.
+- Production B2B procurement workflows & reliability: Expanded automated order entry from 1 to 12 enterprise procurement platforms without open APIs, replacing pure-LLM matching with a 3-stage deterministic abstention gate that cut daily model calls to 3 to 18 while writing 1,750+ formal ERP drafts (99.0% post-write read-back). Delivered downstream audit and monthly reconciliation workflows across 729 orders and 109 suppliers. Led a 177-table migration to MySQL 8.0 with 5.8 seconds of downtime, zero row diffs, and 96.5% single-table transparent compression. Shipped 4-node self-healing ops checks cutting daily alerts from 18.1 to 6.9.
+- Early SaaS web performance & cost attribution (Apr to Jun 2026): Completed root-domain 301 migration, Tiptap Blog CMS, Google Indexing API submission, and GA4 18-event tracking, bringing auxora.ai/blog Google PageSpeed Insights Desktop scores to Performance 100, Best Practices 100, SEO 100, Accessibility 95 (FCP 0.3s, LCP 0.4s); audited per-onboarding LLM cost (USD 0.53) and plugged 3 unmetered tasks.
+
+### DeepWisdom - AI Agent Algorithm Intern (Oct 2025 to Apr 2026, remote)
+
+- Enterprise SEO / GEO / AEO multi-agent auditing pipeline: Aggregated 7+ heterogeneous data sources (including Google Trends and GDELT), executed 150+ deterministic technical audit checks (meta tags, Schema markup, page structure), and generated repair code, raising target core page SEO scores from 60 to 80.
+- RAG DeepResearch module: Built a multi-source retrieval and sentiment synthesis pipeline producing 2,000 to 3,000 word structured research briefs.
+
+## 4. Open-Source Projects & Tools (GitHub Stats Verified 2026-12-13)
+
+1. MeetSpot (https://github.com/calderbuild/MeetSpot | Live demo: https://meetspot-irq2.onrender.com/) - 542 stars. Multi-party meeting-point agent pairing geometric center optimization with LLM constraint parsing to select fair venues and explain rankings. 2nd Prize, Soul App Agent Hackathon Final.
+2. VibeDoc (https://github.com/calderbuild/VibeDoc) - 375 stars. AI specification agent turning early product concepts into PRDs, system architecture diagrams, and executable coding prompts. Best Topic Award, OpenManus Hackathon.
+3. WeFinance (https://github.com/calderbuild/WeFinance) - 130 stars. Vision LLM bill extraction agent (90%+ extraction accuracy) generating structured line items and spending summaries. Excellence Award, 12th Nvidia Sky Hackathon.
+4. AgentCut (https://github.com/calderbuild/agentcut) - 70 stars. Six-agent AI video production pipeline running sequential director and script planning into 3-way parallel visual, voice, and non-blocking music stages assembled via FFmpeg, backed by FastAPI SSE, JSON retry, and zero-API-cost offline FFmpeg/ffprobe contract tests.
+5. MD_Audit (https://github.com/calderbuild/MD_Audit) - 22 stars. Markdown technical SEO auditing agent combining deterministic checks with LLM review.
+6. Negotiation Arena (https://github.com/calderbuild/negotiation-arena) - 10 stars. Two-agent live-streamed negotiation sandbox where both humans can inspect every move and reasoning trace.
+7. BenchScope (https://github.com/calderbuild/BenchScope) - 6 stars. Automated tracker collecting and organizing newly published AI evaluation benchmarks.
+8. SafeReceipt (https://github.com/calderbuild/SafeReceipt) - On-chain agent identity and verifiable execution receipts deployed on Monad Testnet.
+9. Gated Telecom Tabletop (https://github.com/calderbuild/gated-telecom-tabletop) - Multi-institution telecom incident simulator enforcing a verbatim-quote gate, digital twin checks, and hash-chained audit logs (ITU AI for Good Lab Hackathon UAE 2026).
+10. AgentLens (https://github.com/calderbuild/agentlens) - MCP JSON-RPC session recorder and visual trace debugger.
+11. Groundskeeper (https://github.com/calderbuild/groundskeeper) - Writes dbt models from a live DataHub catalog and verifies SQL before surfacing results.
+12. Quorum (https://github.com/calderbuild/quorum) - Serializable, auditable shared memory for agent fleets backed by CockroachDB.
+
+## 5. Awards & Community
+
+- IEEE IES SYPA Travel Award (August 2026)
+- Global Finalist, IEEE IES Generative AI Challenge 2026 (575 teams from 57 countries)
+- 2nd Prize, Soul App Agent Hackathon Final (MeetSpot)
+- Best Topic Award, OpenManus Hackathon (VibeDoc)
+- Excellence Award, 12th Nvidia Sky Hackathon (WeFinance)
+- Star of Tomorrow Special Award, L'Oreal Hackathon
+- 22 named hackathon and competition builds logged at https://calderbuild.github.io/projects/#hackathons
+- Teaching Assistant at Datawhale and active contributor to WaytoAGI
+
+## 6. Methods & Technical Stack
+
+- Evaluation methods: Preregistered behavioral evaluations, paired ablations, non-parametric statistics (Cliff's delta, Fisher's exact test, Cohen's kappa), LLM-as-judge calibration, single-variable Model xor Harness isolation, and inference-time deterministic guardrails.
+- Engineering stack: Python (FastAPI, LangGraph), TypeScript, React, SQL (MySQL 8.0), FFmpeg, Docker, Linux, Makefile, Git, REST / Webhook APIs.

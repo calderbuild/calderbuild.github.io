@@ -1,43 +1,73 @@
 ---
 layout: default
-description: "I build AI agents that make decisions for groups of people and show their reasoning. MeetSpot, QualityAgent (IEEE IRAI 2026), and 19 hackathon builds."
+description: "Lin Luo (Calder) builds AI agents with deterministic guardrails and runs preregistered evaluations to test whether model claims hold up. IEEE IRAI 2026 first author, MeetSpot (542 stars), 22 hackathon builds."
 ---
 {% assign hackathons = site.data.hackathons %}
 {% assign awarded = hackathons | where_exp: "h", "h.result" %}
+{% assign featured = site.data.projects | where: "featured", true %}
 
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <h1 class="hero-title">I build AI agents that make decisions for groups of people and show their reasoning.</h1>
-      <p class="hero-lede">MeetSpot, for example, tells every person in the group why each venue ranked where it did.</p>
+      <h1 class="hero-title">I build AI agents that show their reasoning, and test whether it holds up.</h1>
+      <p class="hero-lede">Production multi-agent workflows, deterministic guardrails, and preregistered evaluations separating real model behavior from prompt and judge noise.</p>
       <div class="hero-cta">
-        <a href="{{ '/projects/' | relative_url }}" class="btn btn-primary">See the work</a>
-        <a href="mailto:{{ site.email }}" class="btn">Email me</a>
+        <a href="{{ '/projects/' | relative_url }}" class="btn btn-primary"><span>See the work</span> {% include icon.html name="arrow-right" size=15 %}</a>
+        <a href="{{ '/blog/' | relative_url }}" class="btn"><span>Read the notes</span></a>
       </div>
     </div>
 
     <figure class="trace" aria-label="Evidence for the claim on the left">
-      <p class="trace-query">query: <b>what has Calder actually shipped?</b></p>
+      <p class="trace-query">query: <b>what has Lin Luo (Calder) actually shipped?</b></p>
       <ol>
         <li>
           <span class="trace-n">[1]</span>
-          <a href="https://github.com/calderbuild/MeetSpot">MeetSpot: <span class="mark">535 GitHub stars</span>, 2nd Prize at the Soul App Agent Hackathon Final.<span class="trace-src">github.com/calderbuild/MeetSpot</span></a>
+          <a href="{{ '/about/#research' | relative_url }}">QualityAgent: <span class="mark">first-author paper</span> at IEEE IRAI 2026, IEEE IES SYPA Travel Award, and GenAI Challenge Global Finalist (575 teams).<span class="trace-src">/about#research</span></a>
         </li>
         <li>
           <span class="trace-n">[2]</span>
-          <a href="{{ '/about/#research' | relative_url }}">QualityAgent: <span class="mark">first-author paper</span> at IEEE IRAI 2026, plus the IEEE IES SYPA Travel Award.<span class="trace-src">/about#research</span></a>
+          <a href="{{ '/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/' | relative_url }}">Who Speaks for Whom?: <span class="mark">preregistered pilot</span> measuring on-behalf constraint loss (98.5% self-stated vs. 48.9% relayed).<span class="trace-src">/blog/2026/12/12/who-speaks-for-whom</span></a>
         </li>
         <li>
           <span class="trace-n">[3]</span>
-          <a href="{{ '/projects/#hackathons' | relative_url }}"><span class="mark">{{ hackathons.size }} hackathon builds</span>, {{ awarded.size }} of them with a prize or a paper.<span class="trace-src">/projects#hackathons</span></a>
+          <a href="https://github.com/calderbuild" rel="noopener"><span class="mark">1,369 GitHub stars</span> across 76 original repos, led by MeetSpot (542 stars, 2nd Prize at Soul App Finals).<span class="trace-src">github.com/calderbuild</span></a>
         </li>
         <li>
           <span class="trace-n">[4]</span>
-          <a href="https://github.com/calderbuild"><span class="mark">1.3k+ stars</span> across open-source repos.<span class="trace-src">github.com/calderbuild</span></a>
+          <a href="{{ '/projects/#hackathons' | relative_url }}"><span class="mark">{{ hackathons.size }} hackathon builds</span>, {{ awarded.size }} with a prize, finalist finish, or peer-reviewed paper.<span class="trace-src">/projects#hackathons</span></a>
         </li>
       </ol>
-      <p class="trace-foot">4 claims, 4 sources. Checked Oct 2026.</p>
+      <p class="trace-foot">4 claims, 4 sources. Checked Dec 2026.</p>
     </figure>
+  </div>
+</section>
+
+<section class="section journey-strip" aria-labelledby="journey-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="journey-title">Start where it matters</h2>
+      <span class="post-meta">3 entry points</span>
+    </div>
+    <div class="journey-grid">
+      <a href="{{ '/blog/' | relative_url }}" class="journey-card">
+        <span class="journey-card-icon">{% include icon.html name="flask" size=20 %}</span>
+        <h3 class="journey-card-title">Research &amp; Evals</h3>
+        <p class="journey-card-desc">Preregistered pilots, paired ablations, and production audits showing where clean benchmarks and LLM judges fail.</p>
+        <span class="journey-card-link"><span>Read the notes</span> {% include icon.html name="arrow-right" size=14 %}</span>
+      </a>
+      <a href="{{ '/projects/' | relative_url }}" class="journey-card">
+        <span class="journey-card-icon">{% include icon.html name="layers" size=20 %}</span>
+        <h3 class="journey-card-title">Shipped Systems</h3>
+        <p class="journey-card-desc">{{ site.data.projects.size }} research prototypes, open-source agents (1,369 GitHub stars), and {{ hackathons.size }} hackathon builds with live links.</p>
+        <span class="journey-card-link"><span>Explore projects</span> {% include icon.html name="arrow-right" size=14 %}</span>
+      </a>
+      <a href="{{ '/about/' | relative_url }}" class="journey-card">
+        <span class="journey-card-icon">{% include icon.html name="compass" size=20 %}</span>
+        <h3 class="journey-card-title">Background &amp; Contact</h3>
+        <p class="journey-card-desc">MindLight Tech and DeepWisdom internships, IEEE IRAI 2026 paper, competition awards, and direct contact.</p>
+        <span class="journey-card-link"><span>About Lin Luo</span> {% include icon.html name="arrow-right" size=14 %}</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -45,8 +75,8 @@ description: "I build AI agents that make decisions for groups of people and sho
   <div class="container now">
     <h2 class="section-title" id="now-title">Now</h2>
     <ul class="now-list">
-      <li>AI Engineer Intern at MindLight Tech, remote.</li>
-      <li>Running a pipeline that picks a topic, writes, voices, renders and posts a short video about AI agents twice a day, with nobody approving each one.</li>
+      <li>AI Engineer / Evaluation &amp; FDE Intern at MindLight Tech (remote), shipping production multi-agent workflows, badcase regression harnesses, and inference-time guardrails.</li>
+      <li>Running independent preregistered experiments on on-behalf constraint loss, prompt sensitivity, and judge calibration in multi-party setups.</li>
     </ul>
   </div>
 </section>
@@ -55,9 +85,8 @@ description: "I build AI agents that make decisions for groups of people and sho
   <div class="container">
     <div class="section-head">
       <h2 class="section-title" id="work-title">Selected work</h2>
-      <a href="{{ '/projects/' | relative_url }}">All projects and hackathons</a>
+      <a href="{{ '/projects/' | relative_url }}" class="section-more"><span>All {{ site.data.projects.size }} projects and {{ hackathons.size }} hackathons</span> {% include icon.html name="arrow-right" size=14 %}</a>
     </div>
-    {% assign featured = site.data.projects | where: "featured", true %}
     {% include work.html projects=featured %}
   </div>
 </section>
@@ -66,14 +95,26 @@ description: "I build AI agents that make decisions for groups of people and sho
 <section class="section" aria-labelledby="writing-title">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-title" id="writing-title">Writing</h2>
-      <a href="{{ '/blog/' | relative_url }}">All posts</a>
+      <h2 class="section-title" id="writing-title">Recent writing</h2>
+      <a href="{{ '/blog/' | relative_url }}" class="section-more"><span>All notes</span> {% include icon.html name="arrow-right" size=14 %}</a>
     </div>
     <ul class="post-list">
       {% for post in site.posts limit:4 %}
+      {% assign words = post.content | number_of_words %}
+      {% assign mins = words | divided_by: 220 | plus: 1 %}
       <li>
-        <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
-        <div><a href="{{ post.url | relative_url }}">{{ post.title }}</a></div>
+        <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}<span class="post-readtime">{{ mins }} min read</span></time>
+        <div>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+          {% if post.tags.size > 0 %}
+          <ul class="tag-list" aria-label="Topics">
+            {% for tag in post.tags %}
+            <li><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
       </li>
       {% endfor %}
     </ul>
@@ -81,31 +122,77 @@ description: "I build AI agents that make decisions for groups of people and sho
 </section>
 {% endif %}
 
+{% include journey.html
+  next_heading="Keep exploring"
+  next_title="Browse all 14 projects and 22 hackathon builds"
+  next_desc="Filter by empirical research, open-source agents, or engineering tools, with live repo stats and verifiable proof."
+  next_url="/projects/"
+  next_label="Explore projects"
+  alt_url="/about/"
+  alt_label="About & contact"
+%}
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "mainEntity": {
-    "@type": "Person",
-    "name": "Calder",
-    "alternateName": "Calder Luo",
-    "url": "https://calderbuild.github.io",
-    "image": "https://github.com/calderbuild.png",
-    "description": "I build AI agents that make decisions for groups of people and show their reasoning.",
-    "sameAs": [
-      "https://github.com/calderbuild",
-      "https://x.com/CalderBuild",
-      "https://www.linkedin.com/in/lin-luo-58851b421/"
-    ],
-    "jobTitle": "AI Agent Engineer",
-    "knowsAbout": ["AI agents", "Multi-agent systems", "Agent harness engineering", "Group decision making"],
-    "award": [
-      "IEEE IES SYPA Travel Award, 2026",
-      "2nd Prize, Soul App Agent Hackathon Final",
-      "Best Topic Award, OpenManus Hackathon",
-      "Excellence Award, 12th Nvidia Sky Hackathon",
-      "Star of Tomorrow Special Award, L'Oreal Hackathon"
-    ]
-  }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://calderbuild.github.io/#website",
+      "url": "https://calderbuild.github.io/",
+      "name": "Calder",
+      "alternateName": "Lin Luo",
+      "description": "Lin Luo (Calder) builds AI agents with deterministic guardrails and runs preregistered evaluations to test whether model claims hold up.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://calderbuild.github.io/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://calderbuild.github.io/#profilepage",
+      "url": "https://calderbuild.github.io/",
+      "name": "Lin Luo (Calder) - AI Agent & Evaluation Engineer",
+      "isPartOf": {
+        "@id": "https://calderbuild.github.io/#website"
+      },
+      "dateModified": "2026-12-13",
+      "mainEntity": {
+        "@id": "https://calderbuild.github.io/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://calderbuild.github.io/#person",
+      "name": "Lin Luo",
+      "alternateName": "Calder",
+      "url": "https://calderbuild.github.io/",
+      "image": "https://github.com/calderbuild.png",
+      "email": "mailto:johnrobertdestiny@gmail.com",
+      "description": "I build AI agents that show their reasoning, and run empirical evaluations to check whether it holds up.",
+      "sameAs": [
+        "https://github.com/calderbuild",
+        "https://x.com/CalderBuild",
+        "https://www.linkedin.com/in/lin-luo-2bb268454/",
+        "https://t.me/CalderBuild"
+      ],
+      "jobTitle": "AI Agent & Evaluation Engineer",
+      "knowsAbout": [
+        "Empirical AI evaluation",
+        "Multi-agent systems",
+        "Inference-time guardrails",
+        "LLM-as-judge calibration",
+        "Group decision making"
+      ],
+      "award": [
+        "IEEE IES SYPA Travel Award, 2026",
+        "Global Finalist, IEEE IES Generative AI Challenge 2026",
+        "2nd Prize, Soul App Agent Hackathon Final",
+        "Best Topic Award, OpenManus Hackathon",
+        "Excellence Award, 12th Nvidia Sky Hackathon",
+        "Star of Tomorrow Special Award, L'Oreal Hackathon"
+      ]
+    }
+  ]
 }
 </script>

@@ -1,28 +1,36 @@
 ---
 layout: default
 title: Projects
-description: "AI agents and hackathon builds by Calder: MeetSpot, QualityAgent, VibeDoc, WeFinance, agentcut, SafeReceipt and more."
+description: "14 AI agents, empirical evaluation studies, and engineering tools plus 22 hackathon builds by Lin Luo (Calder): QualityAgent, Who Speaks for Whom?, MeetSpot, VibeDoc, WeFinance, AgentCut, SafeReceipt."
 permalink: /projects/
 ---
-{% assign featured = site.data.projects | where: "featured", true %}
-{% assign rest = site.data.projects | where_exp: "p", "p.featured != true" %}
+{% assign all_projects = site.data.projects %}
+{% assign research_projects = all_projects | where: "category", "research" %}
+{% assign system_projects = all_projects | where: "category", "systems" %}
+{% assign tool_projects = all_projects | where: "category", "tools" %}
+{% assign hackathons = site.data.hackathons %}
+{% assign awarded = hackathons | where_exp: "h", "h.result" %}
 
 <header class="page-header container">
   <h1 class="page-title">Projects</h1>
-  <p class="page-description">Each entry starts with the problem, then what the thing does, then the proof.</p>
+  <p class="page-description">{{ all_projects.size }} research prototypes, open-source agents, and tools across 76 original public repos (1,369 GitHub stars). Every entry starts with the problem, then what it does, then the proof.</p>
 </header>
 
-<section class="section" aria-labelledby="main-title">
+<section class="section" aria-labelledby="catalog-title">
   <div class="container">
-    <h2 class="section-title section-head" id="main-title">Main projects</h2>
-    {% include work.html projects=featured %}
-  </div>
-</section>
+    <div class="section-head">
+      <h2 class="section-title" id="catalog-title">All work</h2>
+      <span class="post-meta" data-filter-status>{{ all_projects.size }} projects</span>
+    </div>
 
-<section class="section" aria-labelledby="more-title">
-  <div class="container">
-    <h2 class="section-title section-head" id="more-title">Smaller tools and experiments</h2>
-    {% include work.html projects=rest %}
+    <div class="filter-bar" role="group" aria-label="Filter projects by category">
+      <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="filter-count">{{ all_projects.size }}</span></button>
+      <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Research &amp; Evals <span class="filter-count">{{ research_projects.size }}</span></button>
+      <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Open Source <span class="filter-count">{{ system_projects.size }}</span></button>
+      <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">Tools <span class="filter-count">{{ tool_projects.size }}</span></button>
+    </div>
+
+    {% include work.html projects=all_projects %}
   </div>
 </section>
 
@@ -30,17 +38,17 @@ permalink: /projects/
   <div class="container">
     <div class="section-head">
       <h2 class="section-title" id="hack-title">Hackathon log</h2>
-      <span class="post-meta">{{ site.data.hackathons.size }} builds</span>
+      <span class="post-meta">{{ hackathons.size }} builds, {{ awarded.size }} awarded or published</span>
     </div>
     <table class="log">
       <thead>
         <tr><th scope="col">Event</th><th scope="col">Project</th><th scope="col">Result</th></tr>
       </thead>
       <tbody>
-        {% for h in site.data.hackathons %}
+        {% for h in hackathons %}
         <tr>
           <td>{{ h.event }}</td>
-          <td>{% if h.url %}<a href="{{ h.url }}">{{ h.project }}</a>{% else %}{{ h.project }}{% endif %}</td>
+          <td>{% if h.url %}<a href="{{ h.url }}" rel="noopener">{{ h.project }}</a>{% else %}{{ h.project }}{% endif %}</td>
           <td>{% if h.result %}{{ h.result }}{% else %}<span class="muted">Shipped</span>{% endif %}</td>
         </tr>
         {% endfor %}
@@ -48,3 +56,172 @@ permalink: /projects/
     </table>
   </div>
 </section>
+
+{% include journey.html
+  next_heading="Next step"
+  next_title="Read the empirical evaluation notes"
+  next_desc="See the ablation tables, failure audits, and prompt-sensitivity experiments behind QualityAgent, MeetSpot, and production guardrails."
+  next_url="/blog/"
+  next_label="Read writing"
+  alt_url="/about/"
+  alt_label="About & contact"
+%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://calderbuild.github.io/projects/#collection",
+      "url": "https://calderbuild.github.io/projects/",
+      "name": "Projects by Lin Luo (Calder)",
+      "description": "14 AI agents, empirical evaluation studies, and engineering tools plus 22 hackathon builds by Lin Luo (Calder).",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://calderbuild.github.io/#website"
+      },
+      "mainEntity": {
+        "@id": "https://calderbuild.github.io/projects/#itemlist"
+      },
+      "breadcrumb": {
+        "@id": "https://calderbuild.github.io/projects/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://calderbuild.github.io/projects/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://calderbuild.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://calderbuild.github.io/projects/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://calderbuild.github.io/projects/#itemlist",
+      "name": "Featured Research and Open-Source AI Systems",
+      "numberOfItems": 7,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "ScholarlyArticle",
+            "name": "QualityAgent",
+            "url": "https://calderbuild.github.io/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/",
+            "author": {
+              "@type": "Person",
+              "name": "Lin Luo"
+            },
+            "description": "Three LangGraph agents backed by a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports (IEEE IRAI 2026 first-author paper)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "TechArticle",
+            "name": "Who Speaks for Whom?",
+            "url": "https://calderbuild.github.io/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/",
+            "author": {
+              "@type": "Person",
+              "name": "Lin Luo"
+            },
+            "description": "Preregistered empirical pilot (seed=41, 30 chats per model) measuring third-party relayed constraint loss and single-sentence prompt sensitivity in multi-party group chats."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "MeetSpot",
+            "codeRepository": "https://github.com/calderbuild/MeetSpot",
+            "url": "https://github.com/calderbuild/MeetSpot",
+            "programmingLanguage": "Python",
+            "author": {
+              "@type": "Person",
+              "name": "Lin Luo"
+            },
+            "description": "Multi-party fair venue selection agent pairing geometric center optimization with LLM constraint parsing (542 GitHub stars, 2nd Prize at Soul App Agent Hackathon Final)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "VibeDoc",
+            "codeRepository": "https://github.com/calderbuild/VibeDoc",
+            "url": "https://github.com/calderbuild/VibeDoc",
+            "programmingLanguage": "Python",
+            "author": {
+              "@type": "Person",
+              "name": "Lin Luo"
+            },
+            "description": "AI specification agent converting early product ideas into PRDs, architecture diagrams, and executable coding prompts (375 GitHub stars, Best Topic Award at OpenManus Hackathon)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "WeFinance",
+            "codeRepository": "https://github.com/calderbuild/WeFinance",
+            "url": "https://github.com/calderbuild/WeFinance",
+            "programmingLanguage": "Python",
+            "author": {
+              "@type": "Person",
+              "name": "Lin Luo"
+            },
+            "description": "Vision LLM bill extraction and spending summary agent (130 GitHub stars, Excellence Award at 12th Nvidia Sky Hackathon)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "AgentCut",
+            "codeRepository": "https://github.com/calderbuild/agentcut",
+            "url": "https://github.com/calderbuild/agentcut",
+            "programmingLanguage": "Python",
+            "author": {
+              "@type": "Person",
+              "name": "Lin Luo"
+            },
+            "description": "Six-agent AI video production pipeline with FastAPI SSE, FFmpeg assembly, and zero-API-cost offline FFmpeg/ffprobe contract tests (70 GitHub stars)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "SafeReceipt",
+            "codeRepository": "https://github.com/calderbuild/SafeReceipt",
+            "url": "https://github.com/calderbuild/SafeReceipt",
+            "programmingLanguage": "Solidity",
+            "author": {
+              "@type": "Person",
+              "name": "Lin Luo"
+            },
+            "description": "On-chain agent identity and verifiable action receipt protocol deployed on Monad Testnet."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

@@ -7,6 +7,15 @@ sitemap: false
 
 <header class="page-header container container-narrow">
   <p class="post-meta">404</p>
-  <h1 class="page-title">This page isn't here.</h1>
-  <p class="page-description">If you followed a link to an old blog post, I took those offline. The work is on the <a href="{{ '/projects/' | relative_url }}">projects page</a>, or start from the <a href="{{ '/' | relative_url }}">homepage</a>.</p>
+  <h1 class="page-title">This page does not exist.</h1>
+  <p class="page-description">The link may be outdated or mistyped. Start from the <a href="{{ '/' | relative_url }}">homepage</a>, browse <a href="{{ '/projects/' | relative_url }}">projects</a>, or read the <a href="{{ '/blog/' | relative_url }}">empirical notes</a>.</p>
 </header>
+
+<div class="container container-narrow page-body">
+  <div class="hero-cta">
+    <a href="{{ '/' | relative_url }}" class="btn btn-primary">Back to homepage {% include icon.html name="arrow-right" %}</a>
+    <a href="{{ '/projects/' | relative_url }}" class="btn">Projects</a>
+    <a href="{{ '/blog/' | relative_url }}" class="btn">Writing</a>
+    <a href="{{ '/about/' | relative_url }}" class="btn">About</a>
+  </div>
+</div>

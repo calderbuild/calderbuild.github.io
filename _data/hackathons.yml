@@ -1,4 +1,7 @@
-# Builds made for a named hackathon or competition. Source: repo descriptions and award records.
+# Builds made for a named hackathon or competition. Source: repo records and official award/submission logs.
+- event: "IEEE IES Generative AI Challenge 2026"
+  project: QualityAgent
+  result: "Global Finalist (575 teams) & IEEE IRAI 2026 paper"
 - event: "Soul App Agent Hackathon Final"
   project: MeetSpot
   url: https://github.com/calderbuild/MeetSpot
@@ -14,9 +17,14 @@
 - event: "L'Oréal Hackathon"
   project: "Data Insight (text-to-SQL)"
   result: "Star of Tomorrow Special Award"
-- event: "IEEE IES Generative AI Challenge 2026"
-  project: QualityAgent
-  result: "IEEE IRAI 2026 paper"
+- event: "Zhihu Hackathon S3 (2026)"
+  project: LaunchAudit
+  url: https://github.com/calderbuild/launchaudit-zhihu-s3
+- event: "PAYATHON 2026"
+  project: CiteProof
+- event: "ITU AI for Good Lab Hackathon UAE 2026"
+  project: Gated Telecom Tabletop
+  url: https://github.com/calderbuild/gated-telecom-tabletop
 - event: "Hack Apertus 2026"
   project: Velum
   url: https://github.com/calderbuild/velum

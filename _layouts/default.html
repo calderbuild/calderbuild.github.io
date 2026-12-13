@@ -4,17 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#EEF1F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0F1419" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C1117" media="(prefers-color-scheme: dark)">
+
+  <script>
+    (function(){
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t === 'dark' || t === 'light') { document.documentElement.setAttribute('data-theme', t); }
+    })();
+  </script>
 
   {% seo %}
+  {% if page.url == '/404.html' %}
+  <meta name="robots" content="noindex, follow">
+  {% else %}
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  {% endif %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lin Luo (Calder) - AI agent and empirical evaluation engineer">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ '/llms.txt' | relative_url }}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/img/favicon.svg' | relative_url }}">
   <link rel="icon" type="image/x-icon" href="{{ '/img/favicon.ico' | relative_url }}">
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
 
   {% feed_meta %}
 
@@ -33,13 +52,27 @@
 
   <header class="site-header">
     <nav class="nav" aria-label="Main">
-      <a href="{{ '/' | relative_url }}" class="nav-brand">Calder <span class="nav-role">AI agent engineer</span></a>
+      <a href="{{ '/' | relative_url }}" class="nav-brand">
+        <span class="nav-brand-name">Calder</span>
+        <span class="nav-role">{{ site.tagline }}</span>
+      </a>
       <ul class="nav-links">
         <li><a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a></li>
-        {% if site.posts.size > 0 %}<li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Writing</a></li>{% endif %}
+        {% if site.posts.size > 0 %}
+        <li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' or page.url == '/archive/' or page.url contains '/tags/' %} aria-current="page"{% endif %}>Writing</a></li>
+        {% endif %}
         <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
-        <li><a href="mailto:{{ site.email }}">Email</a></li>
       </ul>
+      <div class="nav-actions">
+        <a href="mailto:{{ site.email }}" class="nav-cta">
+          {% include icon.html name="mail" size=15 %}
+          <span>Email</span>
+        </a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" aria-pressed="false" title="Switch light or dark theme">
+          <span class="theme-icon theme-icon--sun">{% include icon.html name="sun" size=16 %}</span>
+          <span class="theme-icon theme-icon--moon">{% include icon.html name="moon" size=16 %}</span>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -48,14 +81,63 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-content">
-      <ul class="footer-links">
-        {% for link in site.links %}
-        <li><a href="{{ link.url }}" rel="noopener me">{{ link.title }}</a></li>
-        {% endfor %}
-        {% if site.posts.size > 0 %}<li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>{% endif %}
-      </ul>
-      <p class="footer-copy">&copy; {{ 'now' | date: '%Y' }} Calder</p>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-identity">
+          <p class="footer-name">Lin Luo (Calder)</p>
+          <p class="footer-tagline">{{ site.tagline }}</p>
+        </div>
+        <ul class="footer-links" aria-label="Profiles and feeds">
+          {%- assign footer_has_email = false -%}
+          {% for link in site.links %}
+          {%- assign l_key = link.title | downcase | strip -%}
+          {%- assign l_icon = 'arrow-up-right' -%}
+          {%- if l_key == 'github' -%}
+            {%- assign l_icon = 'github' -%}
+          {%- elsif l_key == 'x' or l_key == 'twitter' -%}
+            {%- assign l_icon = 'x' -%}
+          {%- elsif l_key == 'linkedin' -%}
+            {%- assign l_icon = 'linkedin' -%}
+          {%- elsif l_key == 'telegram' -%}
+            {%- assign l_icon = 'telegram' -%}
+          {%- elsif l_key == 'email' or l_key == 'mail' -%}
+            {%- assign l_icon = 'mail' -%}
+            {%- assign footer_has_email = true -%}
+          {%- endif -%}
+          <li>
+            <a href="{{ link.url }}" rel="noopener me">
+              {% include icon.html name=l_icon size=15 %}
+              <span>{{ link.title }}</span>
+            </a>
+          </li>
+          {% endfor %}
+          {% unless footer_has_email %}
+          <li>
+            <a href="mailto:{{ site.email }}">
+              {% include icon.html name="mail" size=15 %}
+              <span>Email</span>
+            </a>
+          </li>
+          {% endunless %}
+          {% if site.posts.size > 0 %}
+          <li>
+            <a href="{{ '/feed.xml' | relative_url }}">
+              {% include icon.html name="rss" size=15 %}
+              <span>RSS</span>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; {{ 'now' | date: '%Y' }} Lin Luo (Calder)</p>
+        {% if site.posts.size > 0 %}
+        <ul class="footer-meta-links" aria-label="Site index">
+          <li><a href="{{ '/archive/' | relative_url }}">Archive</a></li>
+          <li><a href="{{ '/tags/' | relative_url }}">Tags</a></li>
+        </ul>
+        {% endif %}
+      </div>
     </div>
   </footer>
 </body>

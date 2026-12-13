@@ -1,17 +1,38 @@
 ---
 layout: default
 ---
+{% assign words = content | number_of_words %}
+{% assign mins = words | divided_by: 220 | plus: 1 %}
 
-<article>
-  <header class="page-header container container-narrow">
-    <p class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-    </p>
+<article class="post-article">
+  <header class="page-header post-header container container-narrow">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/blog/' | relative_url }}" class="breadcrumb-link">
+        {% include icon.html name="arrow-left" size=14 %}
+        <span>Writing</span>
+      </a>
+    </nav>
+
+    <div class="post-meta-bar">
+      <p class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <span aria-hidden="true"> &middot; </span>
+        <span>{{ mins }} min read</span>
+      </p>
+      <button type="button" class="copy-link-btn" data-copy-url="{{ page.url | absolute_url }}" aria-label="Copy link to this note">
+        <span class="copy-icon copy-icon--default">{% include icon.html name="copy" size=14 %}</span>
+        <span class="copy-icon copy-icon--done">{% include icon.html name="check" size=14 %}</span>
+        <span class="copy-label">Copy link</span>
+      </button>
+    </div>
+
     <h1 class="page-title">{{ page.title }}</h1>
     {% if page.subtitle %}<p class="page-description">{{ page.subtitle }}</p>{% endif %}
     {% if page.tags.size > 0 %}
-    <ul class="tag-list">
-      {% for tag in page.tags %}<li><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a></li>{% endfor %}
+    <ul class="tag-list" aria-label="Topics">
+      {% for tag in page.tags %}
+      <li><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a></li>
+      {% endfor %}
     </ul>
     {% endif %}
   </header>
@@ -20,10 +41,97 @@ layout: default
     {{ content }}
   </div>
 
+  <aside class="container container-narrow post-foot-wrap" aria-label="About the author">
+    <div class="post-foot">
+      <p class="post-foot-author">Written by <a href="{{ '/about/' | relative_url }}">Lin Luo (Calder)</a>. Every number in this note traces to an experiment log, paper, or repository.</p>
+      <div class="post-foot-actions">
+        <a href="{{ '/projects/' | relative_url }}" class="post-foot-link">{% include icon.html name="layers" size=14 %}<span>See projects</span></a>
+        <a href="{{ '/blog/' | relative_url }}" class="post-foot-link">{% include icon.html name="book" size=14 %}<span>All writing</span></a>
+        <a href="mailto:{{ site.email }}" class="post-foot-link">{% include icon.html name="mail" size=14 %}<span>{{ site.email }}</span></a>
+      </div>
+    </div>
+  </aside>
+
+  {% if page.previous.url or page.next.url %}
   <nav class="container container-narrow" aria-label="More posts">
     <div class="post-nav">
-      {% if page.previous.url %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title | truncate: 50 }}</a>{% else %}<span></span>{% endif %}
-      {% if page.next.url %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title | truncate: 50 }} &rarr;</a>{% endif %}
+      {% if page.previous.url %}
+      <a href="{{ page.previous.url | relative_url }}" class="post-nav-link post-nav-link--prev">
+        <span class="post-nav-dir">{% include icon.html name="arrow-left" size=14 %}<span>Previous note</span></span>
+        <span class="post-nav-title">{{ page.previous.title | truncate: 64 }}</span>
+      </a>
+      {% else %}
+      <span></span>
+      {% endif %}
+      {% if page.next.url %}
+      <a href="{{ page.next.url | relative_url }}" class="post-nav-link post-nav-link--next">
+        <span class="post-nav-dir"><span>Next note</span>{% include icon.html name="arrow-right" size=14 %}</span>
+        <span class="post-nav-title">{{ page.next.title | truncate: 64 }}</span>
+      </a>
+      {% endif %}
     </div>
   </nav>
+  {% endif %}
 </article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: page.subtitle | default: site.description | jsonify }},
+  "image": {{ page.image | default: '/img/og-image.png' | absolute_url | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": "Lin Luo",
+    "alternateName": "Calder",
+    "url": "https://calderbuild.github.io/about/",
+    "sameAs": [
+      "https://github.com/calderbuild",
+      "https://x.com/CalderBuild",
+      "https://www.linkedin.com/in/lin-luo-2bb268454/"
+    ]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Lin Luo",
+    "alternateName": "Calder",
+    "url": "https://calderbuild.github.io/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ page.url | absolute_url | jsonify }}
+  },
+  {% if page.tags.size > 0 %}"keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}
+  "wordCount": {{ words }},
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": {{ '/' | absolute_url | jsonify }}
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Writing",
+      "item": {{ '/blog/' | absolute_url | jsonify }}
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": {{ page.title | jsonify }},
+      "item": {{ page.url | absolute_url | jsonify }}
+    }
+  ]
+}
+</script>
