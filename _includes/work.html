@@ -67,6 +67,9 @@
           {%- endif -%}
           <a href="{{ url_href }}"{% if url_ext %} rel="noopener"{% endif %}>{% include icon.html name=url_icon size=14 %}<span>{{ p.link_label | default: "Code" }}</span></a>
         {% endif %}
+        {% if p.hub %}
+          <a href="{{ p.hub | relative_url }}">{% include icon.html name="file-text" size=14 %}<span>Overview</span></a>
+        {% endif %}
         {% if p.demo %}
           <a href="{{ p.demo }}" rel="noopener">{% include icon.html name="arrow-up-right" size=14 %}<span>Live demo</span></a>
         {% endif %}

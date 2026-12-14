@@ -19,7 +19,8 @@ Direct contact and verified profiles:
 - Email: johnrobertdestiny@gmail.com
 - Website (EN): https://calderbuild.github.io/
 - Website (ZH): https://calderbuild.github.io/zh/
-- Projects: https://calderbuild.github.io/projects/
+- Projects catalog: https://calderbuild.github.io/projects/
+- Flagship hubs: https://calderbuild.github.io/projects/qualityagent/ | https://calderbuild.github.io/projects/meetspot/ | https://calderbuild.github.io/projects/vibedoc/ | https://calderbuild.github.io/projects/agentcut/
 - Writing: https://calderbuild.github.io/blog/
 - About: https://calderbuild.github.io/about/
 - GitHub: https://github.com/calderbuild (76 original public repositories, 1,370 total stars verified 2026-12-14)
@@ -33,6 +34,7 @@ Direct contact and verified profiles:
 
 - Citation: QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation (first author Lin Luo, with A. Matharaarachchi, La Trobe University).
 - Venue: Peer-reviewed oral presentation at IEEE IRAI 2026 (Melbourne, September 2026; to appear in IEEE Xplore).
+- Canonical overview: https://calderbuild.github.io/projects/qualityagent/
 - Write-up: https://calderbuild.github.io/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/
 - Architecture: Three-agent LangGraph pipeline (Vision, Root Cause, Documentation) grounded in a 219-entry standards-aligned synthetic knowledge base, converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA documentation.
 - Paired ablation (MVTec AD, 15 classes, N=29 paired samples): Retrieval (RAG) was the sole statistically significant driver of root-cause accuracy (Cliff's delta = 0.31, p = 0.005). Extra agent turns without standards grounding did not carry the gain.
@@ -73,10 +75,10 @@ Client identities and contract figures are anonymized.
 
 ## 4. Open-Source Projects & Tools (GitHub Stats Verified 2026-12-14)
 
-1. MeetSpot (https://github.com/calderbuild/MeetSpot | Live demo: https://meetspot-irq2.onrender.com/) - 542 stars, 62 forks, MIT. Multi-party meeting-point agent pairing geometric center optimization with LLM constraint parsing to select fair venues and explain rankings. 2nd Prize, Soul App Agent Hackathon Final.
-2. VibeDoc (https://github.com/calderbuild/VibeDoc) - 375 stars, 46 forks, MIT. AI specification agent turning early product concepts into PRDs, system architecture diagrams, and executable coding prompts. Best Topic Award, OpenManus Hackathon.
+1. MeetSpot (Overview: https://calderbuild.github.io/projects/meetspot/ | Repo: https://github.com/calderbuild/MeetSpot | Live demo: https://meetspot-irq2.onrender.com/) - 542 stars, 62 forks, MIT. Fair meeting point AI agent pairing geometric center optimization with LLM constraint parsing for group commute fairness and explainable rankings. 2nd Prize, Soul App Agent Hackathon Final.
+2. VibeDoc (Overview: https://calderbuild.github.io/projects/vibedoc/ | Repo: https://github.com/calderbuild/VibeDoc) - 375 stars, 46 forks, MIT. Open-source AI PRD generator turning rough product concepts into PRDs, system architecture diagrams, and executable coding prompts in 60 to 180 seconds. Best Topic Award, OpenManus Hackathon.
 3. WeFinance (https://github.com/calderbuild/WeFinance) - 131 stars, 16 forks, MIT. Vision LLM bill extraction agent (90%+ extraction accuracy) generating structured line items and spending summaries. Excellence Award, 12th Nvidia Sky Hackathon.
-4. AgentCut (https://github.com/calderbuild/agentcut) - 70 stars, 8 forks, MIT. Six-agent AI video production pipeline running sequential director and script planning into 3-way parallel visual, voice, and non-blocking music stages assembled via FFmpeg, backed by FastAPI SSE, JSON retry, and zero-API-cost offline FFmpeg/ffprobe contract tests.
+4. AgentCut (Overview: https://calderbuild.github.io/projects/agentcut/ | Repo: https://github.com/calderbuild/agentcut) - 70 stars, 8 forks, MIT. Multi-agent AI video production pipeline running sequential director and script planning into 3-way parallel visual, voice, and non-blocking music stages assembled via FFmpeg, backed by FastAPI SSE, JSON retry, and zero-API-cost offline FFmpeg/ffprobe contract tests.
 5. MD_Audit (https://github.com/calderbuild/MD_Audit) - 22 stars, 2 forks, MIT. Markdown technical SEO auditing agent combining deterministic checks with LLM review.
 6. Negotiation Arena (https://github.com/calderbuild/negotiation-arena) - 10 stars, TypeScript. Two-agent live-streamed negotiation sandbox where both humans can inspect every move and reasoning trace.
 7. BenchScope (https://github.com/calderbuild/BenchScope) - 6 stars. Automated tracker collecting and organizing newly published AI evaluation benchmarks.
@@ -104,7 +106,7 @@ Client identities and contract figures are anonymized.
 
 ## 7. 中文实体摘要（Chinese Entity Reference）
 
-Calder（本名罗林，英文法定名 Lin Luo，GitHub 账号 @calderbuild）是 AI Agent 与实证评测工程师，长期聚焦于带确定性护栏的多智能体系统与预注册行为评测。中文官方档案位于 https://calderbuild.github.io/zh/。
+Calder（本名罗林，英文法定名 Lin Luo，GitHub 账号 @calderbuild）是 AI Agent 与大模型评测工程师，长期聚焦于 AI Agent 防幻觉、确定性护栏与预注册实证评测。中文官方档案位于 https://calderbuild.github.io/zh/。
 
 核心核实事实（2026-12-14 校验）：
 - 身份消歧：独立 AI Agent 与实证评测工程师，与雕塑家 Alexander Calder，商业公司 Calder Data / Calder Inference / Calder Technologies，律所 Maples and Calder，以及石油行业同名高管无关。

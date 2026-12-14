@@ -7,6 +7,9 @@
 {%- assign person_id = site.url | append: '/#person' -%}
 {%- assign website_id = site.url | append: '/#website' -%}
 {%- assign qualityagent_id = site.url | append: '/#qualityagent' -%}
+{%- assign meetspot_id = site.url | append: '/#meetspot' -%}
+{%- assign vibedoc_id = site.url | append: '/#vibedoc' -%}
+{%- assign agentcut_id = site.url | append: '/#agentcut' -%}
 {%- assign verified_date = site.github_stats.verified_date | default: '2026-12-14' -%}
 <script type="application/ld+json">
 {
@@ -41,7 +44,7 @@
       "knowsAbout": [
         "AI Agents",
         "Multi-Agent Systems",
-        "Empirical AI Evaluation",
+        "Empirical LLM Evaluation",
         "Deterministic Guardrails",
         "Inference-Time Verification",
         "LLM-as-Judge Calibration",
@@ -88,7 +91,7 @@
       "@id": {{ qualityagent_id | jsonify }},
       "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
       "name": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
-      "url": {{ '/about/#research' | absolute_url | jsonify }},
+      "url": {{ '/projects/qualityagent/' | absolute_url | jsonify }},
       "subjectOf": {
         "@type": "BlogPosting",
         "@id": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/#article' | absolute_url | jsonify }},
@@ -120,30 +123,32 @@
         "IEEE IES SYPA Travel Award (2026)",
         "Global Finalist, IEEE IES Generative AI Challenge 2026"
       ],
-      "keywords": ["Multi-Agent Systems", "Industrial Defect Diagnosis", "ISO 9001 CAPA", "AIAG-VDA PFMEA", "RAG", "Deterministic Verification"],
+      "keywords": ["Multi-Agent Systems", "Industrial Defect Diagnosis", "ISO 9001 CAPA", "AIAG-VDA PFMEA", "RAG", "Deterministic Verification", "LLM-as-judge"],
       "description": "Three-agent LangGraph pipeline grounded in a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports, with paired MVTec AD ablations (N=29, Cliff's delta = 0.31, p = 0.005), where LLM Action Priority table lookups had a 66% error rate and deterministic code brought lookup accuracy to 100%."
     },
     {
       "@type": "SoftwareSourceCode",
-      "@id": {{ site.url | append: '/#meetspot' | jsonify }},
+      "@id": {{ meetspot_id | jsonify }},
       "name": "MeetSpot",
       "codeRepository": "https://github.com/calderbuild/MeetSpot",
-      "url": "https://github.com/calderbuild/MeetSpot",
+      "sameAs": "https://github.com/calderbuild/MeetSpot",
+      "url": {{ '/projects/meetspot/' | absolute_url | jsonify }},
       "programmingLanguage": "Python",
       "license": "https://opensource.org/licenses/MIT",
       "author": { "@id": {{ person_id | jsonify }} },
-      "description": "Multi-party fair meeting-point selection agent pairing geometric center optimization with LLM constraint parsing (542 GitHub stars, 2nd Prize at Soul App Agent Hackathon Final)."
+      "description": "Multi-party fair meeting-point selection AI agent pairing geometric center optimization with LLM constraint parsing (542 GitHub stars, 2nd Prize at Soul App Agent Hackathon Final)."
     },
     {
       "@type": "SoftwareSourceCode",
-      "@id": {{ site.url | append: '/#vibedoc' | jsonify }},
+      "@id": {{ vibedoc_id | jsonify }},
       "name": "VibeDoc",
       "codeRepository": "https://github.com/calderbuild/VibeDoc",
-      "url": "https://github.com/calderbuild/VibeDoc",
+      "sameAs": "https://github.com/calderbuild/VibeDoc",
+      "url": {{ '/projects/vibedoc/' | absolute_url | jsonify }},
       "programmingLanguage": "Python",
       "license": "https://opensource.org/licenses/MIT",
       "author": { "@id": {{ person_id | jsonify }} },
-      "description": "AI specification agent converting rough product ideas into PRDs, system architecture diagrams, and executable coding prompts (375 GitHub stars, Best Topic Award at OpenManus Hackathon)."
+      "description": "Open-source AI PRD and architecture specification agent converting rough product ideas into PRDs, system architecture diagrams, and executable coding prompts (375 GitHub stars, Best Topic Award at OpenManus Hackathon)."
     }
 {%- elsif page.url == '/zh/' -%}
     ,
@@ -240,7 +245,7 @@
       "@id": {{ qualityagent_id | jsonify }},
       "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
       "name": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
-      "url": {{ '/about/#research' | absolute_url | jsonify }},
+      "url": {{ '/projects/qualityagent/' | absolute_url | jsonify }},
       "subjectOf": {
         "@type": "BlogPosting",
         "@id": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/#article' | absolute_url | jsonify }},
@@ -340,7 +345,7 @@
       "@type": "CollectionPage",
       "@id": {{ '/projects/#collection' | absolute_url | jsonify }},
       "url": {{ '/projects/' | absolute_url | jsonify }},
-      "name": "Projects by Calder (Lin Luo) | MeetSpot, VibeDoc, QualityAgent",
+      "name": "Projects by Calder (Lin Luo) | MeetSpot, VibeDoc, QualityAgent, AgentCut",
       "description": {{ page.description | default: site.description | jsonify }},
       "inLanguage": "en",
       "dateModified": {{ verified_date | jsonify }},
@@ -381,7 +386,7 @@
             "@id": {{ qualityagent_id | jsonify }},
             "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
             "name": "QualityAgent",
-            "url": {{ '/about/#research' | absolute_url | jsonify }},
+            "url": {{ '/projects/qualityagent/' | absolute_url | jsonify }},
             "subjectOf": {
               "@type": "BlogPosting",
               "@id": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/#article' | absolute_url | jsonify }},
@@ -430,14 +435,15 @@
           "position": 3,
           "item": {
             "@type": "SoftwareSourceCode",
-            "@id": {{ site.url | append: '/#meetspot' | jsonify }},
+            "@id": {{ meetspot_id | jsonify }},
             "name": "MeetSpot",
             "codeRepository": "https://github.com/calderbuild/MeetSpot",
-            "url": "https://github.com/calderbuild/MeetSpot",
+            "sameAs": "https://github.com/calderbuild/MeetSpot",
+            "url": {{ '/projects/meetspot/' | absolute_url | jsonify }},
             "programmingLanguage": "Python",
             "license": "https://opensource.org/licenses/MIT",
             "author": { "@id": {{ person_id | jsonify }} },
-            "description": "Multi-party fair venue selection agent pairing geometric center optimization with LLM constraint parsing (542 GitHub stars, 2nd Prize at Soul App Agent Hackathon Final)."
+            "description": "Multi-party fair venue selection AI agent pairing geometric center optimization with LLM constraint parsing (542 GitHub stars, 2nd Prize at Soul App Agent Hackathon Final)."
           }
         },
         {
@@ -445,14 +451,15 @@
           "position": 4,
           "item": {
             "@type": "SoftwareSourceCode",
-            "@id": {{ site.url | append: '/#vibedoc' | jsonify }},
+            "@id": {{ vibedoc_id | jsonify }},
             "name": "VibeDoc",
             "codeRepository": "https://github.com/calderbuild/VibeDoc",
-            "url": "https://github.com/calderbuild/VibeDoc",
+            "sameAs": "https://github.com/calderbuild/VibeDoc",
+            "url": {{ '/projects/vibedoc/' | absolute_url | jsonify }},
             "programmingLanguage": "Python",
             "license": "https://opensource.org/licenses/MIT",
             "author": { "@id": {{ person_id | jsonify }} },
-            "description": "AI specification agent converting early product ideas into PRDs, architecture diagrams, and executable coding prompts (375 GitHub stars, Best Topic Award at OpenManus Hackathon)."
+            "description": "Open-source AI PRD and architecture agent converting early product ideas into PRDs, architecture diagrams, and executable coding prompts (375 GitHub stars, Best Topic Award at OpenManus Hackathon)."
           }
         },
         {
@@ -475,10 +482,11 @@
           "position": 6,
           "item": {
             "@type": "SoftwareSourceCode",
-            "@id": {{ site.url | append: '/#agentcut' | jsonify }},
+            "@id": {{ agentcut_id | jsonify }},
             "name": "AgentCut",
             "codeRepository": "https://github.com/calderbuild/agentcut",
-            "url": "https://github.com/calderbuild/agentcut",
+            "sameAs": "https://github.com/calderbuild/agentcut",
+            "url": {{ '/projects/agentcut/' | absolute_url | jsonify }},
             "programmingLanguage": "Python",
             "license": "https://opensource.org/licenses/MIT",
             "author": { "@id": {{ person_id | jsonify }} },
@@ -529,6 +537,187 @@
             "description": "On-chain agent identity and verifiable action receipt protocol deployed on Monad Testnet."
           }
         }
+      ]
+    }
+{%- elsif page.url == '/projects/meetspot/' -%}
+    ,
+    {
+      "@type": "WebPage",
+      "@id": {{ '/projects/meetspot/#webpage' | absolute_url | jsonify }},
+      "url": {{ '/projects/meetspot/' | absolute_url | jsonify }},
+      "name": "MeetSpot by Calder (calderbuild) | Fair Meeting Point AI Agent",
+      "description": {{ page.description | jsonify }},
+      "inLanguage": "en",
+      "dateModified": {{ verified_date | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "mainEntity": { "@id": {{ meetspot_id | jsonify }} },
+      "breadcrumb": { "@id": {{ '/projects/meetspot/#breadcrumb' | absolute_url | jsonify }} }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": {{ meetspot_id | jsonify }},
+      "name": "MeetSpot",
+      "url": {{ '/projects/meetspot/' | absolute_url | jsonify }},
+      "codeRepository": "https://github.com/calderbuild/MeetSpot",
+      "sameAs": "https://github.com/calderbuild/MeetSpot",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "FastAPI",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": {{ person_id | jsonify }} },
+      "award": "2nd Prize, Soul App Agent Hackathon Final",
+      "keywords": ["MeetSpot", "fair meeting point AI agent", "group commute meeting location", "multi-agent", "FastAPI", "Calder", "calderbuild"],
+      "subjectOf": {
+        "@type": "BlogPosting",
+        "@id": {{ '/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/#article' | absolute_url | jsonify }},
+        "url": {{ '/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/' | absolute_url | jsonify }},
+        "headline": "Who Speaks for Whom? Measuring On-Behalf Constraint Loss in Group Chats"
+      },
+      "description": "Open-source fair meeting point AI agent pairing geometric center optimization with LLM constraint parsing to select group commute locations and explain rankings (542 GitHub stars, MIT)."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ '/projects/meetspot/#breadcrumb' | absolute_url | jsonify }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": {{ '/projects/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": "MeetSpot", "item": {{ '/projects/meetspot/' | absolute_url | jsonify }} }
+      ]
+    }
+{%- elsif page.url == '/projects/vibedoc/' -%}
+    ,
+    {
+      "@type": "WebPage",
+      "@id": {{ '/projects/vibedoc/#webpage' | absolute_url | jsonify }},
+      "url": {{ '/projects/vibedoc/' | absolute_url | jsonify }},
+      "name": "VibeDoc by Calder (calderbuild) | Open-Source AI PRD Generator",
+      "description": {{ page.description | jsonify }},
+      "inLanguage": "en",
+      "dateModified": {{ verified_date | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "mainEntity": { "@id": {{ vibedoc_id | jsonify }} },
+      "breadcrumb": { "@id": {{ '/projects/vibedoc/#breadcrumb' | absolute_url | jsonify }} }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": {{ vibedoc_id | jsonify }},
+      "name": "VibeDoc",
+      "url": {{ '/projects/vibedoc/' | absolute_url | jsonify }},
+      "codeRepository": "https://github.com/calderbuild/VibeDoc",
+      "sameAs": "https://github.com/calderbuild/VibeDoc",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": {{ person_id | jsonify }} },
+      "award": "Best Topic Award, OpenManus Hackathon",
+      "keywords": ["VibeDoc", "AI PRD generator", "idea to architecture coding prompt", "AI agent", "Calder", "calderbuild"],
+      "description": "Open-source AI PRD and architecture specification agent turning rough product ideas into PRDs, system architecture diagrams, and executable coding prompts in 60 to 180 seconds (375 GitHub stars, MIT)."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ '/projects/vibedoc/#breadcrumb' | absolute_url | jsonify }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": {{ '/projects/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": "VibeDoc", "item": {{ '/projects/vibedoc/' | absolute_url | jsonify }} }
+      ]
+    }
+{%- elsif page.url == '/projects/qualityagent/' -%}
+    ,
+    {
+      "@type": "WebPage",
+      "@id": {{ '/projects/qualityagent/#webpage' | absolute_url | jsonify }},
+      "url": {{ '/projects/qualityagent/' | absolute_url | jsonify }},
+      "name": "QualityAgent (IEEE IRAI 2026) by Lin Luo (Calder) | ISO 9001 CAPA & PFMEA",
+      "description": {{ page.description | jsonify }},
+      "inLanguage": "en",
+      "dateModified": {{ verified_date | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "mainEntity": { "@id": {{ qualityagent_id | jsonify }} },
+      "breadcrumb": { "@id": {{ '/projects/qualityagent/#breadcrumb' | absolute_url | jsonify }} }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": {{ qualityagent_id | jsonify }},
+      "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
+      "name": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
+      "url": {{ '/projects/qualityagent/' | absolute_url | jsonify }},
+      "subjectOf": {
+        "@type": "BlogPosting",
+        "@id": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/#article' | absolute_url | jsonify }},
+        "url": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | absolute_url | jsonify }},
+        "headline": "Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone"
+      },
+      "datePublished": "2026-09",
+      "inLanguage": "en",
+      "author": [
+        { "@id": {{ person_id | jsonify }} },
+        {
+          "@type": "Person",
+          "name": "A. Matharaarachchi",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "La Trobe University"
+          }
+        }
+      ],
+      "publication": {
+        "@type": "PublicationEvent",
+        "name": "IEEE IRAI 2026",
+        "location": {
+          "@type": "Place",
+          "name": "Melbourne, Australia"
+        }
+      },
+      "award": [
+        "IEEE IES SYPA Travel Award (2026)",
+        "Global Finalist, IEEE IES Generative AI Challenge 2026 (575 teams)"
+      ],
+      "keywords": ["QualityAgent", "IEEE IRAI 2026", "ISO 9001 CAPA AI", "AIAG-VDA PFMEA multi-agent", "LLM-as-judge failure", "deterministic guardrails", "Lin Luo", "Calder"],
+      "description": "Three-agent LangGraph pipeline backed by a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports, with paired MVTec AD ablations (N=29, Cliff's delta = 0.31, p = 0.005), where LLM Action Priority table lookups had a 66% error rate and deterministic code brought lookup accuracy to 100%, while 4-to-5 scale compression pushed internal cross-dimension agreement to Cohen's kappa = -0.004."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ '/projects/qualityagent/#breadcrumb' | absolute_url | jsonify }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": {{ '/projects/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": "QualityAgent", "item": {{ '/projects/qualityagent/' | absolute_url | jsonify }} }
+      ]
+    }
+{%- elsif page.url == '/projects/agentcut/' -%}
+    ,
+    {
+      "@type": "WebPage",
+      "@id": {{ '/projects/agentcut/#webpage' | absolute_url | jsonify }},
+      "url": {{ '/projects/agentcut/' | absolute_url | jsonify }},
+      "name": "AgentCut by Calder (calderbuild) | Multi-Agent AI Video Pipeline with FFmpeg",
+      "description": {{ page.description | jsonify }},
+      "inLanguage": "en",
+      "dateModified": {{ verified_date | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "mainEntity": { "@id": {{ agentcut_id | jsonify }} },
+      "breadcrumb": { "@id": {{ '/projects/agentcut/#breadcrumb' | absolute_url | jsonify }} }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": {{ agentcut_id | jsonify }},
+      "name": "AgentCut",
+      "url": {{ '/projects/agentcut/' | absolute_url | jsonify }},
+      "codeRepository": "https://github.com/calderbuild/agentcut",
+      "sameAs": "https://github.com/calderbuild/agentcut",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "FastAPI, FFmpeg",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": {{ person_id | jsonify }} },
+      "keywords": ["AgentCut", "multi-agent AI video pipeline", "FFmpeg AI video agent", "FastAPI SSE", "offline contract tests", "Calder", "calderbuild"],
+      "description": "Six-agent AI video production pipeline converting a single prompt into a narrated, subtitled, scored MP4 via parallel visual, voice, and non-blocking music stages, FFmpeg assembly, FastAPI SSE streaming, and zero-API-cost offline FFmpeg/ffprobe contract tests (70 GitHub stars, MIT)."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ '/projects/agentcut/#breadcrumb' | absolute_url | jsonify }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": {{ '/projects/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": "AgentCut", "item": {{ '/projects/agentcut/' | absolute_url | jsonify }} }
       ]
     }
 {%- elsif page.layout == 'post' -%}

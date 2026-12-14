@@ -9,6 +9,8 @@
   what: "Three LangGraph agents backed by a 219-entry standards knowledge base convert defect images into compliance reports. Paired ablations on MVTec AD (N=29) showed RAG was the sole statistically significant driver (Cliff's delta = 0.31, p = 0.005), and deterministic code replaced a 66% LLM table lookup error rate with 100% lookup accuracy."
   proof: "First-author paper, IEEE IRAI 2026 (Melbourne). IEEE IES SYPA Travel Award & GenAI Challenge Global Finalist (575 teams)."
   tech: [LangGraph, RAG, Deterministic Verification, Evaluation]
+  url: /projects/qualityagent/
+  link_label: "Overview"
   writeup: /blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/
   featured: true
 
@@ -32,6 +34,7 @@
   stars: 542
   tech: [FastAPI, Geometry, Maps APIs]
   url: https://github.com/calderbuild/MeetSpot
+  hub: /projects/meetspot/
   demo: https://meetspot-irq2.onrender.com/
   writeup: /blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/
   featured: true
@@ -45,6 +48,7 @@
   stars: 375
   tech: [Gradio, Qwen, Structured Prompts]
   url: https://github.com/calderbuild/VibeDoc
+  hub: /projects/vibedoc/
   featured: true
 
 - name: WeFinance
@@ -66,6 +70,7 @@
   stars: 70
   tech: [Multi-Agent, FastAPI SSE, FFmpeg, Contract Tests]
   url: https://github.com/calderbuild/agentcut
+  hub: /projects/agentcut/
   featured: true
 
 - name: SafeReceipt

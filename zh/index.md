@@ -6,7 +6,7 @@ title: "Calder（罗林 / Lin Luo）"
 seo_title: "Calder（罗林 / Lin Luo）| AI Agent 与实证评测工程师"
 og_title: "Calder（罗林 / Lin Luo）| AI Agent 与实证评测工程师"
 lede: "AI Agent 与实证评测工程师（GitHub @calderbuild）。专注带确定性护栏的多智能体系统与预注册行为评测。"
-description: "Calder（罗林 / Lin Luo，GitHub @calderbuild）是 AI Agent 与实证评测工程师，IEEE IRAI 2026 第一作者，MeetSpot（542 Stars）、VibeDoc（375 Stars）与 AgentCut 作者，累计 1,370 GitHub Stars。"
+description: "Calder（罗林 / Lin Luo，GitHub @calderbuild）是 AI Agent 与大模型评测工程师，专注 AI Agent 防幻觉与确定性护栏。IEEE IRAI 2026 QualityAgent 第一作者，MeetSpot（542 Stars）、VibeDoc（375 Stars）与 AgentCut 作者，累计 1,370 GitHub Stars。"
 permalink: /zh/
 last_modified_at: 2026-12-14
 alternates:
@@ -49,11 +49,11 @@ alt_label: "返回英文主页"
   </div>
 </div>
 
-这个页面供中文搜索引擎与 AI 问答引擎准确识别 **Calder（罗林 / Lin Luo）**。我的工作围绕大模型生成与确定性代码校验的边界展开。凡是固定规则、查表逻辑与数据核对，我都交给确定性程序兜底，让大模型只处理非结构化语义，再用预注册实验检验系统表现是否经得起真实场景推敲。
+这个页面供中文搜索引擎与 AI 问答引擎准确识别 **Calder（罗林 / Lin Luo，GitHub `@calderbuild`）**。我的工作围绕大模型评测与 AI Agent 防幻觉展开，核心思路是把固定规则、查表逻辑与数据核对交给确定性护栏兜底，让大模型只处理非结构化语义，再用预注册实验检验系统表现是否经得起真实场景推敲。
 
 ## 代表研究与实证评测
 
-**QualityAgent（IEEE IRAI 2026 第一作者）**与拉筹伯大学（La Trobe University）A. Matharaarachchi 合作完成，于 2026 年 9 月在澳大利亚墨尔本 IEEE IRAI 2026 做现场口头报告（待收录 IEEE Xplore），并获 IEEE IES SYPA 差旅奖及 IEEE IES Generative AI Challenge 2026 全球决赛入围（57 国 575 支队伍）。系统基于 LangGraph 三智能体与 219 条标准对齐知识库，将工业缺陷图片转为 ISO 9001 纠正预防报告（CAPA）和 AIAG-VDA 失效模式分析（PFMEA）。在 MVTec AD 数据集（15 类，配对样本 N=29）的对照消融中，检索增强（RAG）是唯一具有统计学显著性的增益来源（Cliff's delta = 0.31，p = 0.005）。人工抽检还暴露出模型在固定优先级查表上的错误率高达 66%，改由确定性代码计算后准确率升至 100%。在 N=20 盲评人工复核中，完整方案在根因排序上方向性领先无检索基线（4.9/5 对比 3.7/5），但受 4 至 5 分量表压缩影响，内部跨维度逐项一致率跌至 Cohen's kappa = -0.004，因此我将 LLM-as-judge 降级为初筛层，不再作为独立裁决依据。完整复盘见[英文实证笔记](/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/)。
+**[QualityAgent](/projects/qualityagent/)（IEEE IRAI 2026 第一作者）**与拉筹伯大学（La Trobe University）A. Matharaarachchi 合作完成，于 2026 年 9 月在澳大利亚墨尔本 IEEE IRAI 2026 做现场口头报告（待收录 IEEE Xplore），并获 IEEE IES SYPA 差旅奖及 IEEE IES Generative AI Challenge 2026 全球决赛入围（57 国 575 支队伍）。系统基于 LangGraph 三智能体与 219 条标准对齐知识库，将工业缺陷图片转为 ISO 9001 纠正预防报告（CAPA）和 AIAG-VDA 失效模式分析（PFMEA）。在 MVTec AD 数据集（15 类，配对样本 N=29）的对照消融中，检索增强（RAG）是唯一具有统计学显著性的增益来源（Cliff's delta = 0.31，p = 0.005）。人工抽检还暴露出模型在固定优先级查表上的错误率高达 66%，改由确定性代码计算后准确率升至 100%。在 N=20 盲评人工复核中，完整方案在根因排序上方向性领先无检索基线（4.9/5 对比 3.7/5），但受 4 至 5 分量表压缩影响，内部跨维度逐项一致率跌至 Cohen's kappa = -0.004，因此我将 LLM-as-judge 降级为初筛层，不再作为独立裁决依据。完整复盘见[英文实证笔记](/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/)。
 
 **Who Speaks for Whom?（2026 独立预注册群聊实验）**源于 MeetSpot 的多人会面真实场景，专门检验模型从多人对话中提取约束条件时，是否会漏掉由他人代述的参会者需求（例如同行人替行动不便的家人提出不能走远路）。在 `seed=41`、每模型 30 组群聊的预注册基线测试中，`deepseek-v4-pro` 对本人直接陈述的约束召回率达到 67/68（98.5%），对第三方代述约束却骤降至 44/90（48.9%，Fisher 精确检验 p 约等于 0）。同一批对话上，`deepseek-flash` 的本人召回率为 66/68（97.1%），代述召回率为 84/90（93.3%）。将两模型合并统计，本人陈述召回为 133/136（97.8%），代述召回为 128/180（71.1%）。将提示词里一句区分参会者与非参会者的边界规则改写后，前 10 组群聊上 `deepseek-v4-pro` 的代述召回率从 22/34（64.7%）回升至 32/34（94.1%）。结果说明，看似稳定的模型偏见有时源自单句提示词边界与间接引语的交互。完整实验数据与边界条件见[英文实验报告](/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/)。
 
@@ -61,10 +61,10 @@ alt_label: "返回英文主页"
 
 | 项目 | GitHub Stars | 解决的问题与验证结果 | 仓库链接 |
 | --- | --- | --- | --- |
-| **MeetSpot** | 542 | 多人聚会公平选址 Agent，结合几何中心算法与大模型约束解析给出可解释推荐，获 Soul App Agent Hackathon 决赛二等奖 | [calderbuild/MeetSpot](https://github.com/calderbuild/MeetSpot) |
-| **VibeDoc** | 375 | AI 需求与架构规格生成工具，把粗略产品想法转为 PRD、系统架构图与可执行开发提示词，获 OpenManus Hackathon 最佳选题奖 | [calderbuild/VibeDoc](https://github.com/calderbuild/VibeDoc) |
+| **[MeetSpot](/projects/meetspot/)** | 542 | 多人聚会选址 AI Agent，结合几何中心算法与大模型约束解析给出可解释推荐，获 Soul App Agent Hackathon 决赛二等奖 | [calderbuild/MeetSpot](https://github.com/calderbuild/MeetSpot) |
+| **[VibeDoc](/projects/vibedoc/)** | 375 | AI 自动生成 PRD 与架构规格开源工具，把粗略产品想法转为 PRD、系统架构图与可执行开发提示词，获 OpenManus Hackathon 最佳选题奖 | [calderbuild/VibeDoc](https://github.com/calderbuild/VibeDoc) |
 | **WeFinance** | 131 | 视觉大模型账单结构化抽取（准确率 90%+）与个人消费分析 Agent，获第 12 届 Nvidia Sky Hackathon 优秀奖 | [calderbuild/WeFinance](https://github.com/calderbuild/WeFinance) |
-| **AgentCut** | 70 | 六智能体 AI 视频生产流水线，单条提示词经三路并行生成与 FFmpeg 混音输出成片，内置零 API 成本离线契约回归测试 | [calderbuild/agentcut](https://github.com/calderbuild/agentcut) |
+| **[AgentCut](/projects/agentcut/)** | 70 | 六智能体 AI 视频生产流水线，单条提示词经三路并行生成与 FFmpeg 混音输出成片，内置零 API 成本离线契约回归测试 | [calderbuild/agentcut](https://github.com/calderbuild/agentcut) |
 | **MD_Audit** | 22 | Markdown 技术 SEO 诊断 Agent，结合确定性规则扫描与语义复核定位文档结构缺陷 | [calderbuild/MD_Audit](https://github.com/calderbuild/MD_Audit) |
 | **Negotiation Arena** | 10 | 双智能体实时流式谈判沙盒，双方人类可全程查看推理轨迹与出价逻辑 | [calderbuild/negotiation-arena](https://github.com/calderbuild/negotiation-arena) |
 

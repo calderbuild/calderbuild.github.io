@@ -3,6 +3,14 @@ layout: default
 ---
 
 <header class="page-header container container-narrow">
+  {% if page.parent_url and page.parent_label %}
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ page.parent_url | relative_url }}" class="breadcrumb-link">
+      {% include icon.html name="arrow-left" size=14 %}
+      <span>{{ page.parent_label }}</span>
+    </a>
+  </nav>
+  {% endif %}
   <h1 class="page-title">{{ page.title }}</h1>
   {% if page.lede %}<p class="page-description">{{ page.lede }}</p>{% endif %}
 </header>

@@ -58,7 +58,7 @@
         {% if is_zh %}
         <li><a href="{{ '/' | relative_url }}" hreflang="en" lang="en">English</a></li>
         {% endif %}
-        <li><a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>{% if is_zh %}项目{% else %}Projects{% endif %}</a></li>
+        <li><a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} aria-current="page"{% endif %}>{% if is_zh %}项目{% else %}Projects{% endif %}</a></li>
         {% if site.posts.size > 0 %}
         <li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' or page.url == '/archive/' or page.url contains '/tags/' %} aria-current="page"{% endif %}>{% if is_zh %}文章{% else %}Writing{% endif %}</a></li>
         {% endif %}
