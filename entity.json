@@ -82,9 +82,16 @@
       "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
       "url": "https://calderbuild.github.io/projects/qualityagent/",
       "datePublished": "2026-09",
-      "authors": [
+      "author": [
         { "@id": "https://calderbuild.github.io/#person" },
-        { "name": "A. Matharaarachchi", "affiliation": "La Trobe University" }
+        {
+          "@type": "Person",
+          "name": "A. Matharaarachchi",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "La Trobe University"
+          }
+        }
       ],
       "publication": {
         "@type": "PublicationEvent",
