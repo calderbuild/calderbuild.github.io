@@ -1,17 +1,42 @@
 # calderbuild.github.io
 # Jekyll Configuration
 
-title: "Calder"
-description: "Lin Luo (Calder) builds AI agents with deterministic guardrails and runs preregistered evaluations to test whether model claims hold up."
+title: "Calder (Lin Luo)"
+short_title: "Calder"
+legal_name: "Lin Luo"
+zh_name: "罗林"
+handle: "calderbuild"
+description: "Calder (Lin Luo) is an AI agent and empirical evaluation engineer building multi-agent workflows with deterministic guardrails. First author of QualityAgent (IEEE IRAI 2026) and maintainer of MeetSpot (542 stars)."
+description_zh: "Calder（罗林 / Lin Luo，GitHub @calderbuild）是 AI Agent 与实证评测工程师，专注于带确定性护栏的多智能体系统与预注册实证评测，IEEE IRAI 2026 第一作者，MeetSpot（542 Stars）与 VibeDoc（375 Stars）作者。"
 url: "https://calderbuild.github.io"
 baseurl: ""
-author: "Calder"
-tagline: "AI agent & evaluation engineer"
+tagline: "AI Agent & Evaluation Engineer"
+tagline_zh: "AI Agent 与实证评测工程师"
 email: johnrobertdestiny@gmail.com
 
-# SEO
-logo: /img/og-image.png
-keywords: "AI agents, empirical AI evaluation, multi-agent systems, guardrails, MeetSpot, QualityAgent, IEEE IRAI 2026"
+# Author metadata (structured object keeps twitter:creator bound to @CalderBuild)
+author:
+  name: "Calder (Lin Luo)"
+  legal_name: "Lin Luo"
+  zh_name: "罗林"
+  handle: "calderbuild"
+  email: johnrobertdestiny@gmail.com
+  url: "https://calderbuild.github.io/"
+  twitter: CalderBuild
+
+# Verified live GitHub totals (2026-12-14)
+github_stats:
+  original_repos: 76
+  total_stars: 1370
+  verified_date: "2026-12-14"
+
+# SEO & Entity Metadata
+og_image: /img/og-image.png
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "Calder (Lin Luo) - AI Agent and Empirical Evaluation Engineer"
+og_image_alt_zh: "Calder（罗林 / Lin Luo）- AI Agent 与实证评测工程师"
+keywords: "Calder, Lin Luo, calderbuild, AI agents, empirical AI evaluation, multi-agent systems, deterministic guardrails, MeetSpot, VibeDoc, QualityAgent, IEEE IRAI 2026"
 
 # Build
 markdown: kramdown
@@ -23,7 +48,6 @@ paginate_path: "/blog/page:num/"
 
 plugins:
   - jekyll-paginate
-  - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-feed
 
@@ -33,17 +57,25 @@ kramdown:
     block:
       line_numbers: true
 
-# Social / jekyll-seo-tag
+# Social profiles (verified live URLs only; never put uncreated placeholders in live JSON-LD)
 twitter:
   username: CalderBuild
   card: summary_large_image
+
 social:
-  name: Calder
+  type: Person
+  name: "Calder (Lin Luo)"
   links:
     - https://github.com/calderbuild
     - https://x.com/CalderBuild
     - https://www.linkedin.com/in/lin-luo-2bb268454/
     - https://t.me/CalderBuild
+  # Future verified sameAs slots (uncomment ONLY after profile is created and live):
+  #   - https://orcid.org/0000-0000-0000-0000
+  #   - https://scholar.google.com/citations?user=REPLACE_ME
+  #   - https://www.zhihu.com/people/REPLACE_ME
+  # Note: add other Chinese developer profiles only when explicitly approved under repo rules.
+
 github_username: calderbuild
 twitter_username: CalderBuild
 
@@ -52,6 +84,14 @@ defaults:
   - scope:
       path: ""
     values:
+      lang: "en"
+      locale: "en_US"
+      image: /img/og-image.png
+  - scope:
+      path: "zh"
+    values:
+      lang: "zh-CN"
+      locale: "zh_CN"
       image: /img/og-image.png
 
 # Analytics

@@ -4,8 +4,8 @@ title: "Who Speaks for Whom? Measuring On-Behalf Constraint Loss in Group Chats"
 subtitle: "What a 30-chat preregistered pilot showed about relayed constraints, single-sentence prompt fragility, and multi-agent evaluation."
 description: "A preregistered pilot on multi-party group chats found one DeepSeek model keeping 98.5% of self-stated constraints while dropping to 48.9% on third-party relayed constraints, and shifting sharply from a single sentence edit."
 date: 2026-12-12 10:00:00 +0800
-updated: 2026-12-13 10:00:00 +0800
-author: "Calder"
+updated: 2026-12-14 10:00:00 +0800
+author: "Calder (Lin Luo)"
 tags:
   - Empirical Evaluation
   - Multi-Agent Systems

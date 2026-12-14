@@ -1,6 +1,16 @@
 ---
 layout: default
-description: "Lin Luo (Calder) builds AI agents with deterministic guardrails and runs preregistered evaluations to test whether model claims hold up. IEEE IRAI 2026 first author, MeetSpot (542 stars), 22 hackathon builds."
+seo_title: "Calder (Lin Luo) | AI Agent & Empirical Evaluation Engineer"
+og_title: "Calder (Lin Luo) | AI Agent & Empirical Evaluation Engineer"
+description: "Calder (Lin Luo, @calderbuild) builds AI agents with deterministic guardrails and runs preregistered evaluations to test model claims. IEEE IRAI 2026 first author, MeetSpot (542 stars), 1,370 GitHub stars."
+last_modified_at: 2026-12-14
+alternates:
+  - lang: en
+    url: /
+  - lang: zh-CN
+    url: /zh/
+  - lang: x-default
+    url: /
 ---
 {% assign hackathons = site.data.hackathons %}
 {% assign awarded = hackathons | where_exp: "h", "h.result" %}
@@ -14,11 +24,12 @@ description: "Lin Luo (Calder) builds AI agents with deterministic guardrails an
       <div class="hero-cta">
         <a href="{{ '/projects/' | relative_url }}" class="btn btn-primary"><span>See the work</span> {% include icon.html name="arrow-right" size=15 %}</a>
         <a href="{{ '/blog/' | relative_url }}" class="btn"><span>Read the notes</span></a>
+        <a href="{{ '/zh/' | relative_url }}" class="btn" hreflang="zh-CN" lang="zh-CN"><span>中文简介</span></a>
       </div>
     </div>
 
     <figure class="trace" aria-label="Evidence for the claim on the left">
-      <p class="trace-query">query: <b>what has Lin Luo (Calder) actually shipped?</b></p>
+      <p class="trace-query">query: <b>what has Calder (Lin Luo) actually shipped?</b></p>
       <ol>
         <li>
           <span class="trace-n">[1]</span>
@@ -30,15 +41,24 @@ description: "Lin Luo (Calder) builds AI agents with deterministic guardrails an
         </li>
         <li>
           <span class="trace-n">[3]</span>
-          <a href="https://github.com/calderbuild" rel="noopener"><span class="mark">1,369 GitHub stars</span> across 76 original repos, led by MeetSpot (542 stars, 2nd Prize at Soul App Finals).<span class="trace-src">github.com/calderbuild</span></a>
+          <a href="https://github.com/calderbuild" rel="noopener"><span class="mark">1,370 GitHub stars</span> across 76 original repos, led by MeetSpot (542 stars, 2nd Prize at Soul App Finals).<span class="trace-src">github.com/calderbuild</span></a>
         </li>
         <li>
           <span class="trace-n">[4]</span>
           <a href="{{ '/projects/#hackathons' | relative_url }}"><span class="mark">{{ hackathons.size }} hackathon builds</span>, {{ awarded.size }} with a prize, finalist finish, or peer-reviewed paper.<span class="trace-src">/projects#hackathons</span></a>
         </li>
       </ol>
-      <p class="trace-foot">4 claims, 4 sources. Checked Dec 2026.</p>
+      <p class="trace-foot">4 claims, 4 sources. Verified Dec 2026.</p>
     </figure>
+  </div>
+</section>
+
+<section class="entity-brief--section" aria-labelledby="entity-summary-title">
+  <div class="container">
+    <div class="entity-brief">
+      <h2 class="entity-brief-label" id="entity-summary-title">Who is Calder (Lin Luo)?</h2>
+      <p>Calder (Lin Luo, GitHub @calderbuild) is an AI agent and empirical evaluation engineer. He builds production multi-agent workflows with deterministic guardrails and runs preregistered evaluations to test model claims. He is first author of QualityAgent (IEEE IRAI 2026) and maintains 76 original repositories totaling 1,370 GitHub stars, led by MeetSpot (542) and VibeDoc (375).</p>
+    </div>
   </div>
 </section>
 
@@ -58,14 +78,14 @@ description: "Lin Luo (Calder) builds AI agents with deterministic guardrails an
       <a href="{{ '/projects/' | relative_url }}" class="journey-card">
         <span class="journey-card-icon">{% include icon.html name="layers" size=20 %}</span>
         <h3 class="journey-card-title">Shipped Systems</h3>
-        <p class="journey-card-desc">{{ site.data.projects.size }} research prototypes, open-source agents (1,369 GitHub stars), and {{ hackathons.size }} hackathon builds with live links.</p>
+        <p class="journey-card-desc">{{ site.data.projects.size }} research prototypes, open-source agents (1,370 GitHub stars), and {{ hackathons.size }} hackathon builds with live links.</p>
         <span class="journey-card-link"><span>Explore projects</span> {% include icon.html name="arrow-right" size=14 %}</span>
       </a>
       <a href="{{ '/about/' | relative_url }}" class="journey-card">
         <span class="journey-card-icon">{% include icon.html name="compass" size=20 %}</span>
         <h3 class="journey-card-title">Background &amp; Contact</h3>
         <p class="journey-card-desc">MindLight Tech and DeepWisdom internships, IEEE IRAI 2026 paper, competition awards, and direct contact.</p>
-        <span class="journey-card-link"><span>About Lin Luo</span> {% include icon.html name="arrow-right" size=14 %}</span>
+        <span class="journey-card-link"><span>About Calder (Lin Luo)</span> {% include icon.html name="arrow-right" size=14 %}</span>
       </a>
     </div>
   </div>
@@ -100,7 +120,7 @@ description: "Lin Luo (Calder) builds AI agents with deterministic guardrails an
     </div>
     <ul class="post-list">
       {% for post in site.posts limit:4 %}
-      {% assign words = post.content | number_of_words %}
+      {% assign words = post.content | strip_html | number_of_words %}
       {% assign mins = words | divided_by: 220 | plus: 1 %}
       <li>
         <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}<span class="post-readtime">{{ mins }} min read</span></time>
@@ -131,68 +151,3 @@ description: "Lin Luo (Calder) builds AI agents with deterministic guardrails an
   alt_url="/about/"
   alt_label="About & contact"
 %}
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://calderbuild.github.io/#website",
-      "url": "https://calderbuild.github.io/",
-      "name": "Calder",
-      "alternateName": "Lin Luo",
-      "description": "Lin Luo (Calder) builds AI agents with deterministic guardrails and runs preregistered evaluations to test whether model claims hold up.",
-      "inLanguage": "en",
-      "publisher": {
-        "@id": "https://calderbuild.github.io/#person"
-      }
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": "https://calderbuild.github.io/#profilepage",
-      "url": "https://calderbuild.github.io/",
-      "name": "Lin Luo (Calder) - AI Agent & Evaluation Engineer",
-      "isPartOf": {
-        "@id": "https://calderbuild.github.io/#website"
-      },
-      "dateModified": "2026-12-13",
-      "mainEntity": {
-        "@id": "https://calderbuild.github.io/#person"
-      }
-    },
-    {
-      "@type": "Person",
-      "@id": "https://calderbuild.github.io/#person",
-      "name": "Lin Luo",
-      "alternateName": "Calder",
-      "url": "https://calderbuild.github.io/",
-      "image": "https://github.com/calderbuild.png",
-      "email": "mailto:johnrobertdestiny@gmail.com",
-      "description": "I build AI agents that show their reasoning, and run empirical evaluations to check whether it holds up.",
-      "sameAs": [
-        "https://github.com/calderbuild",
-        "https://x.com/CalderBuild",
-        "https://www.linkedin.com/in/lin-luo-2bb268454/",
-        "https://t.me/CalderBuild"
-      ],
-      "jobTitle": "AI Agent & Evaluation Engineer",
-      "knowsAbout": [
-        "Empirical AI evaluation",
-        "Multi-agent systems",
-        "Inference-time guardrails",
-        "LLM-as-judge calibration",
-        "Group decision making"
-      ],
-      "award": [
-        "IEEE IES SYPA Travel Award, 2026",
-        "Global Finalist, IEEE IES Generative AI Challenge 2026",
-        "2nd Prize, Soul App Agent Hackathon Final",
-        "Best Topic Award, OpenManus Hackathon",
-        "Excellence Award, 12th Nvidia Sky Hackathon",
-        "Star of Tomorrow Special Award, L'Oreal Hackathon"
-      ]
-    }
-  ]
-}
-</script>

@@ -1,0 +1,604 @@
+{%- assign page_lang = page.lang | default: 'en' -%}
+{%- assign is_zh = false -%}
+{%- if page_lang == 'zh-CN' or page_lang == 'zh' -%}
+  {%- assign is_zh = true -%}
+{%- endif -%}
+{%- assign canonical_url = page.url | replace: 'index.html', '' | absolute_url -%}
+{%- assign person_id = site.url | append: '/#person' -%}
+{%- assign website_id = site.url | append: '/#website' -%}
+{%- assign qualityagent_id = site.url | append: '/#qualityagent' -%}
+{%- assign verified_date = site.github_stats.verified_date | default: '2026-12-14' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": "Calder (Lin Luo)",
+      "givenName": "Lin",
+      "familyName": "Luo",
+      "alternateName": ["Calder", "Lin Luo", "calderbuild", "罗林"],
+      "identifier": "calderbuild",
+      "url": {{ site.url | append: '/' | jsonify }},
+      "mainEntityOfPage": {
+        "@id": {{ site.url | append: '/#profilepage' | jsonify }}
+      },
+      "image": {
+        "@type": "ImageObject",
+        "@id": {{ site.url | append: '/#avatar' | jsonify }},
+        "url": {{ site.avatar | jsonify }}
+      },
+      "email": {{ 'mailto:' | append: site.email | jsonify }},
+      "jobTitle": {% if is_zh %}"AI Agent 与实证评测工程师 (AI Agent & Empirical Evaluation Engineer)"{% else %}"AI Agent & Empirical Evaluation Engineer"{% endif %},
+      "description": {% if is_zh %}{{ site.description_zh | jsonify }}{% else %}{{ site.description | jsonify }}{% endif %},
+      "knowsLanguage": ["en", "zh-CN"],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "MindLight Tech Inc. (Auxora)"
+      },
+      "sameAs": {{ site.social.links | jsonify }},
+      "knowsAbout": [
+        "AI Agents",
+        "Multi-Agent Systems",
+        "Empirical AI Evaluation",
+        "Deterministic Guardrails",
+        "Inference-Time Verification",
+        "LLM-as-Judge Calibration",
+        "Retrieval-Augmented Generation (RAG)",
+        "Group Decision Making",
+        "Technical SEO / GEO / AEO"
+      ],
+      "award": [
+        "IEEE IES SYPA Travel Award (2026)",
+        "Global Finalist, IEEE IES Generative AI Challenge 2026 (575 teams)",
+        "2nd Prize, Soul App Agent Hackathon Final (MeetSpot)",
+        "Best Topic Award, OpenManus Hackathon (VibeDoc)",
+        "Excellence Award, 12th Nvidia Sky Hackathon (WeFinance)",
+        "Star of Tomorrow Special Award, L'Oreal Hackathon"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ site.url | append: '/' | jsonify }},
+      "name": "Calder (Lin Luo)",
+      "alternateName": ["Calder", "Lin Luo", "calderbuild", "罗林"],
+      "description": {{ site.description | jsonify }},
+      "inLanguage": ["en", "zh-CN"],
+      "author": { "@id": {{ person_id | jsonify }} },
+      "publisher": { "@id": {{ person_id | jsonify }} }
+    }
+{%- if page.url == '/' -%}
+    ,
+    {
+      "@type": "ProfilePage",
+      "@id": {{ site.url | append: '/#profilepage' | jsonify }},
+      "url": {{ site.url | append: '/' | jsonify }},
+      "name": "Calder (Lin Luo) | AI Agent & Empirical Evaluation Engineer",
+      "description": {{ page.description | default: site.description | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "dateModified": {{ verified_date | jsonify }},
+      "mainEntity": { "@id": {{ person_id | jsonify }} },
+      "about": { "@id": {{ person_id | jsonify }} }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": {{ qualityagent_id | jsonify }},
+      "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
+      "name": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
+      "url": {{ '/about/#research' | absolute_url | jsonify }},
+      "sameAs": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | absolute_url | jsonify }},
+      "datePublished": "2026-09",
+      "inLanguage": "en",
+      "author": [
+        { "@id": {{ person_id | jsonify }} },
+        {
+          "@type": "Person",
+          "name": "A. Matharaarachchi",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "La Trobe University"
+          }
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationEvent",
+        "name": "IEEE IRAI 2026",
+        "location": {
+          "@type": "Place",
+          "name": "Melbourne, Australia"
+        }
+      },
+      "award": [
+        "IEEE IES SYPA Travel Award (2026)",
+        "Global Finalist, IEEE IES Generative AI Challenge 2026"
+      ],
+      "keywords": ["Multi-Agent Systems", "Industrial Defect Diagnosis", "ISO 9001 CAPA", "AIAG-VDA PFMEA", "RAG", "Deterministic Verification"],
+      "description": "Three-agent LangGraph pipeline grounded in a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports, with paired MVTec AD ablations (N=29, Cliff's delta = 0.31, p = 0.005) and deterministic Action Priority lookup fixing a 66% LLM error rate to 100%."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": {{ site.url | append: '/#meetspot' | jsonify }},
+      "name": "MeetSpot",
+      "codeRepository": "https://github.com/calderbuild/MeetSpot",
+      "url": "https://github.com/calderbuild/MeetSpot",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": {{ person_id | jsonify }} },
+      "description": "Multi-party fair meeting-point selection agent pairing geometric center optimization with LLM constraint parsing (542 GitHub stars, 2nd Prize at Soul App Agent Hackathon Final)."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": {{ site.url | append: '/#vibedoc' | jsonify }},
+      "name": "VibeDoc",
+      "codeRepository": "https://github.com/calderbuild/VibeDoc",
+      "url": "https://github.com/calderbuild/VibeDoc",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": {{ person_id | jsonify }} },
+      "description": "AI specification agent converting rough product ideas into PRDs, system architecture diagrams, and executable coding prompts (375 GitHub stars, Best Topic Award at OpenManus Hackathon)."
+    }
+{%- elsif page.url == '/zh/' -%}
+    ,
+    {
+      "@type": "ProfilePage",
+      "@id": {{ site.url | append: '/zh/#profilepage' | jsonify }},
+      "url": {{ '/zh/' | absolute_url | jsonify }},
+      "name": "Calder（罗林 / Lin Luo）| AI Agent 与实证评测工程师",
+      "description": {{ page.description | default: site.description_zh | jsonify }},
+      "inLanguage": "zh-CN",
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "dateModified": {{ verified_date | jsonify }},
+      "mainEntity": { "@id": {{ person_id | jsonify }} },
+      "about": { "@id": {{ person_id | jsonify }} },
+      "breadcrumb": { "@id": {{ '/zh/#breadcrumb' | absolute_url | jsonify }} }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": {{ '/zh/#faq' | absolute_url | jsonify }},
+      "url": {{ '/zh/' | absolute_url | jsonify }},
+      "inLanguage": "zh-CN",
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "about": { "@id": {{ person_id | jsonify }} },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Calder（罗林 / Lin Luo）是谁？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Calder 本名罗林（英文法定名 Lin Luo，GitHub 账号 calderbuild），是一名 AI Agent 与实证评测工程师，聚焦于带确定性护栏的多智能体系统与预注册行为评测。他是 IEEE IRAI 2026 论文 QualityAgent 第一作者，现于 MindLight Tech（Auxora）任 AI Engineer 与 FDE 实习生，曾任 DeepWisdom Agent 算法实习生，并在 GitHub 维护 76 个原创开源仓库，累计 1,370 Stars。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Calder（calderbuild）和雕塑家 Alexander Calder 或同名商业公司有关吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "无关。Calder（罗林 / Lin Luo，@calderbuild）是独立的 AI Agent 与实证评测工程师，与美国雕塑家 Alexander Calder，商业公司 Calder Data / Calder Inference / Calder Technologies，以及律所 Maples and Calder 均无任何关联，也与石油行业同名高管无关。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Calder 的代表开源项目和论文有哪些？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "代表研究包括 IEEE IRAI 2026 第一作者论文 QualityAgent（工业缺陷诊断与 ISO 9001 CAPA / AIAG-VDA PFMEA 自动化生成，获 IEEE IES SYPA 差旅奖及全球 575 队决赛入围）和预注册群聊评测实验 Who Speaks for Whom?。代表开源项目包括 MeetSpot（542 Stars，多人公平选址 Agent）、VibeDoc（375 Stars，AI 需求与架构规格生成工具）、WeFinance（131 Stars，视觉账单解析 Agent）、AgentCut（70 Stars，六智能体视频生产流水线）和 MD_Audit（22 Stars，Markdown SEO 审计 Agent）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何联系 Calder（罗林 / Lin Luo）？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最快联系方式是发送邮件至 johnrobertdestiny@gmail.com。官方个人主页为 https://calderbuild.github.io/，GitHub 为 https://github.com/calderbuild，X 为 @CalderBuild，LinkedIn 为 https://www.linkedin.com/in/lin-luo-2bb268454/，Telegram 为 @CalderBuild。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ '/zh/#breadcrumb' | absolute_url | jsonify }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Calder (Lin Luo)",
+          "item": {{ '/' | absolute_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "中文档案",
+          "item": {{ '/zh/' | absolute_url | jsonify }}
+        }
+      ]
+    }
+{%- elsif page.url == '/about/' -%}
+    ,
+    {
+      "@type": "AboutPage",
+      "@id": {{ '/about/#webpage' | absolute_url | jsonify }},
+      "url": {{ '/about/' | absolute_url | jsonify }},
+      "name": "About Calder (Lin Luo) | AI Agent & Evaluation Engineer",
+      "description": {{ page.description | default: site.description | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "mainEntity": { "@id": {{ person_id | jsonify }} },
+      "about": { "@id": {{ person_id | jsonify }} },
+      "dateModified": {{ verified_date | jsonify }},
+      "breadcrumb": { "@id": {{ '/about/#breadcrumb' | absolute_url | jsonify }} }
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": {{ qualityagent_id | jsonify }},
+      "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
+      "name": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
+      "url": {{ '/about/#research' | absolute_url | jsonify }},
+      "sameAs": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | absolute_url | jsonify }},
+      "datePublished": "2026-09",
+      "inLanguage": "en",
+      "author": [
+        { "@id": {{ person_id | jsonify }} },
+        {
+          "@type": "Person",
+          "name": "A. Matharaarachchi",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "La Trobe University"
+          }
+        }
+      ],
+      "isPartOf": {
+        "@type": "PublicationEvent",
+        "name": "IEEE IRAI 2026",
+        "location": {
+          "@type": "Place",
+          "name": "Melbourne, Australia"
+        }
+      },
+      "award": [
+        "IEEE IES SYPA Travel Award (2026)",
+        "Global Finalist, IEEE IES Generative AI Challenge 2026"
+      ],
+      "description": "Three-agent LangGraph pipeline backed by a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports, demonstrating RAG as the sole statistically significant factor (Cliff's delta = 0.31, p = 0.005) and fixing a 66% LLM table lookup error rate to 100% with deterministic code."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": {{ '/about/#faq' | absolute_url | jsonify }},
+      "url": {{ '/about/' | absolute_url | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "about": { "@id": {{ person_id | jsonify }} },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who is Calder (Lin Luo)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Calder (legal name: Lin Luo; Chinese name: 罗林; GitHub: @calderbuild) is an AI agent and empirical evaluation engineer. He is first author of QualityAgent at IEEE IRAI 2026, an AI Engineer and Evaluation Intern at MindLight Tech Inc. (Auxora), former AI Agent Algorithm Intern at DeepWisdom, and maintainer of 76 original public GitHub repositories totaling 1,370 stars, including MeetSpot (542 stars) and VibeDoc (375 stars)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What did QualityAgent (IEEE IRAI 2026) find?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "QualityAgent tested a three-agent LangGraph pipeline backed by a 219-entry standards knowledge base on industrial defect diagnosis and ISO 9001 CAPA / AIAG-VDA PFMEA reporting. Paired ablations on MVTec AD (15 classes, N=29) showed RAG was the sole statistically significant driver of root-cause accuracy (Cliff's delta = 0.31, p = 0.005). Spot checks caught a 66% LLM error rate on fixed Action Priority table lookups, which deterministic code raised to 100%. While N=20 blind human review backed the root-cause ranking (Full 4.9/5 vs. without RAG 3.7/5), 4-to-5 scale compression pushed internal cross-dimension exact agreement to Cohen's kappa = -0.004, so LLM-as-judge was downgraded to screening only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What did the Who Speaks for Whom? pilot measure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Who Speaks for Whom? is an independent preregistered pilot (seed=41, 30 synthetic multi-party group chats per model) measuring whether LLMs drop constraints stated on behalf of another attendee. Under a baseline prompt instructing models to ignore other people mentioned in the chat, deepseek-v4-pro retained 67/68 (98.5%) self-stated constraints while falling to 44/90 (48.9%) on relayed third-party constraints (Fisher's exact p ~ 0). Rewording one boundary sentence lifted relayed recall on the first 10 chats from 22/34 (64.7%) to 32/34 (94.1%), showing that apparent behavioral bias can stem from one line of prompt wording interacting with indirect speech."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can researchers or engineering teams reach Calder (Lin Luo)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email is fastest at johnrobertdestiny@gmail.com. Calder (Lin Luo) is open to AI evaluation research collaborations, fellowships, agent engineering roles, and open-source work, and maintains verified profiles on GitHub (github.com/calderbuild), LinkedIn (linkedin.com/in/lin-luo-2bb268454), X (@CalderBuild), and Telegram (@CalderBuild)."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ '/about/#breadcrumb' | absolute_url | jsonify }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ '/' | absolute_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About",
+          "item": {{ '/about/' | absolute_url | jsonify }}
+        }
+      ]
+    }
+{%- elsif page.url == '/projects/' -%}
+    ,
+    {
+      "@type": "CollectionPage",
+      "@id": {{ '/projects/#collection' | absolute_url | jsonify }},
+      "url": {{ '/projects/' | absolute_url | jsonify }},
+      "name": "Projects by Calder (Lin Luo) | MeetSpot, VibeDoc, QualityAgent",
+      "description": {{ page.description | default: site.description | jsonify }},
+      "inLanguage": "en",
+      "dateModified": {{ verified_date | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "author": { "@id": {{ person_id | jsonify }} },
+      "mainEntity": { "@id": {{ '/projects/#itemlist' | absolute_url | jsonify }} },
+      "breadcrumb": { "@id": {{ '/projects/#breadcrumb' | absolute_url | jsonify }} }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ '/projects/#breadcrumb' | absolute_url | jsonify }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ '/' | absolute_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": {{ '/projects/' | absolute_url | jsonify }}
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": {{ '/projects/#itemlist' | absolute_url | jsonify }},
+      "name": "Featured Research and Open-Source AI Systems by Calder (Lin Luo)",
+      "numberOfItems": 9,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "ScholarlyArticle",
+            "@id": {{ qualityagent_id | jsonify }},
+            "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
+            "name": "QualityAgent",
+            "url": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | absolute_url | jsonify }},
+            "datePublished": "2026-09",
+            "author": [
+              { "@id": {{ person_id | jsonify }} },
+              {
+                "@type": "Person",
+                "name": "A. Matharaarachchi",
+                "affiliation": {
+                  "@type": "Organization",
+                  "name": "La Trobe University"
+                }
+              }
+            ],
+            "isPartOf": {
+              "@type": "PublicationEvent",
+              "name": "IEEE IRAI 2026"
+            },
+            "description": "Three LangGraph agents backed by a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports (IEEE IRAI 2026 first-author paper)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "TechArticle",
+            "headline": "Who Speaks for Whom? Measuring On-Behalf Constraint Loss in Group Chats",
+            "name": "Who Speaks for Whom?",
+            "url": {{ '/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/' | absolute_url | jsonify }},
+            "datePublished": "2026-12-12",
+            "author": { "@id": {{ person_id | jsonify }} },
+            "publisher": { "@id": {{ person_id | jsonify }} },
+            "description": "Preregistered empirical pilot (seed=41, 30 chats per model) measuring third-party relayed constraint loss and single-sentence prompt sensitivity in multi-party group chats."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": {{ site.url | append: '/#meetspot' | jsonify }},
+            "name": "MeetSpot",
+            "codeRepository": "https://github.com/calderbuild/MeetSpot",
+            "url": "https://github.com/calderbuild/MeetSpot",
+            "programmingLanguage": "Python",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": { "@id": {{ person_id | jsonify }} },
+            "description": "Multi-party fair venue selection agent pairing geometric center optimization with LLM constraint parsing (542 GitHub stars, 2nd Prize at Soul App Agent Hackathon Final)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": {{ site.url | append: '/#vibedoc' | jsonify }},
+            "name": "VibeDoc",
+            "codeRepository": "https://github.com/calderbuild/VibeDoc",
+            "url": "https://github.com/calderbuild/VibeDoc",
+            "programmingLanguage": "Python",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": { "@id": {{ person_id | jsonify }} },
+            "description": "AI specification agent converting early product ideas into PRDs, architecture diagrams, and executable coding prompts (375 GitHub stars, Best Topic Award at OpenManus Hackathon)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": {{ site.url | append: '/#wefinance' | jsonify }},
+            "name": "WeFinance",
+            "codeRepository": "https://github.com/calderbuild/WeFinance",
+            "url": "https://github.com/calderbuild/WeFinance",
+            "programmingLanguage": "Python",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": { "@id": {{ person_id | jsonify }} },
+            "description": "Vision LLM bill extraction and spending summary agent (131 GitHub stars, Excellence Award at 12th Nvidia Sky Hackathon)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": {{ site.url | append: '/#agentcut' | jsonify }},
+            "name": "AgentCut",
+            "codeRepository": "https://github.com/calderbuild/agentcut",
+            "url": "https://github.com/calderbuild/agentcut",
+            "programmingLanguage": "Python",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": { "@id": {{ person_id | jsonify }} },
+            "description": "Six-agent AI video production pipeline with FastAPI SSE, FFmpeg assembly, and zero-API-cost offline FFmpeg/ffprobe contract tests (70 GitHub stars)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": {{ site.url | append: '/#md-audit' | jsonify }},
+            "name": "MD_Audit",
+            "codeRepository": "https://github.com/calderbuild/MD_Audit",
+            "url": "https://github.com/calderbuild/MD_Audit",
+            "programmingLanguage": "Python",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": { "@id": {{ person_id | jsonify }} },
+            "description": "Markdown technical SEO auditing agent combining deterministic rule checks with LLM semantic review (22 GitHub stars)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": {{ site.url | append: '/#negotiation-arena' | jsonify }},
+            "name": "Negotiation Arena",
+            "codeRepository": "https://github.com/calderbuild/negotiation-arena",
+            "url": "https://github.com/calderbuild/negotiation-arena",
+            "programmingLanguage": "TypeScript",
+            "author": { "@id": {{ person_id | jsonify }} },
+            "description": "Two-agent live-streamed negotiation table where both humans inspect every reasoning step (10 GitHub stars)."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "@id": {{ site.url | append: '/#safereceipt' | jsonify }},
+            "name": "SafeReceipt",
+            "codeRepository": "https://github.com/calderbuild/SafeReceipt",
+            "url": "https://github.com/calderbuild/SafeReceipt",
+            "programmingLanguage": ["Solidity", "TypeScript"],
+            "license": "https://opensource.org/licenses/MIT",
+            "author": { "@id": {{ person_id | jsonify }} },
+            "description": "On-chain agent identity and verifiable action receipt protocol deployed on Monad Testnet."
+          }
+        }
+      ]
+    }
+{%- elsif page.layout == 'post' -%}
+    {%- assign post_words = page.content | strip_html | number_of_words -%}
+    ,
+    {
+      "@type": ["BlogPosting", "TechArticle"],
+      "@id": {{ canonical_url | append: '#article' | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | default: page.subtitle | default: site.description | jsonify }},
+      "image": {{ page.image | default: site.og_image | absolute_url | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+      "author": { "@id": {{ person_id | jsonify }} },
+      "publisher": { "@id": {{ person_id | jsonify }} },
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": {{ canonical_url | jsonify }}
+      },
+      {% if page.tags.size > 0 %}"keywords": {{ page.tags | jsonify }},{% endif %}
+      "wordCount": {{ post_words }},
+      "inLanguage": {{ page_lang | jsonify }}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ canonical_url | append: '#breadcrumb' | jsonify }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ '/' | absolute_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": {{ '/blog/' | absolute_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ page.title | jsonify }},
+          "item": {{ canonical_url | jsonify }}
+        }
+      ]
+    }
+{%- elsif page.url == '/blog/' or page.url == '/archive/' or page.url == '/tags/' -%}
+    ,
+    {
+      "@type": "CollectionPage",
+      "@id": {{ canonical_url | append: '#collection' | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "name": {{ page.title | append: ' | ' | append: site.title | jsonify }},
+      "description": {{ page.description | default: site.description | jsonify }},
+      "inLanguage": {{ page_lang | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "author": { "@id": {{ person_id | jsonify }} },
+      "breadcrumb": { "@id": {{ canonical_url | append: '#breadcrumb' | jsonify }} }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ canonical_url | append: '#breadcrumb' | jsonify }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ '/' | absolute_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | jsonify }},
+          "item": {{ canonical_url | jsonify }}
+        }
+      ]
+    }
+{%- else -%}
+    ,
+    {
+      "@type": "WebPage",
+      "@id": {{ canonical_url | append: '#webpage' | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "name": {{ page.title | default: site.title | jsonify }},
+      "inLanguage": {{ page_lang | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} }
+    }
+{%- endif %}
+  ]
+}
+</script>

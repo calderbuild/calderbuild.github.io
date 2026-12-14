@@ -1,19 +1,22 @@
 ---
 layout: default
 title: Writing
-description: "Empirical AI evaluation notes and systems write-ups by Lin Luo (Calder)."
+seo_title: "Empirical AI Evaluation Notes | Calder (Lin Luo)"
+og_title: "Empirical AI Evaluation Notes | Calder (Lin Luo)"
+description: "Empirical AI evaluation notes and multi-agent systems write-ups by Calder (Lin Luo, @calderbuild)."
+last_modified_at: 2026-12-14
 ---
 
 <header class="page-header container">
   <h1 class="page-title">Writing</h1>
-  <p class="page-description">Empirical evaluation notes and systems write-ups. Every number traces directly to an experiment log, peer-reviewed paper, or public repository.</p>
+  <p class="page-description">Empirical evaluation notes and systems write-ups by Calder (Lin Luo). Every number traces directly to an experiment log, peer-reviewed paper, or public repository.</p>
 </header>
 
 <div class="container page-body">
   {% if paginator.posts.size > 0 %}
   <ul class="post-list">
     {% for post in paginator.posts %}
-    {% assign words = post.content | number_of_words %}
+    {% assign words = post.content | strip_html | number_of_words %}
     {% assign mins = words | divided_by: 220 | plus: 1 %}
     <li>
       <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}<span class="post-readtime">{{ mins }} min read</span></time>
@@ -46,7 +49,7 @@ description: "Empirical AI evaluation notes and systems write-ups by Lin Luo (Ca
 {% include journey.html
   next_heading="Next step"
   next_title="Inspect the shipped systems and code"
-  next_desc="Browse 14 research prototypes, open-source agents (1,369 GitHub stars), and 22 hackathon builds referenced in these notes."
+  next_desc="Browse 14 research prototypes, open-source agents (1,370 GitHub stars), and 22 hackathon builds referenced in these notes."
   next_url="/projects/"
   next_label="Browse projects"
   alt_url="/about/"

@@ -4,8 +4,8 @@ title: "Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone"
 subtitle: "Three concrete evaluation failures from an IEEE IRAI 2026 paper and production multi-agent work, and the four checks I run now."
 description: "Empirical lessons from QualityAgent (IEEE IRAI 2026) and production agent auditing: why fixed lookups beat LLMs, why human ranking agreement can hide kappa = -0.004 collapse, and why clean benchmarks flatter brittle systems."
 date: 2026-12-06 10:00:00 +0800
-updated: 2026-12-13 10:00:00 +0800
-author: "Calder"
+updated: 2026-12-14 10:00:00 +0800
+author: "Calder (Lin Luo)"
 tags:
   - Empirical Evaluation
   - Guardrails

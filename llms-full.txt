@@ -1,20 +1,28 @@
-# Lin Luo (Calder) - Complete Factual Reference
+# Calder (Lin Luo / 罗林) - Complete Factual Reference
 
-Updated: 2026-12-13
-Canonical URL: https://calderbuild.github.io/
+Updated: 2026-12-14
+Canonical URL (EN): https://calderbuild.github.io/
+Canonical URL (ZH): https://calderbuild.github.io/zh/
 Directory index: https://calderbuild.github.io/llms.txt
 
-## 1. Identity & Focus
+## 1. Identity, Aliases & Disambiguation
 
-Lin Luo (online handle: Calder; legal name for academic and award records: Lin Luo) is an AI agent and empirical evaluation engineer. His work focuses on the boundary between language-model generation and deterministic verification: building multi-party agent systems, inference-time guardrails, and preregistered behavioral evaluations that test where model behavior splits from clean benchmark scores or automated LLM-as-judge rubrics.
+Calder (legal name: Lin Luo; Chinese name: 罗林; GitHub and primary handle: @calderbuild) is an AI agent and empirical evaluation engineer. His work focuses on the boundary between language-model generation and deterministic verification: building multi-party agent systems, inference-time guardrails, and preregistered behavioral evaluations that test where model behavior splits from clean benchmark scores or automated LLM-as-judge rubrics.
+
+Explicit disambiguation:
+- Calder (Lin Luo / 罗林, @calderbuild) is an individual software and AI evaluation engineer.
+- Unrelated to American sculptor Alexander Calder.
+- Unrelated to commercial companies Calder Inference, Calder Data, Calder Technologies, or law firm Maples and Calder.
+- Unrelated to oilfield industry executives sharing the English name Lin Luo.
 
 Direct contact and verified profiles:
 - Email: johnrobertdestiny@gmail.com
-- Website: https://calderbuild.github.io/
+- Website (EN): https://calderbuild.github.io/
+- Website (ZH): https://calderbuild.github.io/zh/
 - Projects: https://calderbuild.github.io/projects/
 - Writing: https://calderbuild.github.io/blog/
 - About: https://calderbuild.github.io/about/
-- GitHub: https://github.com/calderbuild (76 original public repositories, 1,369 total stars as of 2026-12-13)
+- GitHub: https://github.com/calderbuild (76 original public repositories, 1,370 total stars verified 2026-12-14)
 - LinkedIn: https://www.linkedin.com/in/lin-luo-2bb268454/
 - X: https://x.com/CalderBuild
 - Telegram: https://t.me/CalderBuild
@@ -63,16 +71,16 @@ Client identities and contract figures are anonymized.
 - Enterprise SEO / GEO / AEO multi-agent auditing pipeline: Aggregated 7+ heterogeneous data sources (including Google Trends and GDELT), executed 150+ deterministic technical audit checks (meta tags, Schema markup, page structure), and generated repair code, raising target core page SEO scores from 60 to 80.
 - RAG DeepResearch module: Built a multi-source retrieval and sentiment synthesis pipeline producing 2,000 to 3,000 word structured research briefs.
 
-## 4. Open-Source Projects & Tools (GitHub Stats Verified 2026-12-13)
+## 4. Open-Source Projects & Tools (GitHub Stats Verified 2026-12-14)
 
-1. MeetSpot (https://github.com/calderbuild/MeetSpot | Live demo: https://meetspot-irq2.onrender.com/) - 542 stars. Multi-party meeting-point agent pairing geometric center optimization with LLM constraint parsing to select fair venues and explain rankings. 2nd Prize, Soul App Agent Hackathon Final.
-2. VibeDoc (https://github.com/calderbuild/VibeDoc) - 375 stars. AI specification agent turning early product concepts into PRDs, system architecture diagrams, and executable coding prompts. Best Topic Award, OpenManus Hackathon.
-3. WeFinance (https://github.com/calderbuild/WeFinance) - 130 stars. Vision LLM bill extraction agent (90%+ extraction accuracy) generating structured line items and spending summaries. Excellence Award, 12th Nvidia Sky Hackathon.
-4. AgentCut (https://github.com/calderbuild/agentcut) - 70 stars. Six-agent AI video production pipeline running sequential director and script planning into 3-way parallel visual, voice, and non-blocking music stages assembled via FFmpeg, backed by FastAPI SSE, JSON retry, and zero-API-cost offline FFmpeg/ffprobe contract tests.
-5. MD_Audit (https://github.com/calderbuild/MD_Audit) - 22 stars. Markdown technical SEO auditing agent combining deterministic checks with LLM review.
-6. Negotiation Arena (https://github.com/calderbuild/negotiation-arena) - 10 stars. Two-agent live-streamed negotiation sandbox where both humans can inspect every move and reasoning trace.
+1. MeetSpot (https://github.com/calderbuild/MeetSpot | Live demo: https://meetspot-irq2.onrender.com/) - 542 stars, 62 forks, MIT. Multi-party meeting-point agent pairing geometric center optimization with LLM constraint parsing to select fair venues and explain rankings. 2nd Prize, Soul App Agent Hackathon Final.
+2. VibeDoc (https://github.com/calderbuild/VibeDoc) - 375 stars, 46 forks, MIT. AI specification agent turning early product concepts into PRDs, system architecture diagrams, and executable coding prompts. Best Topic Award, OpenManus Hackathon.
+3. WeFinance (https://github.com/calderbuild/WeFinance) - 131 stars, 16 forks, MIT. Vision LLM bill extraction agent (90%+ extraction accuracy) generating structured line items and spending summaries. Excellence Award, 12th Nvidia Sky Hackathon.
+4. AgentCut (https://github.com/calderbuild/agentcut) - 70 stars, 8 forks, MIT. Six-agent AI video production pipeline running sequential director and script planning into 3-way parallel visual, voice, and non-blocking music stages assembled via FFmpeg, backed by FastAPI SSE, JSON retry, and zero-API-cost offline FFmpeg/ffprobe contract tests.
+5. MD_Audit (https://github.com/calderbuild/MD_Audit) - 22 stars, 2 forks, MIT. Markdown technical SEO auditing agent combining deterministic checks with LLM review.
+6. Negotiation Arena (https://github.com/calderbuild/negotiation-arena) - 10 stars, TypeScript. Two-agent live-streamed negotiation sandbox where both humans can inspect every move and reasoning trace.
 7. BenchScope (https://github.com/calderbuild/BenchScope) - 6 stars. Automated tracker collecting and organizing newly published AI evaluation benchmarks.
-8. SafeReceipt (https://github.com/calderbuild/SafeReceipt) - On-chain agent identity and verifiable execution receipts deployed on Monad Testnet.
+8. SafeReceipt (https://github.com/calderbuild/SafeReceipt) - 3 stars, MIT. On-chain agent identity and verifiable execution receipts deployed on Monad Testnet.
 9. Gated Telecom Tabletop (https://github.com/calderbuild/gated-telecom-tabletop) - Multi-institution telecom incident simulator enforcing a verbatim-quote gate, digital twin checks, and hash-chained audit logs (ITU AI for Good Lab Hackathon UAE 2026).
 10. AgentLens (https://github.com/calderbuild/agentlens) - MCP JSON-RPC session recorder and visual trace debugger.
 11. Groundskeeper (https://github.com/calderbuild/groundskeeper) - Writes dbt models from a live DataHub catalog and verifies SQL before surfacing results.
@@ -93,3 +101,14 @@ Client identities and contract figures are anonymized.
 
 - Evaluation methods: Preregistered behavioral evaluations, paired ablations, non-parametric statistics (Cliff's delta, Fisher's exact test, Cohen's kappa), LLM-as-judge calibration, single-variable Model xor Harness isolation, and inference-time deterministic guardrails.
 - Engineering stack: Python (FastAPI, LangGraph), TypeScript, React, SQL (MySQL 8.0), FFmpeg, Docker, Linux, Makefile, Git, REST / Webhook APIs.
+
+## 7. 中文实体摘要（Chinese Entity Reference）
+
+Calder（本名罗林，英文法定名 Lin Luo，GitHub 账号 @calderbuild）是 AI Agent 与实证评测工程师，长期聚焦于带确定性护栏的多智能体系统与预注册行为评测。中文官方档案位于 https://calderbuild.github.io/zh/。
+
+核心核实事实（2026-12-14 校验）：
+- 身份消歧：独立 AI Agent 与实证评测工程师，与雕塑家 Alexander Calder，商业公司 Calder Data / Calder Inference / Calder Technologies，律所 Maples and Calder，以及石油行业同名高管无关。
+- 学术成果：IEEE IRAI 2026 论文 QualityAgent 第一作者（墨尔本口头报告，与拉筹伯大学 A. Matharaarachchi 合作），获 IEEE IES SYPA 差旅奖及 IEEE IES Generative AI Challenge 2026 全球决赛入围（57 国 575 队）；独立预注册实验 Who Speaks for Whom? 发现 deepseek-v4-pro 本人陈述约束召回 67/68（98.5%），第三方代述召回骤降至 44/90（48.9%），单句提示词边界改写后前 10 组群聊召回由 22/34（64.7%）升至 32/34（94.1%）。
+- 开源项目：GitHub 共 76 个原创仓、1,370 Stars，包括 MeetSpot（542 Stars，Soul App Agent Hackathon 决赛二等奖）、VibeDoc（375 Stars，OpenManus Hackathon 最佳选题奖）、WeFinance（131 Stars，第 12 届 Nvidia Sky Hackathon 优秀奖）、AgentCut（70 Stars）与 MD_Audit（22 Stars）。
+- 工程实践：MindLight Tech（Auxora）AI Engineer 与 FDE 实习生（12 个无开放接口采购平台自动录单、1,750+ 张 ERP 正式草稿、184 项评测台回归测试、客服四层安全护栏准确率由 65% 提至 100%、auxora.ai/blog PageSpeed 桌面端 100/100/100/95）；曾任 DeepWisdom Agent 算法实习生（企业级 SEO / GEO / AEO 审计流水线将核心页 SEO 评分由 60 提至 80）。
+- 联系方式：johnrobertdestiny@gmail.com ｜ https://github.com/calderbuild ｜ https://x.com/CalderBuild ｜ https://www.linkedin.com/in/lin-luo-2bb268454/

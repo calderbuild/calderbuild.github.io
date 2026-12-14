@@ -1,5 +1,10 @@
+{%- assign page_lang = page.lang | default: 'en' -%}
+{%- assign is_zh = false -%}
+{%- if page_lang == 'zh-CN' or page_lang == 'zh' -%}
+  {%- assign is_zh = true -%}
+{%- endif -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ page_lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,20 +20,13 @@
     })();
   </script>
 
-  {% seo %}
-  {% if page.url == '/404.html' %}
-  <meta name="robots" content="noindex, follow">
-  {% else %}
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  {% endif %}
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Lin Luo (Calder) - AI agent and empirical evaluation engineer">
-  <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ '/llms.txt' | relative_url }}">
+  {% include seo-head.html %}
+  {% include schema-graph.html %}
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@600;700;800&display=swap"></noscript>
 
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/img/favicon.svg' | relative_url }}">
@@ -48,27 +46,31 @@
   {% endif %}
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">{% if is_zh %}跳至正文{% else %}Skip to content{% endif %}</a>
 
   <header class="site-header">
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" aria-label="{% if is_zh %}主导航{% else %}Main{% endif %}">
       <a href="{{ '/' | relative_url }}" class="nav-brand">
-        <span class="nav-brand-name">Calder</span>
-        <span class="nav-role">{{ site.tagline }}</span>
+        <span class="nav-brand-name">{{ site.short_title | default: 'Calder' }}</span>
+        <span class="nav-role">{% if is_zh %}{{ site.tagline_zh }}{% else %}{{ site.tagline }}{% endif %}</span>
       </a>
       <ul class="nav-links">
-        <li><a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a></li>
-        {% if site.posts.size > 0 %}
-        <li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' or page.url == '/archive/' or page.url contains '/tags/' %} aria-current="page"{% endif %}>Writing</a></li>
+        {% if is_zh %}
+        <li><a href="{{ '/' | relative_url }}" hreflang="en" lang="en">English</a></li>
         {% endif %}
-        <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+        <li><a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>{% if is_zh %}项目{% else %}Projects{% endif %}</a></li>
+        {% if site.posts.size > 0 %}
+        <li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' or page.url == '/archive/' or page.url contains '/tags/' %} aria-current="page"{% endif %}>{% if is_zh %}文章{% else %}Writing{% endif %}</a></li>
+        {% endif %}
+        <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>{% if is_zh %}关于{% else %}About{% endif %}</a></li>
+        <li><a href="{{ '/zh/' | relative_url }}" class="nav-lang" hreflang="zh-CN" lang="zh-CN"{% if page.url == '/zh/' %} aria-current="page"{% endif %}>中文</a></li>
       </ul>
       <div class="nav-actions">
         <a href="mailto:{{ site.email }}" class="nav-cta">
           {% include icon.html name="mail" size=15 %}
-          <span>Email</span>
+          <span>{% if is_zh %}邮件联系{% else %}Email{% endif %}</span>
         </a>
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch color theme" aria-pressed="false" title="Switch light or dark theme">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="{% if is_zh %}切换明暗主题{% else %}Switch color theme{% endif %}" aria-pressed="false" title="{% if is_zh %}切换浅色或深色主题{% else %}Switch light or dark theme{% endif %}">
           <span class="theme-icon theme-icon--sun">{% include icon.html name="sun" size=16 %}</span>
           <span class="theme-icon theme-icon--moon">{% include icon.html name="moon" size=16 %}</span>
         </button>
@@ -84,10 +86,10 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-identity">
-          <p class="footer-name">Lin Luo (Calder)</p>
-          <p class="footer-tagline">{{ site.tagline }}</p>
+          <p class="footer-name">{% if is_zh %}Calder（罗林 / Lin Luo）{% else %}Calder (Lin Luo){% endif %}</p>
+          <p class="footer-tagline">{% if is_zh %}{{ site.tagline_zh }}{% else %}{{ site.tagline }}{% endif %}</p>
         </div>
-        <ul class="footer-links" aria-label="Profiles and feeds">
+        <ul class="footer-links" aria-label="{% if is_zh %}官方主页与订阅{% else %}Profiles and feeds{% endif %}">
           {%- assign footer_has_email = false -%}
           {% for link in site.links %}
           {%- assign l_key = link.title | downcase | strip -%}
@@ -130,13 +132,19 @@
         </ul>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copy">&copy; {{ 'now' | date: '%Y' }} Lin Luo (Calder)</p>
-        {% if site.posts.size > 0 %}
-        <ul class="footer-meta-links" aria-label="Site index">
+        <p class="footer-copy">&copy; {{ 'now' | date: '%Y' }} Calder (Lin Luo / 罗林)</p>
+        <ul class="footer-meta-links" aria-label="{% if is_zh %}站点索引{% else %}Site index{% endif %}">
+          {% if is_zh %}
+          <li><a href="{{ '/' | relative_url }}" hreflang="en" lang="en">English Home</a></li>
+          {% else %}
+          <li><a href="{{ '/zh/' | relative_url }}" hreflang="zh-CN" lang="zh-CN">中文主页</a></li>
+          {% endif %}
+          {% if site.posts.size > 0 %}
           <li><a href="{{ '/archive/' | relative_url }}">Archive</a></li>
           <li><a href="{{ '/tags/' | relative_url }}">Tags</a></li>
+          {% endif %}
+          <li><a href="{{ '/llms.txt' | relative_url }}">llms.txt</a></li>
         </ul>
-        {% endif %}
       </div>
     </div>
   </footer>

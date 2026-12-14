@@ -1,4 +1,4 @@
-# Stars verified 2026-12-13 from `gh repo list calderbuild --source` (76 original public repos, 1,369 total stars).
+# Stars verified 2026-12-14 from GitHub API `users/calderbuild/repos` (76 original public repos, 1,370 total stars).
 # featured: shown on the homepage under Selected work, in this order.
 # category: research | systems | tools (used by /projects/ filter bar).
 
@@ -53,7 +53,7 @@
   problem: "Bill photos hold financial records nobody types in by hand."
   what: "Extracts structured line items from bill images with a vision LLM (90%+ extraction accuracy) and converts them into personal spending summaries."
   proof: "Excellence Award, 12th Nvidia Sky Hackathon"
-  stars: 130
+  stars: 131
   tech: [Vision LLMs, Python]
   url: https://github.com/calderbuild/WeFinance
   featured: true

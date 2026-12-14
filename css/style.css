@@ -1945,3 +1945,108 @@ dl.faq-list > dd {
     animation: none !important;
   }
 }
+
+/* Bilingual CJK typography (zero webfont download cost) */
+:lang(zh),
+:lang(zh-CN) {
+  --font-display: 'Schibsted Grotesk', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-body: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:lang(zh) body,
+:lang(zh-CN) body {
+  line-height: 1.75;
+}
+
+:lang(zh) h1, :lang(zh) h2, :lang(zh) h3,
+:lang(zh-CN) h1, :lang(zh-CN) h2, :lang(zh-CN) h3 {
+  letter-spacing: -0.01em;
+  line-height: 1.28;
+}
+
+/* Language pill in nav */
+.nav-links a.nav-lang {
+  font-size: 0.84rem;
+  border: 1px solid var(--rule);
+  padding: 0.34rem 0.62rem;
+}
+
+.nav-links a.nav-lang[aria-current="page"] {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* AEO Direct-Answer Entity Brief */
+.entity-brief {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.entity-brief--inline {
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.entity-brief-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.entity-brief p {
+  font-size: 0.98rem;
+  line-height: 1.64;
+  color: var(--ink);
+  max-width: 72ch;
+}
+
+.entity-brief--section {
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Quick facts grid for bilingual entity page */
+.zh-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 var(--space-xl);
+}
+
+.zh-fact-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.zh-fact-k {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.zh-fact-v {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .zh-facts {
+    grid-template-columns: 1fr;
+  }
+}

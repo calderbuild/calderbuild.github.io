@@ -1,9 +1,12 @@
 ---
 layout: page
 title: About
-lede: "Lin Luo (Calder). I build multi-agent systems with deterministic guardrails and run empirical evaluations to test where model behavior splits from headline metrics."
-description: "Lin Luo (Calder) builds production AI agents and empirical evaluations. MindLight Tech intern, DeepWisdom alumni, IEEE IRAI 2026 first author, 1,369 GitHub stars."
+seo_title: "About Calder (Lin Luo) | AI Agent & Evaluation Engineer"
+og_title: "About Calder (Lin Luo) | AI Agent & Evaluation Engineer"
+lede: "Calder (Lin Luo, @calderbuild). I build multi-agent systems with deterministic guardrails and run empirical evaluations to test where model behavior splits from headline metrics."
+description: "Calder (Lin Luo, @calderbuild) builds production AI agents and empirical evaluations. MindLight Tech intern, DeepWisdom alumni, IEEE IRAI 2026 first author, 1,370 GitHub stars."
 permalink: /about/
+last_modified_at: 2026-12-14
 next_heading: "Next step"
 next_title: "See the shipped systems and empirical write-ups"
 next_desc: "Browse 14 research prototypes, open-source agents, and tools, or read the pilot reports behind the numbers above."
@@ -13,7 +16,12 @@ alt_url: "/blog/"
 alt_label: "Read writing"
 ---
 
-My work sits at the boundary between what a language model generates and what deterministic code can verify. That shows up in multi-party agents where more than one person has a stake in the outcome ([MeetSpot](https://github.com/calderbuild/MeetSpot), [Who Speaks for Whom?](/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/), [Negotiation Arena](https://github.com/calderbuild/negotiation-arena)), accountability tooling ([SafeReceipt](https://github.com/calderbuild/SafeReceipt)), and production evaluation harnesses built for messy real inputs instead of clean demos.
+<div class="entity-brief entity-brief--inline">
+  <p class="entity-brief-label">Entity Summary</p>
+  <p>Calder (legal name Lin Luo, Chinese name 罗林, handle @calderbuild) is an independent AI agent and empirical evaluation engineer, unrelated to sculptor Alexander Calder or commercial firms sharing the Calder name. He works at MindLight Tech Inc. (Auxora), previously interned at DeepWisdom, authored QualityAgent (IEEE IRAI 2026), and maintains 76 open-source repositories (1,370 GitHub stars).</p>
+</div>
+
+My work sits at the boundary between what a language model generates and what deterministic code can verify. That shows up in multi-party agents where more than one person has a stake in the outcome ([MeetSpot](https://github.com/calderbuild/MeetSpot), [Who Speaks for Whom?](/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/), [Negotiation Arena](https://github.com/calderbuild/negotiation-arena)), accountability tooling ([SafeReceipt](https://github.com/calderbuild/SafeReceipt)), and production evaluation harnesses built for messy real inputs instead of clean demos. A concise Chinese profile is available at [calderbuild.github.io/zh/](/zh/).
 
 ## Experience
 
@@ -41,8 +49,8 @@ My work sits at the boundary between what a language model generates and what de
 - Global Finalist, IEEE IES Generative AI Challenge 2026 (Team GenAgent, 575 teams from 57 countries)
 - 2nd Prize, Soul App Agent Hackathon Final (MeetSpot, 542 GitHub stars)
 - Best Topic Award, OpenManus Hackathon (VibeDoc, 375 GitHub stars)
-- Excellence Award, 12th Nvidia Sky Hackathon (WeFinance, 130 GitHub stars)
-- Star of Tomorrow Special Award, L'Oréal Hackathon
+- Excellence Award, 12th Nvidia Sky Hackathon (WeFinance, 131 GitHub stars)
+- Star of Tomorrow Special Award, L'Oreal Hackathon
 
 All 22 competition builds are listed in the [hackathon log](/projects/#hackathons).
 
@@ -57,7 +65,7 @@ Day-to-day stack: Python (FastAPI, LangGraph), TypeScript, React, SQL (MySQL 8.0
 Email is fastest: [{{ site.email }}](mailto:{{ site.email }}). I am open to AI evaluation research collaborations, fellowships, agent engineering roles, and open-source work.
 
 - Email: [{{ site.email }}](mailto:{{ site.email }})
-- GitHub: [github.com/calderbuild](https://github.com/calderbuild) (76 original public repos, 1,369 stars)
+- GitHub: [github.com/calderbuild](https://github.com/calderbuild) (76 original public repos, 1,370 stars)
 - LinkedIn: [linkedin.com/in/lin-luo-2bb268454](https://www.linkedin.com/in/lin-luo-2bb268454/)
 - X: [@CalderBuild](https://x.com/CalderBuild)
 - Telegram: [@CalderBuild](https://t.me/CalderBuild)
@@ -65,80 +73,12 @@ Email is fastest: [{{ site.email }}](mailto:{{ site.email }}). I am open to AI e
 ## Frequently asked
 
 <dl class="faq-list">
-  <dt>Who is Lin Luo (Calder)?</dt>
-  <dd>Lin Luo (online handle: Calder) is an AI agent and empirical evaluation engineer. He is first author of QualityAgent at IEEE IRAI 2026, an AI Engineer and Evaluation Intern at MindLight Tech Inc. (Auxora), former AI Agent Algorithm Intern at DeepWisdom, and maintainer of 76 original public GitHub repositories totaling 1,369 stars, including MeetSpot (542 stars) and VibeDoc (375 stars).</dd>
+  <dt>Who is Calder (Lin Luo)?</dt>
+  <dd>Calder (legal name: Lin Luo; Chinese name: 罗林; GitHub: @calderbuild) is an AI agent and empirical evaluation engineer. He is first author of QualityAgent at IEEE IRAI 2026, an AI Engineer and Evaluation Intern at MindLight Tech Inc. (Auxora), former AI Agent Algorithm Intern at DeepWisdom, and maintainer of 76 original public GitHub repositories totaling 1,370 stars, including MeetSpot (542 stars) and VibeDoc (375 stars).</dd>
   <dt>What did QualityAgent (IEEE IRAI 2026) find?</dt>
   <dd>QualityAgent tested a three-agent LangGraph pipeline backed by a 219-entry standards knowledge base on industrial defect diagnosis and ISO 9001 CAPA / AIAG-VDA PFMEA reporting. Paired ablations on MVTec AD (15 classes, N=29) showed RAG was the sole statistically significant driver of root-cause accuracy (Cliff's delta = 0.31, p = 0.005). Spot checks caught a 66% LLM error rate on fixed Action Priority table lookups, which deterministic code raised to 100%. While N=20 blind human review backed the root-cause ranking (Full 4.9/5 vs. without RAG 3.7/5), 4-to-5 scale compression pushed internal cross-dimension exact agreement to Cohen's kappa = -0.004, so LLM-as-judge was downgraded to screening only.</dd>
   <dt>What did the Who Speaks for Whom? pilot measure?</dt>
   <dd>Who Speaks for Whom? is an independent preregistered pilot (seed=41, 30 synthetic multi-party group chats per model) measuring whether LLMs drop constraints stated on behalf of another attendee. Under a baseline prompt instructing models to ignore other people mentioned in the chat, deepseek-v4-pro retained 67/68 (98.5%) self-stated constraints while falling to 44/90 (48.9%) on relayed third-party constraints (Fisher's exact p ~ 0). Rewording one boundary sentence lifted relayed recall on the first 10 chats from 22/34 (64.7%) to 32/34 (94.1%), showing that apparent behavioral bias can stem from one line of prompt wording interacting with indirect speech.</dd>
-  <dt>How can researchers or engineering teams reach Lin Luo?</dt>
-  <dd>Email is fastest at johnrobertdestiny@gmail.com. Lin Luo is open to AI evaluation research collaborations, fellowships, agent engineering roles, and open-source work, and also maintains active profiles on GitHub (github.com/calderbuild), LinkedIn (linkedin.com/in/lin-luo-2bb268454), X (@CalderBuild), and Telegram (@CalderBuild).</dd>
+  <dt>How can researchers or engineering teams reach Calder (Lin Luo)?</dt>
+  <dd>Email is fastest at johnrobertdestiny@gmail.com. Calder (Lin Luo) is open to AI evaluation research collaborations, fellowships, agent engineering roles, and open-source work, and maintains verified profiles on GitHub (github.com/calderbuild), LinkedIn (linkedin.com/in/lin-luo-2bb268454), X (@CalderBuild), and Telegram (@CalderBuild).</dd>
 </dl>
-
-{::nomarkdown}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "FAQPage",
-      "@id": "https://calderbuild.github.io/about/#faq",
-      "url": "https://calderbuild.github.io/about/",
-      "inLanguage": "en",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Who is Lin Luo (Calder)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Lin Luo (online handle: Calder) is an AI agent and empirical evaluation engineer. He is first author of QualityAgent at IEEE IRAI 2026, an AI Engineer and Evaluation Intern at MindLight Tech Inc. (Auxora), former AI Agent Algorithm Intern at DeepWisdom, and maintainer of 76 original public GitHub repositories totaling 1,369 stars, including MeetSpot (542 stars) and VibeDoc (375 stars)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What did QualityAgent (IEEE IRAI 2026) find?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "QualityAgent tested a three-agent LangGraph pipeline backed by a 219-entry standards knowledge base on industrial defect diagnosis and ISO 9001 CAPA / AIAG-VDA PFMEA reporting. Paired ablations on MVTec AD (15 classes, N=29) showed RAG was the sole statistically significant driver of root-cause accuracy (Cliff's delta = 0.31, p = 0.005). Spot checks caught a 66% LLM error rate on fixed Action Priority table lookups, which deterministic code raised to 100%. While N=20 blind human review backed the root-cause ranking (Full 4.9/5 vs. without RAG 3.7/5), 4-to-5 scale compression pushed internal cross-dimension exact agreement to Cohen's kappa = -0.004, so LLM-as-judge was downgraded to screening only."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What did the Who Speaks for Whom? pilot measure?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Who Speaks for Whom? is an independent preregistered pilot (seed=41, 30 synthetic multi-party group chats per model) measuring whether LLMs drop constraints stated on behalf of another attendee. Under a baseline prompt instructing models to ignore other people mentioned in the chat, deepseek-v4-pro retained 67/68 (98.5%) self-stated constraints while falling to 44/90 (48.9%) on relayed third-party constraints (Fisher's exact p ~ 0). Rewording one boundary sentence lifted relayed recall on the first 10 chats from 22/34 (64.7%) to 32/34 (94.1%), showing that apparent behavioral bias can stem from one line of prompt wording interacting with indirect speech."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How can researchers or engineering teams reach Lin Luo?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Email is fastest at johnrobertdestiny@gmail.com. Lin Luo is open to AI evaluation research collaborations, fellowships, agent engineering roles, and open-source work, and also maintains active profiles on GitHub (github.com/calderbuild), LinkedIn (linkedin.com/in/lin-luo-2bb268454), X (@CalderBuild), and Telegram (@CalderBuild)."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://calderbuild.github.io/about/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://calderbuild.github.io/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "About",
-          "item": "https://calderbuild.github.io/about/"
-        }
-      ]
-    }
-  ]
-}
-</script>
-{:/}

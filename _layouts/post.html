@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{% assign words = content | number_of_words %}
+{% assign words = page.content | strip_html | number_of_words %}
 {% assign mins = words | divided_by: 220 | plus: 1 %}
 
 <article class="post-article">
@@ -43,7 +43,7 @@ layout: default
 
   <aside class="container container-narrow post-foot-wrap" aria-label="About the author">
     <div class="post-foot">
-      <p class="post-foot-author">Written by <a href="{{ '/about/' | relative_url }}">Lin Luo (Calder)</a>. Every number in this note traces to an experiment log, paper, or repository.</p>
+      <p class="post-foot-author">Written by <a href="{{ '/about/' | relative_url }}">Calder (Lin Luo)</a>. Every number in this note traces to an experiment log, paper, or repository.</p>
       <div class="post-foot-actions">
         <a href="{{ '/projects/' | relative_url }}" class="post-foot-link">{% include icon.html name="layers" size=14 %}<span>See projects</span></a>
         <a href="{{ '/blog/' | relative_url }}" class="post-foot-link">{% include icon.html name="book" size=14 %}<span>All writing</span></a>
@@ -73,65 +73,3 @@ layout: default
   </nav>
   {% endif %}
 </article>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": {{ page.title | jsonify }},
-  "description": {{ page.description | default: page.subtitle | default: site.description | jsonify }},
-  "image": {{ page.image | default: '/img/og-image.png' | absolute_url | jsonify }},
-  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-  "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
-  "author": {
-    "@type": "Person",
-    "name": "Lin Luo",
-    "alternateName": "Calder",
-    "url": "https://calderbuild.github.io/about/",
-    "sameAs": [
-      "https://github.com/calderbuild",
-      "https://x.com/CalderBuild",
-      "https://www.linkedin.com/in/lin-luo-2bb268454/"
-    ]
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Lin Luo",
-    "alternateName": "Calder",
-    "url": "https://calderbuild.github.io/"
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": {{ page.url | absolute_url | jsonify }}
-  },
-  {% if page.tags.size > 0 %}"keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}
-  "wordCount": {{ words }},
-  "inLanguage": "en"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": {{ '/' | absolute_url | jsonify }}
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Writing",
-      "item": {{ '/blog/' | absolute_url | jsonify }}
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": {{ page.title | jsonify }},
-      "item": {{ page.url | absolute_url | jsonify }}
-    }
-  ]
-}
-</script>

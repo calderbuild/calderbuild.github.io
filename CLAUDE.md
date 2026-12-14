@@ -18,7 +18,9 @@ Always run `JEKYLL_ENV=production bundle exec jekyll build` before pushing and v
 
 `default.html` is the root layout. Both `post.html` and `page.html` extend it.
 
-- `_layouts/default.html`: sticky header with brand mark, primary navigation (`Projects`, `Writing`, `About`), direct `Email` CTA, and Light/Dark theme toggle (`data-theme` persisted in `localStorage` with pre-paint inline init); structured footer built from `site.links` + Email + RSS + Archive/Tags. Loads Google Fonts, GA4, `{% seo %}`, `img/favicon.svg` + `img/favicon.ico`, and `assets/js/site.js`.
+- `_layouts/default.html`: sticky header with brand mark, primary navigation (`Projects`, `Writing`, `About`, `中文` / `English`), direct `Email` CTA, and Light/Dark theme toggle (`data-theme` persisted in `localStorage` with pre-paint inline init); structured footer built from `site.links` + Email + RSS + Chinese/English link + Archive/Tags + `llms.txt`. Loads Google Fonts asynchronously (`rel="preload"` + `<noscript>`), GA4, `_includes/seo-head.html`, `_includes/schema-graph.html`, `img/favicon.svg` + `img/favicon.ico`, and `assets/js/site.js`.
+- `_includes/seo-head.html`: deterministic SEO `<title>`, canonical, bidirectional `hreflang` (`en` / `zh-CN` / `x-default`), Open Graph (with `og:locale` / `og:locale:alternate` and article/profile metadata), Twitter Cards (`@CalderBuild` for both `twitter:site` and `twitter:creator`), `rel="me"`, and `llms.txt` / `llms-full.txt` alternates. Replaces `{% seo %}` to eliminate `Organization` publisher collisions and `@Calder` creator bugs.
+- `_includes/schema-graph.html`: single unified Schema.org `@graph` per page anchored to `https://calderbuild.github.io/#person` (`Calder (Lin Luo)`, aliases `Calder`, `Lin Luo`, `calderbuild`, `罗林`) and `#website`, plus page-specific `ProfilePage`, `AboutPage`, `CollectionPage`, `FAQPage`, `ScholarlyArticle`, `SoftwareSourceCode`, `["BlogPosting", "TechArticle"]`, and `BreadcrumbList`.
 - `_layouts/post.html`: breadcrumb back to `/blog/`, date, reading time, copy-link button (`.copy-link-btn`), tag chips, `.prose` body, author block, prev/next post navigation.
 - `_layouts/page.html`: page header (`title` + optional `lede`), `.prose` body, and optional bottom `journey.html` CTA driven by `next_*` front matter.
 - `_includes/icon.html`: inline stroke SVG icons (`name`, optional `size`).
@@ -28,12 +30,13 @@ Always run `JEKYLL_ENV=production bundle exec jekyll build` before pushing and v
 
 ### Pages & Routing
 
-- `index.html`: Hero claim + 4-claim linked evidence trace, 3-card `.journey-strip` / `.journey-grid` ("Start where it matters"), `Now`, `Selected work` (6 featured items), `Recent writing`, `journey.html` CTA, and `WebSite` + `ProfilePage` + `Person` JSON-LD `@graph`.
-- `projects.html` (`/projects/`): interactive `.filter-bar` (`All`, `Research & Evals`, `Open Source`, `Tools`) filtering all 14 items in `_data/projects.yml`, followed by the 22-build `#hackathons` log table, `journey.html`, and `CollectionPage` + `ItemList` + `BreadcrumbList` JSON-LD.
+- `index.html`: Hero claim + 4-claim linked evidence trace, 54-word AEO entity brief, 3-card `.journey-strip` / `.journey-grid` ("Start where it matters"), `Now`, `Selected work` (6 featured items), `Recent writing`, and `journey.html` CTA. Paired with `/zh/` via bidirectional `hreflang`.
+- `zh/index.md` (`/zh/`): Canonical Chinese entity & portfolio landing page (`lang="zh-CN"`) with direct-answer entity brief, explicit disambiguation, research summaries, open-source project table, engineering experience, and Chinese `.faq-list` matching `FAQPage` JSON-LD.
+- `projects.html` (`/projects/`): 51-word AEO portfolio brief, interactive `.filter-bar` (`All`, `Research & Evals`, `Open Source`, `Tools`) filtering all 14 items in `_data/projects.yml`, followed by the 22-build `#hackathons` log table and `journey.html`.
 - `blog/index.html` (`/blog/`): paginated list of empirical notes with reading time and topic chips, plus `journey.html`. Must stay at `blog/index.html` for `jekyll-paginate` (`paginate_path: "/blog/page:num/"`).
-- `about.md` (`/about/`): executive summary, MindLight Tech & DeepWisdom experience, `#research` (QualityAgent + Who Speaks for Whom?), awards, methods & tools, contact links, visible `.faq-list` Q&As, and matching `FAQPage` + `BreadcrumbList` JSON-LD. Uses `layout: page` with `next_*` journey front matter.
-- `archive.html`, `tags/index.html`, `404.html`: chronological index, topic index with jump pills, and clean 404 navigation page.
-- `llms.txt`, `llms-full.txt`, `robots.txt`: GEO/AEO machine-readable site directory, complete factual corpus, and explicit crawler allowlist (`Googlebot`, `Bingbot`, `Applebot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `*`) with sitemap pointer.
+- `about.md` (`/about/`): 55-word AEO entity summary, MindLight Tech & DeepWisdom experience, `#research` (QualityAgent + Who Speaks for Whom?), awards, methods & tools, contact links, and visible `.faq-list` Q&As matching `FAQPage` JSON-LD. Uses `layout: page` with `next_*` journey front matter.
+- `archive.html`, `tags/index.html`, `404.html`: chronological index, topic index with jump pills, and clean 404 navigation page (`noindex, follow`, no canonical).
+- `llms.txt`, `llms-full.txt`, `robots.txt`: GEO/AEO machine-readable site directory, bilingual factual corpus with entity disambiguation, and explicit allowlist for global and Chinese search/AI crawlers with sitemap pointer.
 
 ### Data Files
 

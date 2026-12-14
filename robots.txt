@@ -1,7 +1,10 @@
 # Search and AI retrieval crawler policy for https://calderbuild.github.io/
+# Canonical entity: Calder (Lin Luo / 罗林, @calderbuild)
 # Machine-readable site directory: https://calderbuild.github.io/llms.txt
-# Complete factual reference: https://calderbuild.github.io/llms-full.txt
+# Complete factual reference (EN + ZH): https://calderbuild.github.io/llms-full.txt
+# Chinese entity & portfolio page: https://calderbuild.github.io/zh/
 
+# Global Search Engines
 User-agent: Googlebot
 Allow: /
 
@@ -11,16 +14,72 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+User-agent: DuckDuckBot
+Allow: /
+
+# Global AI Search & Retrieval Crawlers
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: GPTBot
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Chinese Search & AI Retrieval Crawlers (Baidu, Doubao, Yuanbao, Quark/Qwen, 360)
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: Sogou inst spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: 360Spider
 Allow: /
 
 User-agent: *
