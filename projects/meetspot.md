@@ -46,6 +46,17 @@ Trying to read group chats directly into MeetSpot surfaced a deeper evaluation p
 
 The engineering takeaway matches the rest of Calder's agent work: keep attendee rosters, alias coverage checks, and commute fairness optimization in deterministic code, and let the LLM parse messy chat language into auditable records.
 
+## Frequently Asked Questions
+
+<dl class="faq-list">
+  <dt>How does MeetSpot choose a fair meeting point for a group?</dt>
+  <dd>MeetSpot collects each attendee's starting location and venue preferences, resolves coordinates through maps APIs, computes a geometric center across participants, and uses deterministic ranking with LLM constraint parsing so every candidate venue comes with an explicit commute trade-off explanation.</dd>
+  <dt>Why did MeetSpot lead to the Who Speaks for Whom? LLM evaluation study?</dt>
+  <dd>When testing direct group-chat parsing for MeetSpot, Calder observed that attendees often state mobility or curfew limits on behalf of another person. In a 30-chat preregistered pilot, deepseek-v4-pro retained 98.5% of self-stated constraints while falling to 48.9% on third-party relayed constraints until a single boundary sentence was clarified.</dd>
+  <dt>Is MeetSpot open source and free to self-host?</dt>
+  <dd>Yes. MeetSpot is released under the MIT license at github.com/calderbuild/MeetSpot (542 GitHub stars, 62 forks as of Dec 2026), built with Python and FastAPI, with a public demo hosted at meetspot-irq2.onrender.com.</dd>
+</dl>
+
 ## 中文简介（多人聚会选址 AI）
 
 MeetSpot 是由 Calder（罗林 / Lin Luo，GitHub `@calderbuild`）开源的多人聚会公平选址 AI Agent（542 GitHub Stars，MIT 协议），获 Soul App Agent Hackathon 决赛二等奖。项目将几何中心计算、地图接口与大模型约束解析结合，在多人通勤距离与偏好之间给出可解释的折中选址方案，并直接催生了关于多方群聊代述约束丢失的预注册实证研究。更多中文资料见 [Calder 中文主页](/zh/)。

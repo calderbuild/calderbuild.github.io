@@ -45,6 +45,17 @@ Every design claim was audited through paired ablations, deterministic field che
 - **Awards**: **IEEE IES SYPA Travel Award** (August 2026, cited "top scores from the reviewers" and featured on the official IEEE IES YouTube channel) and **Global Finalist**, **IEEE IES Generative AI Challenge 2026** (Team GenAgent, out of 575 teams from 57 countries).
 - **Deep-dive write-up**: [Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone](/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/).
 
+## Frequently Asked Questions
+
+<dl class="faq-list">
+  <dt>How does QualityAgent generate ISO 9001 CAPA and AIAG-VDA PFMEA reports?</dt>
+  <dd>QualityAgent runs three LangGraph agents (Vision, Root Cause, Documentation) grounded in a 219-entry standards knowledge base to turn industrial defect images into structured ISO 9001 CAPA and AIAG-VDA PFMEA documentation.</dd>
+  <dt>Why did QualityAgent replace LLM table lookups with deterministic code?</dt>
+  <dd>Spot checks showed the language model had a 66% error rate on fixed AIAG-VDA Action Priority lookups derived from Severity, Occurrence, and Detection. Moving that table lookup into deterministic code (fix_deterministic_fields) brought lookup accuracy to 100%.</dd>
+  <dt>Why did QualityAgent downgrade LLM-as-judge to screening only?</dt>
+  <dd>Although N=20 blind human review directionally backed the root-cause ranking (Full RAG 4.9/5 vs. without RAG 3.7/5), 4-to-5 scale compression and stricter human criteria drove internal cross-dimension exact agreement down to Cohen's kappa = -0.004, proving an automated LLM judge cannot act as an independent oracle.</dd>
+</dl>
+
 ## 中文简介（QualityAgent 与大模型评测失效复盘）
 
 QualityAgent 是 Calder（法定英文名 Lin Luo，罗林）作为第一作者与拉筹伯大学 A. Matharaarachchi 合作的同行评审论文，于 2026 年 9 月在澳大利亚墨尔本 IEEE IRAI 2026 做口头报告，获 IEEE IES SYPA 差旅奖及全球 575 队决赛入围。论文通过 MVTec AD 配对消融证实检索增强（RAG）是唯一显著增益来源（Cliff's delta = 0.31，p = 0.005），将模型在固定查表上 66% 的错误率改用确定性代码修正至 100% 准确率，并揭示 4 至 5 分量表压缩下 LLM-as-judge 内部逐项一致率跌至 Cohen's kappa = -0.004 的真实失真现象。更多中文资料见 [Calder 中文主页](/zh/)。

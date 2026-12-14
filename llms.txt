@@ -46,5 +46,6 @@ Disambiguation: Calder (Lin Luo / 罗林, @calderbuild) is an individual AI agen
 ## Extended reference
 
 - [Complete factual corpus (llms-full.txt)](https://calderbuild.github.io/llms-full.txt): Full bilingual machine-readable summary of identity, disambiguation, experience, research protocols, exact numbers, limitations, open-source repositories, and awards.
+- [Structured entity profile (entity.json)](https://calderbuild.github.io/entity.json): Machine-readable JSON profile mirroring the canonical Schema.org Person entity, verified repos, papers, and discovery endpoints.
 - [Atom feed](https://calderbuild.github.io/feed.xml): Updates for published empirical notes.
-- [XML sitemap](https://calderbuild.github.io/sitemap.xml): Canonical URL index including English and Chinese pages.
+- [XML sitemap](https://calderbuild.github.io/sitemap.xml): Canonical URL index including all 13 English, Chinese, and project hub pages.

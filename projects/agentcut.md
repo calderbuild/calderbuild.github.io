@@ -45,6 +45,17 @@ Live video generation pipelines are expensive to test repeatedly against model A
 | GitHub stats (2026-12-14) | 70 stars, 8 forks |
 | License & stack | MIT license; Python, FastAPI SSE, FFmpeg, ffprobe, offline contract tests |
 
+## Frequently Asked Questions
+
+<dl class="faq-list">
+  <dt>How does AgentCut coordinate six AI agents to produce a video?</dt>
+  <dd>AgentCut runs director and scriptwriter agents sequentially to plan shots with JSON parse retry, executes visual (up to 3 concurrent shots), voice, and non-blocking music stages in parallel, and assembles the final MP4 with FFmpeg while streaming status via FastAPI SSE.</dd>
+  <dt>How does AgentCut test FFmpeg video pipelines without paying API costs?</dt>
+  <dd>AgentCut includes an offline contract regression suite that runs real FFmpeg and ffprobe checks on timelines, yuv420p encoding, faststart layout, audio mixing, and AST dependency gates with zero model API calls.</dd>
+  <dt>Where is the AgentCut source code hosted?</dt>
+  <dd>AgentCut is open source under the MIT license at github.com/calderbuild/agentcut (70 GitHub stars and 8 forks as of Dec 2026), built and maintained by Calder (Lin Luo, @calderbuild).</dd>
+</dl>
+
 ## 中文简介（多智能体 AI 视频生产流水线）
 
 AgentCut 是 Calder（罗林 / Lin Luo，GitHub `@calderbuild`）开源的六智能体 AI 视频生产流水线（70 GitHub Stars，MIT 协议）。用户输入单条提示词后，系统先由导演与编剧智能体顺序拆镜，再并发执行视觉（最多 3 镜头并发）、配音与非阻塞配乐三路生成，最终由 FFmpeg 完成混音烧录并经 FastAPI SSE 实时推送进度，同时内置零 API 成本的真实 FFmpeg/ffprobe 离线契约回归测试。更多中文资料见 [Calder 中文主页](/zh/)。

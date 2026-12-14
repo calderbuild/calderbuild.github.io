@@ -1,0 +1,210 @@
+{
+  "@context": "https://schema.org",
+  "schema_version": "1.0",
+  "updated": "2026-12-14",
+  "canonical_site": "https://calderbuild.github.io/",
+  "discovery_endpoints": {
+    "homepage_en": "https://calderbuild.github.io/",
+    "homepage_zh": "https://calderbuild.github.io/zh/",
+    "projects": "https://calderbuild.github.io/projects/",
+    "about": "https://calderbuild.github.io/about/",
+    "writing": "https://calderbuild.github.io/blog/",
+    "sitemap": "https://calderbuild.github.io/sitemap.xml",
+    "feed_atom": "https://calderbuild.github.io/feed.xml",
+    "llms_txt": "https://calderbuild.github.io/llms.txt",
+    "llms_full_txt": "https://calderbuild.github.io/llms-full.txt",
+    "robots_txt": "https://calderbuild.github.io/robots.txt",
+    "entity_json": "https://calderbuild.github.io/entity.json"
+  },
+  "entity": {
+    "@type": "Person",
+    "@id": "https://calderbuild.github.io/#person",
+    "name": "Calder (Lin Luo)",
+    "givenName": "Lin",
+    "familyName": "Luo",
+    "alternateName": ["Calder", "Lin Luo", "calderbuild", "罗林"],
+    "identifier": "calderbuild",
+    "url": "https://calderbuild.github.io/",
+    "image": "https://github.com/calderbuild.png",
+    "email": "mailto:johnrobertdestiny@gmail.com",
+    "jobTitle": {
+      "en": "AI Agent & Empirical Evaluation Engineer",
+      "zh-CN": "AI Agent 与大模型实证评测工程师"
+    },
+    "description": {
+      "en": "Calder (Lin Luo, @calderbuild) is an AI agent engineer focused on deterministic guardrails, empirical LLM evaluation, and LLM-as-judge calibration. First author of QualityAgent (IEEE IRAI 2026) and maintainer of 76 original open-source repositories totaling 1,370 GitHub stars.",
+      "zh-CN": "Calder（本名罗林，英文法定名 Lin Luo，GitHub @calderbuild）是 AI Agent 与大模型评测工程师，专注 AI Agent 防幻觉、确定性护栏与预注册实证评测。IEEE IRAI 2026 第一作者，GitHub 76 个原创仓累计 1,370 Stars。"
+    },
+    "disambiguation": {
+      "en": "Individual AI agent and empirical evaluation engineer; unrelated to American sculptor Alexander Calder, commercial firms Calder Data / Calder Inference / Calder Technologies, law firm Maples and Calder, or oilfield executives sharing the name Lin Luo.",
+      "zh-CN": "独立 AI Agent 与大模型评测工程师，与美国雕塑家 Alexander Calder，商业公司 Calder Data / Calder Inference / Calder Technologies，律所 Maples and Calder 及石油行业同名高管均无关联。"
+    },
+    "knowsLanguage": ["en", "zh-CN"],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "MindLight Tech Inc. (Auxora)"
+    },
+    "sameAs": [
+      "https://github.com/calderbuild",
+      "https://x.com/CalderBuild",
+      "https://www.linkedin.com/in/lin-luo-2bb268454/",
+      "https://t.me/CalderBuild"
+    ],
+    "knowsAbout": [
+      "AI Agents",
+      "Multi-Agent Systems",
+      "Empirical LLM Evaluation",
+      "Deterministic Guardrails",
+      "Inference-Time Verification",
+      "LLM-as-Judge Calibration",
+      "Retrieval-Augmented Generation (RAG)",
+      "Group Decision Making",
+      "Technical SEO / GEO / AEO"
+    ],
+    "award": [
+      "IEEE IES SYPA Travel Award (2026)",
+      "Global Finalist, IEEE IES Generative AI Challenge 2026 (575 teams)",
+      "2nd Prize, Soul App Agent Hackathon Final (MeetSpot)",
+      "Best Topic Award, OpenManus Hackathon (VibeDoc)",
+      "Excellence Award, 12th Nvidia Sky Hackathon (WeFinance)",
+      "Star of Tomorrow Special Award, L'Oreal Hackathon"
+    ]
+  },
+  "github_stats": {
+    "verified_date": "2026-12-14",
+    "original_public_repos": 76,
+    "total_stars": 1370
+  },
+  "research": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://calderbuild.github.io/#qualityagent",
+      "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
+      "url": "https://calderbuild.github.io/projects/qualityagent/",
+      "datePublished": "2026-09",
+      "authors": [
+        { "@id": "https://calderbuild.github.io/#person" },
+        { "name": "A. Matharaarachchi", "affiliation": "La Trobe University" }
+      ],
+      "publication": {
+        "@type": "PublicationEvent",
+        "name": "IEEE IRAI 2026",
+        "location": "Melbourne, Australia"
+      },
+      "subjectOf": {
+        "@type": "BlogPosting",
+        "@id": "https://calderbuild.github.io/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/#article",
+        "url": "https://calderbuild.github.io/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/",
+        "headline": "Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone"
+      },
+      "verified_metrics": {
+        "mvtec_ad_paired_n": 29,
+        "rag_cliffs_delta": 0.31,
+        "rag_p_value": 0.005,
+        "llm_action_priority_error_rate": "66%",
+        "deterministic_lookup_accuracy": "100%",
+        "blind_human_review_n": 20,
+        "blind_human_root_cause_full_vs_no_rag": "4.9/5 vs. 3.7/5",
+        "cross_dimension_cohens_kappa": -0.004
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Who Speaks for Whom? Measuring On-Behalf Constraint Loss in Group Chats",
+      "url": "https://calderbuild.github.io/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/",
+      "datePublished": "2026-12-12",
+      "author": { "@id": "https://calderbuild.github.io/#person" },
+      "verified_metrics": {
+        "seed": 41,
+        "chats_per_model": 30,
+        "deepseek_v4_pro_self_stated": "67/68 (98.5%)",
+        "deepseek_v4_pro_relayed": "44/90 (48.9%)",
+        "deepseek_flash_self_stated": "66/68 (97.1%)",
+        "deepseek_flash_relayed": "84/90 (93.3%)",
+        "single_sentence_edit_10_chats": "22/34 (64.7%) -> 32/34 (94.1%)"
+      }
+    }
+  ],
+  "flagship_repositories": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://calderbuild.github.io/#meetspot",
+      "name": "MeetSpot",
+      "url": "https://calderbuild.github.io/projects/meetspot/",
+      "codeRepository": "https://github.com/calderbuild/MeetSpot",
+      "live_demo": "https://meetspot-irq2.onrender.com/",
+      "stars": 542,
+      "forks": 62,
+      "license": "MIT",
+      "programmingLanguage": "Python",
+      "award": "2nd Prize, Soul App Agent Hackathon Final"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://calderbuild.github.io/#vibedoc",
+      "name": "VibeDoc",
+      "url": "https://calderbuild.github.io/projects/vibedoc/",
+      "codeRepository": "https://github.com/calderbuild/VibeDoc",
+      "stars": 375,
+      "forks": 46,
+      "license": "MIT",
+      "programmingLanguage": "Python",
+      "award": "Best Topic Award, OpenManus Hackathon"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://calderbuild.github.io/#wefinance",
+      "name": "WeFinance",
+      "url": "https://github.com/calderbuild/WeFinance",
+      "codeRepository": "https://github.com/calderbuild/WeFinance",
+      "stars": 131,
+      "forks": 16,
+      "license": "MIT",
+      "programmingLanguage": "Python",
+      "award": "Excellence Award, 12th Nvidia Sky Hackathon"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://calderbuild.github.io/#agentcut",
+      "name": "AgentCut",
+      "url": "https://calderbuild.github.io/projects/agentcut/",
+      "codeRepository": "https://github.com/calderbuild/agentcut",
+      "stars": 70,
+      "forks": 8,
+      "license": "MIT",
+      "programmingLanguage": "Python"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://calderbuild.github.io/#md-audit",
+      "name": "MD_Audit",
+      "url": "https://github.com/calderbuild/MD_Audit",
+      "codeRepository": "https://github.com/calderbuild/MD_Audit",
+      "stars": 22,
+      "forks": 2,
+      "license": "MIT",
+      "programmingLanguage": "Python"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://calderbuild.github.io/#negotiation-arena",
+      "name": "Negotiation Arena",
+      "url": "https://github.com/calderbuild/negotiation-arena",
+      "codeRepository": "https://github.com/calderbuild/negotiation-arena",
+      "stars": 10,
+      "forks": 0,
+      "programmingLanguage": "TypeScript"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://calderbuild.github.io/#safereceipt",
+      "name": "SafeReceipt",
+      "url": "https://github.com/calderbuild/SafeReceipt",
+      "codeRepository": "https://github.com/calderbuild/SafeReceipt",
+      "stars": 3,
+      "forks": 1,
+      "license": "MIT",
+      "programmingLanguage": ["Solidity", "TypeScript"]
+    }
+  ]
+}

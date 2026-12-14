@@ -575,6 +575,40 @@
       "description": "Open-source fair meeting point AI agent pairing geometric center optimization with LLM constraint parsing to select group commute locations and explain rankings (542 GitHub stars, MIT)."
     },
     {
+      "@type": "FAQPage",
+      "@id": {{ '/projects/meetspot/#faq' | absolute_url | jsonify }},
+      "url": {{ '/projects/meetspot/' | absolute_url | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "about": { "@id": {{ meetspot_id | jsonify }} },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does MeetSpot choose a fair meeting point for a group?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MeetSpot collects each attendee's starting location and venue preferences, resolves coordinates through maps APIs, computes a geometric center across participants, and uses deterministic ranking with LLM constraint parsing so every candidate venue comes with an explicit commute trade-off explanation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did MeetSpot lead to the Who Speaks for Whom? LLM evaluation study?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When testing direct group-chat parsing for MeetSpot, Calder observed that attendees often state mobility or curfew limits on behalf of another person. In a 30-chat preregistered pilot, deepseek-v4-pro retained 98.5% of self-stated constraints while falling to 48.9% on third-party relayed constraints until a single boundary sentence was clarified."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is MeetSpot open source and free to self-host?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. MeetSpot is released under the MIT license at github.com/calderbuild/MeetSpot (542 GitHub stars, 62 forks as of Dec 2026), built with Python and FastAPI, with a public demo hosted at meetspot-irq2.onrender.com."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "@id": {{ '/projects/meetspot/#breadcrumb' | absolute_url | jsonify }},
       "itemListElement": [
@@ -610,6 +644,40 @@
       "award": "Best Topic Award, OpenManus Hackathon",
       "keywords": ["VibeDoc", "AI PRD generator", "idea to architecture coding prompt", "AI agent", "Calder", "calderbuild"],
       "description": "Open-source AI PRD and architecture specification agent turning rough product ideas into PRDs, system architecture diagrams, and executable coding prompts in 60 to 180 seconds (375 GitHub stars, MIT)."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": {{ '/projects/vibedoc/#faq' | absolute_url | jsonify }},
+      "url": {{ '/projects/vibedoc/' | absolute_url | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "about": { "@id": {{ vibedoc_id | jsonify }} },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does VibeDoc generate from a product idea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VibeDoc takes a short product concept and produces a structured Product Requirements Document (PRD), system architecture diagrams, and modular executable coding prompts in 60 to 180 seconds so developers can review requirements before writing code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who built VibeDoc and how is it licensed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VibeDoc is maintained by Calder (Lin Luo, GitHub @calderbuild) under the MIT license at github.com/calderbuild/VibeDoc. It holds 375 GitHub stars and 46 forks (verified Dec 2026) and won the Best Topic Award at the OpenManus Hackathon."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What stack does VibeDoc run on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VibeDoc is written in Python using Gradio, Qwen models, and structured multi-stage prompt templates designed to feed directly into AI coding assistants."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -675,6 +743,40 @@
       "description": "Three-agent LangGraph pipeline backed by a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports, with paired MVTec AD ablations (N=29, Cliff's delta = 0.31, p = 0.005), where LLM Action Priority table lookups had a 66% error rate and deterministic code brought lookup accuracy to 100%, while 4-to-5 scale compression pushed internal cross-dimension agreement to Cohen's kappa = -0.004."
     },
     {
+      "@type": "FAQPage",
+      "@id": {{ '/projects/qualityagent/#faq' | absolute_url | jsonify }},
+      "url": {{ '/projects/qualityagent/' | absolute_url | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "about": { "@id": {{ qualityagent_id | jsonify }} },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does QualityAgent generate ISO 9001 CAPA and AIAG-VDA PFMEA reports?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "QualityAgent runs three LangGraph agents (Vision, Root Cause, Documentation) grounded in a 219-entry standards knowledge base to turn industrial defect images into structured ISO 9001 CAPA and AIAG-VDA PFMEA documentation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did QualityAgent replace LLM table lookups with deterministic code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Spot checks showed the language model had a 66% error rate on fixed AIAG-VDA Action Priority lookups derived from Severity, Occurrence, and Detection. Moving that table lookup into deterministic code (fix_deterministic_fields) brought lookup accuracy to 100%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did QualityAgent downgrade LLM-as-judge to screening only?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Although N=20 blind human review directionally backed the root-cause ranking (Full RAG 4.9/5 vs. without RAG 3.7/5), 4-to-5 scale compression and stricter human criteria drove internal cross-dimension exact agreement down to Cohen's kappa = -0.004, proving an automated LLM judge cannot act as an independent oracle."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "@id": {{ '/projects/qualityagent/#breadcrumb' | absolute_url | jsonify }},
       "itemListElement": [
@@ -710,6 +812,40 @@
       "author": { "@id": {{ person_id | jsonify }} },
       "keywords": ["AgentCut", "multi-agent AI video pipeline", "FFmpeg AI video agent", "FastAPI SSE", "offline contract tests", "Calder", "calderbuild"],
       "description": "Six-agent AI video production pipeline converting a single prompt into a narrated, subtitled, scored MP4 via parallel visual, voice, and non-blocking music stages, FFmpeg assembly, FastAPI SSE streaming, and zero-API-cost offline FFmpeg/ffprobe contract tests (70 GitHub stars, MIT)."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": {{ '/projects/agentcut/#faq' | absolute_url | jsonify }},
+      "url": {{ '/projects/agentcut/' | absolute_url | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "about": { "@id": {{ agentcut_id | jsonify }} },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does AgentCut coordinate six AI agents to produce a video?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AgentCut runs director and scriptwriter agents sequentially to plan shots with JSON parse retry, executes visual (up to 3 concurrent shots), voice, and non-blocking music stages in parallel, and assembles the final MP4 with FFmpeg while streaming status via FastAPI SSE."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does AgentCut test FFmpeg video pipelines without paying API costs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AgentCut includes an offline contract regression suite that runs real FFmpeg and ffprobe checks on timelines, yuv420p encoding, faststart layout, audio mixing, and AST dependency gates with zero model API calls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is the AgentCut source code hosted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AgentCut is open source under the MIT license at github.com/calderbuild/agentcut (70 GitHub stars and 8 forks as of Dec 2026), built and maintained by Calder (Lin Luo, @calderbuild)."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",

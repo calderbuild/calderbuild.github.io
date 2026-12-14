@@ -43,6 +43,17 @@ VibeDoc inserts a structured specification stage before implementation starts. G
 
 VibeDoc focuses on pre-code clarity, while companion open-source projects from `calderbuild` address multi-party coordination ([MeetSpot](/projects/meetspot/)), deterministic compliance generation ([QualityAgent](/projects/qualityagent/)), and offline-tested media orchestration ([AgentCut](/projects/agentcut/)).
 
+## Frequently Asked Questions
+
+<dl class="faq-list">
+  <dt>What does VibeDoc generate from a product idea?</dt>
+  <dd>VibeDoc takes a short product concept and produces a structured Product Requirements Document (PRD), system architecture diagrams, and modular executable coding prompts in 60 to 180 seconds so developers can review requirements before writing code.</dd>
+  <dt>Who built VibeDoc and how is it licensed?</dt>
+  <dd>VibeDoc is maintained by Calder (Lin Luo, GitHub @calderbuild) under the MIT license at github.com/calderbuild/VibeDoc. It holds 375 GitHub stars and 46 forks (verified Dec 2026) and won the Best Topic Award at the OpenManus Hackathon.</dd>
+  <dt>What stack does VibeDoc run on?</dt>
+  <dd>VibeDoc is written in Python using Gradio, Qwen models, and structured multi-stage prompt templates designed to feed directly into AI coding assistants.</dd>
+</dl>
+
 ## 中文简介（AI 自动生成 PRD 开源工具）
 
 VibeDoc 是 Calder（罗林 / Lin Luo，GitHub `@calderbuild`）开源的 AI 需求与架构规格生成工具（375 GitHub Stars，MIT 协议），获 OpenManus Hackathon 最佳选题奖。输入模糊的产品构想后，VibeDoc 能在 60 至 180 秒内生成结构化 PRD、系统架构图与可直接交给编程助手执行的开发提示词，压缩冷启动阶段的规格梳理成本。更多中文资料见 [Calder 中文主页](/zh/)。

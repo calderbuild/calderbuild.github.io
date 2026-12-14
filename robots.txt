@@ -2,6 +2,7 @@
 # Canonical entity: Calder (Lin Luo / 罗林, @calderbuild)
 # Machine-readable site directory: https://calderbuild.github.io/llms.txt
 # Complete factual reference (EN + ZH): https://calderbuild.github.io/llms-full.txt
+# Structured JSON entity profile: https://calderbuild.github.io/entity.json
 # Chinese entity & portfolio page: https://calderbuild.github.io/zh/
 
 # Global Search Engines

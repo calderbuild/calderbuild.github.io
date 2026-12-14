@@ -4,6 +4,9 @@ Updated: 2026-12-14
 Canonical URL (EN): https://calderbuild.github.io/
 Canonical URL (ZH): https://calderbuild.github.io/zh/
 Directory index: https://calderbuild.github.io/llms.txt
+Entity profile JSON: https://calderbuild.github.io/entity.json
+Atom feed: https://calderbuild.github.io/feed.xml
+XML sitemap: https://calderbuild.github.io/sitemap.xml
 
 ## 1. Identity, Aliases & Disambiguation
 
