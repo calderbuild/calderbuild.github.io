@@ -19,7 +19,7 @@ Disambiguation: Calder (Lin Luo / 罗林, @calderbuild) is an individual AI agen
 ## Empirical writing
 
 - [Who Speaks for Whom? Measuring On-Behalf Constraint Loss in Group Chats](https://calderbuild.github.io/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/): Preregistered pilot (seed=41, 30 chats per model) showing deepseek-v4-pro kept 67/68 (98.5%) self-stated constraints while dropping to 44/90 (48.9%) on third-party relayed constraints, and recovering from 22/34 (64.7%) to 32/34 (94.1%) on the first 10 chats after a single-sentence prompt edit.
-- [Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone](https://calderbuild.github.io/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/): Three concrete failures from QualityAgent (IEEE IRAI 2026) and production B2B auditing, including fixing a 66% LLM table lookup error rate to 100% with deterministic code, item-level Cohen's kappa = -0.004 collapse under 4-to-5 scale compression, and an 82.5% to 43.8% OCR benchmark-to-invoice drop.
+- [Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone](https://calderbuild.github.io/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/): Three concrete failures from QualityAgent (IEEE IRAI 2026) and production B2B auditing, including replacing a 66% LLM table lookup error rate with 100% lookup accuracy via deterministic code, item-level Cohen's kappa = -0.004 collapse under 4-to-5 scale compression, and an 82.5% to 43.8% OCR benchmark-to-invoice drop.
 
 ## Selected research & open-source systems
 

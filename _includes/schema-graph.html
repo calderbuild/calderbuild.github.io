@@ -89,7 +89,12 @@
       "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
       "name": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
       "url": {{ '/about/#research' | absolute_url | jsonify }},
-      "sameAs": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | absolute_url | jsonify }},
+      "subjectOf": {
+        "@type": "BlogPosting",
+        "@id": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/#article' | absolute_url | jsonify }},
+        "url": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | absolute_url | jsonify }},
+        "headline": "Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone"
+      },
       "datePublished": "2026-09",
       "inLanguage": "en",
       "author": [
@@ -103,7 +108,7 @@
           }
         }
       ],
-      "isPartOf": {
+      "publication": {
         "@type": "PublicationEvent",
         "name": "IEEE IRAI 2026",
         "location": {
@@ -116,7 +121,7 @@
         "Global Finalist, IEEE IES Generative AI Challenge 2026"
       ],
       "keywords": ["Multi-Agent Systems", "Industrial Defect Diagnosis", "ISO 9001 CAPA", "AIAG-VDA PFMEA", "RAG", "Deterministic Verification"],
-      "description": "Three-agent LangGraph pipeline grounded in a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports, with paired MVTec AD ablations (N=29, Cliff's delta = 0.31, p = 0.005) and deterministic Action Priority lookup fixing a 66% LLM error rate to 100%."
+      "description": "Three-agent LangGraph pipeline grounded in a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports, with paired MVTec AD ablations (N=29, Cliff's delta = 0.31, p = 0.005), where LLM Action Priority table lookups had a 66% error rate and deterministic code brought lookup accuracy to 100%."
     },
     {
       "@type": "SoftwareSourceCode",
@@ -236,7 +241,12 @@
       "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
       "name": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
       "url": {{ '/about/#research' | absolute_url | jsonify }},
-      "sameAs": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | absolute_url | jsonify }},
+      "subjectOf": {
+        "@type": "BlogPosting",
+        "@id": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/#article' | absolute_url | jsonify }},
+        "url": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | absolute_url | jsonify }},
+        "headline": "Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone"
+      },
       "datePublished": "2026-09",
       "inLanguage": "en",
       "author": [
@@ -250,7 +260,7 @@
           }
         }
       ],
-      "isPartOf": {
+      "publication": {
         "@type": "PublicationEvent",
         "name": "IEEE IRAI 2026",
         "location": {
@@ -262,7 +272,7 @@
         "IEEE IES SYPA Travel Award (2026)",
         "Global Finalist, IEEE IES Generative AI Challenge 2026"
       ],
-      "description": "Three-agent LangGraph pipeline backed by a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports, demonstrating RAG as the sole statistically significant factor (Cliff's delta = 0.31, p = 0.005) and fixing a 66% LLM table lookup error rate to 100% with deterministic code."
+      "description": "Three-agent LangGraph pipeline backed by a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports, demonstrating RAG as the sole statistically significant factor (Cliff's delta = 0.31, p = 0.005), where LLM Action Priority table lookups had a 66% error rate and deterministic code brought lookup accuracy to 100%."
     },
     {
       "@type": "FAQPage",
@@ -285,7 +295,7 @@
           "name": "What did QualityAgent (IEEE IRAI 2026) find?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "QualityAgent tested a three-agent LangGraph pipeline backed by a 219-entry standards knowledge base on industrial defect diagnosis and ISO 9001 CAPA / AIAG-VDA PFMEA reporting. Paired ablations on MVTec AD (15 classes, N=29) showed RAG was the sole statistically significant driver of root-cause accuracy (Cliff's delta = 0.31, p = 0.005). Spot checks caught a 66% LLM error rate on fixed Action Priority table lookups, which deterministic code raised to 100%. While N=20 blind human review backed the root-cause ranking (Full 4.9/5 vs. without RAG 3.7/5), 4-to-5 scale compression pushed internal cross-dimension exact agreement to Cohen's kappa = -0.004, so LLM-as-judge was downgraded to screening only."
+            "text": "QualityAgent tested a three-agent LangGraph pipeline backed by a 219-entry standards knowledge base on industrial defect diagnosis and ISO 9001 CAPA / AIAG-VDA PFMEA reporting. Paired ablations on MVTec AD (15 classes, N=29) showed RAG was the sole statistically significant driver of root-cause accuracy (Cliff's delta = 0.31, p = 0.005). Spot checks caught a 66% LLM error rate on fixed Action Priority table lookups, and moving that lookup into deterministic code brought accuracy to 100%. While N=20 blind human review backed the root-cause ranking (Full 4.9/5 vs. without RAG 3.7/5), 4-to-5 scale compression pushed internal cross-dimension exact agreement to Cohen's kappa = -0.004, so LLM-as-judge was downgraded to screening only."
           }
         },
         {
@@ -371,7 +381,13 @@
             "@id": {{ qualityagent_id | jsonify }},
             "headline": "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation",
             "name": "QualityAgent",
-            "url": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | absolute_url | jsonify }},
+            "url": {{ '/about/#research' | absolute_url | jsonify }},
+            "subjectOf": {
+              "@type": "BlogPosting",
+              "@id": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/#article' | absolute_url | jsonify }},
+              "url": {{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | absolute_url | jsonify }},
+              "headline": "Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone"
+            },
             "datePublished": "2026-09",
             "author": [
               { "@id": {{ person_id | jsonify }} },
@@ -384,9 +400,13 @@
                 }
               }
             ],
-            "isPartOf": {
+            "publication": {
               "@type": "PublicationEvent",
-              "name": "IEEE IRAI 2026"
+              "name": "IEEE IRAI 2026",
+              "location": {
+                "@type": "Place",
+                "name": "Melbourne, Australia"
+              }
             },
             "description": "Three LangGraph agents backed by a 219-entry standards knowledge base converting industrial defect images into ISO 9001 CAPA and AIAG-VDA PFMEA reports (IEEE IRAI 2026 first-author paper)."
           }

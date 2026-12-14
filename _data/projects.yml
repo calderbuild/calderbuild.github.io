@@ -6,7 +6,7 @@
   category: research
   category_label: "Empirical Research"
   problem: "Factory defect inspections must end up as ISO 9001 CAPA and AIAG-VDA PFMEA paperwork."
-  what: "Three LangGraph agents backed by a 219-entry standards knowledge base convert defect images into compliance reports. Paired ablations on MVTec AD (N=29) showed RAG was the sole statistically significant driver (Cliff's delta = 0.31, p = 0.005), and deterministic lookup fixed a 66% LLM table error rate to 100%."
+  what: "Three LangGraph agents backed by a 219-entry standards knowledge base convert defect images into compliance reports. Paired ablations on MVTec AD (N=29) showed RAG was the sole statistically significant driver (Cliff's delta = 0.31, p = 0.005), and deterministic code replaced a 66% LLM table lookup error rate with 100% lookup accuracy."
   proof: "First-author paper, IEEE IRAI 2026 (Melbourne). IEEE IES SYPA Travel Award & GenAI Challenge Global Finalist (575 teams)."
   tech: [LangGraph, RAG, Deterministic Verification, Evaluation]
   writeup: /blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/
