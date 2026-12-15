@@ -50,6 +50,8 @@ Disambiguation: Calder (Lin Luo / 罗林, @calderbuild) is an individual AI agen
 - Hacker News: https://news.ycombinator.com/user?id=CalderBuild
 - Reddit: https://www.reddit.com/user/Calderbuild/
 - Dev.to: https://dev.to/calderbuild
+- ORCID: https://orcid.org/0009-0001-2090-2269
+- Hashnode: https://hashnode.com/@calderbuild
 
 ## Extended reference
 

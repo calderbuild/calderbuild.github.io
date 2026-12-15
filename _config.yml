@@ -78,9 +78,8 @@ social:
     - https://news.ycombinator.com/user?id=CalderBuild
     - https://www.reddit.com/user/Calderbuild/
     - https://dev.to/calderbuild
-  # Future verified sameAs slots (uncomment ONLY after profile is created and live):
-  #   - https://orcid.org/0000-0000-0000-0000
-  # Note: add other Chinese developer profiles only when explicitly approved under repo rules.
+    - https://orcid.org/0009-0001-2090-2269
+    - https://hashnode.com/@calderbuild
 
 github_username: calderbuild
 twitter_username: CalderBuild

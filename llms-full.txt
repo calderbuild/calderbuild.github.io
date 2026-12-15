@@ -38,6 +38,8 @@ Direct contact and verified profiles:
 - Hacker News: https://news.ycombinator.com/user?id=CalderBuild
 - Reddit: https://www.reddit.com/user/Calderbuild/
 - Dev.to: https://dev.to/calderbuild
+- ORCID: https://orcid.org/0009-0001-2090-2269
+- Hashnode: https://hashnode.com/@calderbuild
 
 ## 2. Research & Empirical Studies
 
@@ -124,4 +126,4 @@ Calder（本名罗林，英文法定名 Lin Luo，GitHub 账号 @calderbuild）�
 - 学术成果：IEEE IRAI 2026 论文 QualityAgent 第一作者（墨尔本口头报告，与拉筹伯大学 A. Matharaarachchi 合作），获 IEEE IES SYPA 差旅奖及 IEEE IES Generative AI Challenge 2026 全球决赛入围（57 国 575 队）；独立预注册实验 Who Speaks for Whom? 发现 deepseek-v4-pro 本人陈述约束召回 67/68（98.5%），第三方代述召回骤降至 44/90（48.9%），单句提示词边界改写后前 10 组群聊召回由 22/34（64.7%）升至 32/34（94.1%）。
 - 开源项目：GitHub 共 76 个原创仓、1,370 Stars，包括 MeetSpot（542 Stars，Soul App Agent Hackathon 决赛二等奖）、VibeDoc（375 Stars，OpenManus Hackathon 最佳选题奖）、WeFinance（131 Stars，第 12 届 Nvidia Sky Hackathon 优秀奖）、AgentCut（70 Stars）与 MD_Audit（22 Stars）。
 - 工程实践：MindLight Tech（Auxora）AI Engineer 与 FDE 实习生（12 个无开放接口采购平台自动录单、1,750+ 张 ERP 正式草稿、184 项评测台回归测试、客服四层安全护栏准确率由 65% 提至 100%、auxora.ai/blog PageSpeed 桌面端 100/100/100/95）；曾任 DeepWisdom Agent 算法实习生（企业级 SEO / GEO / AEO 审计流水线将核心页 SEO 评分由 60 提至 80）。
-- 联系方式与已验证主页：johnrobertdestiny@gmail.com ｜ https://github.com/calderbuild ｜ https://x.com/CalderBuild ｜ https://www.linkedin.com/in/lin-luo-2bb268454/ ｜ https://scholar.google.com/citations?user=khe0UJAAAAAJ ｜ https://www.zhihu.com/people/soul-41-91 ｜ https://www.producthunt.com/@calderbuild ｜ https://substack.com/@calderbuild ｜ https://calderbuild168.medium.com/ ｜ https://news.ycombinator.com/user?id=CalderBuild ｜ https://www.reddit.com/user/Calderbuild/ ｜ https://dev.to/calderbuild
+- 联系方式与已验证主页：johnrobertdestiny@gmail.com ｜ https://github.com/calderbuild ｜ https://x.com/CalderBuild ｜ https://www.linkedin.com/in/lin-luo-2bb268454/ ｜ https://orcid.org/0009-0001-2090-2269 ｜ https://scholar.google.com/citations?user=khe0UJAAAAAJ ｜ https://www.zhihu.com/people/soul-41-91 ｜ https://www.producthunt.com/@calderbuild ｜ https://substack.com/@calderbuild ｜ https://calderbuild168.medium.com/ ｜ https://dev.to/calderbuild ｜ https://hashnode.com/@calderbuild ｜ https://news.ycombinator.com/user?id=CalderBuild ｜ https://www.reddit.com/user/Calderbuild/
