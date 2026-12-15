@@ -86,7 +86,7 @@ alt_label: "返回英文主页"
   <dt>Calder（罗林 / Lin Luo）是谁？</dt>
   <dd>Calder 本名罗林（英文法定名 Lin Luo，GitHub 账号 calderbuild），是一名 AI Agent 与实证评测工程师，聚焦于带确定性护栏的多智能体系统与预注册行为评测。他是 IEEE IRAI 2026 论文 QualityAgent 第一作者，现于 MindLight Tech（Auxora）任 AI Engineer 与 FDE 实习生，曾任 DeepWisdom Agent 算法实习生，并在 GitHub 维护 76 个原创开源仓库，累计 1,370 Stars。</dd>
   <dt>Calder（calderbuild）和雕塑家 Alexander Calder 或同名商业公司有关吗？</dt>
-  <dd>无关。Calder（罗林 / Lin Luo，@calderbuild）是独立的 AI Agent 与实证评测工程师，与美国雕塑家 Alexander Calder，商业公司 Calder Data / Calder Inference / Calder Technologies，以及律所 Maples and Calder 均无任何关联，也与石油行业同名高管无关。</dd>
+  <dd>无关。Calder（罗林 / Lin Luo，@calderbuild）是独立的 AI Agent 与实证评测工程师，与美国雕塑家 Alexander Calder，空间智能公司 Calder AI，商业公司 Calder Data / Calder Inference / Calder Technologies，以及律所 Maples and Calder 均无任何关联，也与其他同名学者及石油行业同名高管无关。</dd>
   <dt>Calder 的代表开源项目和论文有哪些？</dt>
   <dd>代表研究包括 IEEE IRAI 2026 第一作者论文 QualityAgent（工业缺陷诊断与 ISO 9001 CAPA / AIAG-VDA PFMEA 自动化生成，获 IEEE IES SYPA 差旅奖及全球 575 队决赛入围）和预注册群聊评测实验 Who Speaks for Whom?。代表开源项目包括 MeetSpot（542 Stars，多人公平选址 Agent）、VibeDoc（375 Stars，AI 需求与架构规格生成工具）、WeFinance（131 Stars，视觉账单解析 Agent）、AgentCut（70 Stars，六智能体视频生产流水线）和 MD_Audit（22 Stars，Markdown SEO 审计 Agent）。</dd>
   <dt>如何联系 Calder（罗林 / Lin Luo）？</dt>
@@ -103,4 +103,9 @@ alt_label: "返回英文主页"
 - LinkedIn：[linkedin.com/in/lin-luo-2bb268454](https://www.linkedin.com/in/lin-luo-2bb268454/)
 - X（Twitter）：[@CalderBuild](https://x.com/CalderBuild)
 - Telegram：[@CalderBuild](https://t.me/CalderBuild)
+- Google Scholar：[Lin Luo](https://scholar.google.com/citations?user=khe0UJAAAAAJ)
+- 知乎：[Calder](https://www.zhihu.com/people/soul-41-91)
+- Product Hunt：[@calderbuild](https://www.producthunt.com/@calderbuild)
+- Medium：[@calderbuild168](https://calderbuild168.medium.com/)
+- Substack：[@calderbuild](https://substack.com/@calderbuild)
 - 机器可读索引：[llms.txt](/llms.txt) 与 [llms-full.txt](/llms-full.txt)

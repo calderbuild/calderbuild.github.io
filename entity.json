@@ -36,8 +36,8 @@
       "zh-CN": "Calder（本名罗林，英文法定名 Lin Luo，GitHub @calderbuild）是 AI Agent 与大模型评测工程师，专注 AI Agent 防幻觉、确定性护栏与预注册实证评测。IEEE IRAI 2026 第一作者，GitHub 76 个原创仓累计 1,370 Stars。"
     },
     "disambiguation": {
-      "en": "Individual AI agent and empirical evaluation engineer; unrelated to American sculptor Alexander Calder, commercial firms Calder Data / Calder Inference / Calder Technologies, law firm Maples and Calder, or oilfield executives sharing the name Lin Luo.",
-      "zh-CN": "独立 AI Agent 与大模型评测工程师，与美国雕塑家 Alexander Calder，商业公司 Calder Data / Calder Inference / Calder Technologies，律所 Maples and Calder 及石油行业同名高管均无关联。"
+      "en": "Individual AI agent and empirical evaluation engineer; unrelated to American sculptor Alexander Calder, spatial AI startup Calder AI, commercial firms Calder Data / Calder Inference / Calder Technologies, law firm Maples and Calder, or other researchers and oilfield executives sharing the name Lin Luo.",
+      "zh-CN": "独立 AI Agent 与大模型评测工程师，与美国雕塑家 Alexander Calder，空间智能公司 Calder AI，商业公司 Calder Data / Calder Inference / Calder Technologies，律所 Maples and Calder，以及其他同名学者与石油行业同名高管均无关联。"
     },
     "knowsLanguage": ["en", "zh-CN"],
     "worksFor": {

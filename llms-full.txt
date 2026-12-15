@@ -1,6 +1,6 @@
 # Calder (Lin Luo / 罗林) - Complete Factual Reference
 
-Updated: 2026-12-14
+Updated: 2026-12-15
 Canonical URL (EN): https://calderbuild.github.io/
 Canonical URL (ZH): https://calderbuild.github.io/zh/
 Directory index: https://calderbuild.github.io/llms.txt
@@ -15,8 +15,8 @@ Calder (legal name: Lin Luo; Chinese name: 罗林; GitHub and primary handle: @c
 Explicit disambiguation:
 - Calder (Lin Luo / 罗林, @calderbuild) is an individual software and AI evaluation engineer.
 - Unrelated to American sculptor Alexander Calder.
-- Unrelated to commercial companies Calder Inference, Calder Data, Calder Technologies, or law firm Maples and Calder.
-- Unrelated to oilfield industry executives sharing the English name Lin Luo.
+- Unrelated to spatial/physical AI startup Calder AI, commercial companies Calder Inference, Calder Data, Calder Technologies, or law firm Maples and Calder.
+- Unrelated to other researchers or oilfield industry executives sharing the English name Lin Luo.
 
 Direct contact and verified profiles:
 - Email: johnrobertdestiny@gmail.com
@@ -30,6 +30,13 @@ Direct contact and verified profiles:
 - LinkedIn: https://www.linkedin.com/in/lin-luo-2bb268454/
 - X: https://x.com/CalderBuild
 - Telegram: https://t.me/CalderBuild
+- Google Scholar: https://scholar.google.com/citations?user=khe0UJAAAAAJ
+- Zhihu (知乎): https://www.zhihu.com/people/soul-41-91
+- Product Hunt: https://www.producthunt.com/@calderbuild
+- Substack: https://substack.com/@calderbuild
+- Medium: https://calderbuild168.medium.com/
+- Hacker News: https://news.ycombinator.com/user?id=CalderBuild
+- Reddit: https://www.reddit.com/user/Calderbuild/
 
 ## 2. Research & Empirical Studies
 
@@ -112,8 +119,8 @@ Client identities and contract figures are anonymized.
 Calder（本名罗林，英文法定名 Lin Luo，GitHub 账号 @calderbuild）是 AI Agent 与大模型评测工程师，长期聚焦于 AI Agent 防幻觉、确定性护栏与预注册实证评测。中文官方档案位于 https://calderbuild.github.io/zh/。
 
 核心核实事实（2026-12-14 校验）：
-- 身份消歧：独立 AI Agent 与实证评测工程师，与雕塑家 Alexander Calder，商业公司 Calder Data / Calder Inference / Calder Technologies，律所 Maples and Calder，以及石油行业同名高管无关。
+- 身份消歧：独立 AI Agent 与实证评测工程师，与雕塑家 Alexander Calder，空间智能公司 Calder AI 及商业公司 Calder Data / Calder Inference / Calder Technologies，律所 Maples and Calder，以及其他同名学者与石油行业同名高管无关。
 - 学术成果：IEEE IRAI 2026 论文 QualityAgent 第一作者（墨尔本口头报告，与拉筹伯大学 A. Matharaarachchi 合作），获 IEEE IES SYPA 差旅奖及 IEEE IES Generative AI Challenge 2026 全球决赛入围（57 国 575 队）；独立预注册实验 Who Speaks for Whom? 发现 deepseek-v4-pro 本人陈述约束召回 67/68（98.5%），第三方代述召回骤降至 44/90（48.9%），单句提示词边界改写后前 10 组群聊召回由 22/34（64.7%）升至 32/34（94.1%）。
 - 开源项目：GitHub 共 76 个原创仓、1,370 Stars，包括 MeetSpot（542 Stars，Soul App Agent Hackathon 决赛二等奖）、VibeDoc（375 Stars，OpenManus Hackathon 最佳选题奖）、WeFinance（131 Stars，第 12 届 Nvidia Sky Hackathon 优秀奖）、AgentCut（70 Stars）与 MD_Audit（22 Stars）。
 - 工程实践：MindLight Tech（Auxora）AI Engineer 与 FDE 实习生（12 个无开放接口采购平台自动录单、1,750+ 张 ERP 正式草稿、184 项评测台回归测试、客服四层安全护栏准确率由 65% 提至 100%、auxora.ai/blog PageSpeed 桌面端 100/100/100/95）；曾任 DeepWisdom Agent 算法实习生（企业级 SEO / GEO / AEO 审计流水线将核心页 SEO 评分由 60 提至 80）。
-- 联系方式：johnrobertdestiny@gmail.com ｜ https://github.com/calderbuild ｜ https://x.com/CalderBuild ｜ https://www.linkedin.com/in/lin-luo-2bb268454/
+- 联系方式与已验证主页：johnrobertdestiny@gmail.com ｜ https://github.com/calderbuild ｜ https://x.com/CalderBuild ｜ https://www.linkedin.com/in/lin-luo-2bb268454/ ｜ https://scholar.google.com/citations?user=khe0UJAAAAAJ ｜ https://www.zhihu.com/people/soul-41-91 ｜ https://www.producthunt.com/@calderbuild ｜ https://substack.com/@calderbuild ｜ https://calderbuild168.medium.com/ ｜ https://news.ycombinator.com/user?id=CalderBuild ｜ https://www.reddit.com/user/Calderbuild/
