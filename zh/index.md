@@ -8,7 +8,7 @@ og_title: "Calder（罗林 / Lin Luo）| AI Agent 与实证评测工程师"
 lede: "AI Agent 与实证评测工程师（GitHub @calderbuild）。专注带确定性护栏的多智能体系统与预注册行为评测。"
 description: "Calder（罗林 / Lin Luo，GitHub @calderbuild）是 AI Agent 与大模型评测工程师，专注 AI Agent 防幻觉与确定性护栏。IEEE IRAI 2026 QualityAgent 第一作者，MeetSpot（542 Stars）、VibeDoc（375 Stars）与 AgentCut 作者，累计 1,370 GitHub Stars。"
 permalink: /zh/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-15
 alternates:
   - lang: zh-CN
     url: /zh/
@@ -108,4 +108,5 @@ alt_label: "返回英文主页"
 - Product Hunt：[@calderbuild](https://www.producthunt.com/@calderbuild)
 - Medium：[@calderbuild168](https://calderbuild168.medium.com/)
 - Substack：[@calderbuild](https://substack.com/@calderbuild)
+- Dev.to：[@calderbuild](https://dev.to/calderbuild)
 - 机器可读索引：[llms.txt](/llms.txt) 与 [llms-full.txt](/llms-full.txt)
