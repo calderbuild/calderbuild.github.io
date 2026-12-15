@@ -1,7 +1,7 @@
 {
   "@context": "https://schema.org",
   "schema_version": "1.0",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "canonical_site": "https://calderbuild.github.io/",
   "discovery_endpoints": {
     "homepage_en": "https://calderbuild.github.io/",
@@ -48,7 +48,14 @@
       "https://github.com/calderbuild",
       "https://x.com/CalderBuild",
       "https://www.linkedin.com/in/lin-luo-2bb268454/",
-      "https://t.me/CalderBuild"
+      "https://t.me/CalderBuild",
+      "https://scholar.google.com/citations?user=khe0UJAAAAAJ",
+      "https://www.zhihu.com/people/soul-41-91",
+      "https://www.producthunt.com/@calderbuild",
+      "https://substack.com/@calderbuild",
+      "https://calderbuild168.medium.com/",
+      "https://news.ycombinator.com/user?id=CalderBuild",
+      "https://www.reddit.com/user/Calderbuild/"
     ],
     "knowsAbout": [
       "AI Agents",

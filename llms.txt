@@ -4,7 +4,7 @@
 
 Site: https://calderbuild.github.io/
 Chinese Entity Page: https://calderbuild.github.io/zh/
-Updated: 2026-12-14
+Updated: 2026-12-15
 Live GitHub totals (verified 2026-12-14): 76 original public repositories, 1,370 total stars.
 Disambiguation: Calder (Lin Luo / 罗林, @calderbuild) is an individual AI agent and empirical evaluation engineer, unrelated to sculptor Alexander Calder, commercial firms Calder Data / Calder Inference / Calder Technologies, law firm Maples and Calder, or oilfield executives sharing the name Lin Luo.
 
@@ -42,6 +42,13 @@ Disambiguation: Calder (Lin Luo / 罗林, @calderbuild) is an individual AI agen
 - LinkedIn: https://www.linkedin.com/in/lin-luo-2bb268454/
 - X: https://x.com/CalderBuild
 - Telegram: https://t.me/CalderBuild
+- Google Scholar: https://scholar.google.com/citations?user=khe0UJAAAAAJ
+- Zhihu (知乎): https://www.zhihu.com/people/soul-41-91
+- Product Hunt: https://www.producthunt.com/@calderbuild
+- Substack: https://substack.com/@calderbuild
+- Medium: https://calderbuild168.medium.com/
+- Hacker News: https://news.ycombinator.com/user?id=CalderBuild
+- Reddit: https://www.reddit.com/user/Calderbuild/
 
 ## Extended reference
 
