@@ -1,0 +1,57 @@
+# Calder (Lin Luo / 罗林)
+
+> Calder (legal name: Lin Luo; Chinese name: 罗林; GitHub: @calderbuild) is an AI agent engineer focused on deterministic guardrails, empirical LLM evaluation, and LLM-as-judge calibration. He builds production multi-agent systems and runs preregistered evaluations to test where model behavior splits from headline metrics.
+
+Site: https://calderbuilder.com/
+Chinese Entity Page: https://calderbuilder.com/zh/
+Updated: 2026-12-31
+Live GitHub totals (verified 2026-12-31): 76 original public repositories, 1,377 total stars.
+Disambiguation: Calder (Lin Luo / 罗林, @calderbuild) is an individual AI agent and empirical evaluation engineer, unrelated to sculptor Alexander Calder, spatial AI startup Calder AI, commercial firms Calder Data / Calder Inference / Calder Technologies, law firm Maples and Calder, or other researchers and oilfield executives sharing the name Lin Luo.
+
+## Core pages
+
+- [Homepage (EN)](https://calderbuilder.com/): Direct entity definition, four-claim linked evidence trace, selected projects, and recent empirical writing.
+- [Chinese Entity & Portfolio Page (中文主页)](https://calderbuilder.com/zh/): Canonical Chinese entity summary, disambiguation, research findings, open-source table, engineering experience, and Chinese FAQ for Calder (罗林 / Lin Luo).
+- [Projects](https://calderbuilder.com/projects/): Filterable catalog of 14 research prototypes, open-source agents, and engineering tools plus a 22-build hackathon log (5 awarded or published).
+- [Writing](https://calderbuilder.com/blog/): Empirical AI evaluation notes and systems write-ups where every figure traces to an experiment log, peer-reviewed paper, or public repository.
+- [About](https://calderbuilder.com/about/): Production AI agent and evaluation engineering experience, agent systems research, research summaries, competition awards, methods, FAQ, and direct contact.
+
+## Empirical writing
+
+- [Who Speaks for Whom? Measuring On-Behalf Constraint Loss in Group Chats](https://calderbuilder.com/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/): Preregistered pilot (seed=41, 30 chats per model) showing deepseek-v4-pro kept 67/68 (98.5%) self-stated constraints while dropping to 44/90 (48.9%) on third-party relayed constraints, and recovering from 22/34 (64.7%) to 32/34 (94.1%) on the first 10 chats after a single-sentence prompt edit.
+- [Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone](https://calderbuilder.com/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/): Three concrete failures from QualityAgent (IEEE IRAI 2026) and production B2B auditing, including replacing a 66% LLM table lookup error rate with 100% lookup accuracy via deterministic code, item-level Cohen's kappa = -0.004 collapse under 4-to-5 scale compression, and an 82.5% to 43.8% OCR benchmark-to-invoice drop.
+
+## Flagship project & paper hubs
+
+- [QualityAgent (IEEE IRAI 2026)](https://calderbuilder.com/projects/qualityagent/): First-author IEEE IRAI 2026 paper (with A. Matharaarachchi, La Trobe University) on ISO 9001 CAPA and AIAG-VDA PFMEA generation; IEEE IES SYPA Travel Award; GenAI Challenge Global Finalist (575 teams); paired RAG ablation (p = 0.005), 66% LLM table lookup error replaced with 100% deterministic accuracy, and kappa = -0.004 LLM-as-judge audit.
+- [MeetSpot](https://calderbuilder.com/projects/meetspot/) ([GitHub](https://github.com/calderbuild/MeetSpot)): 541 stars (MIT); open-source fair meeting point AI agent pairing geometric center optimization with LLM constraint parsing for group commute fairness (2nd Prize, Soul App Agent Hackathon Final).
+- [VibeDoc](https://calderbuilder.com/projects/vibedoc/) ([GitHub](https://github.com/calderbuild/VibeDoc)): 380 stars (MIT); open-source AI PRD generator converting rough product ideas into PRDs, system architecture diagrams, and executable coding prompts in 60 to 180 seconds (Best Topic Award, OpenManus Hackathon).
+- [AgentCut](https://calderbuilder.com/projects/agentcut/) ([GitHub](https://github.com/calderbuild/agentcut)): 72 stars (MIT); six-agent AI video production pipeline with parallel visual, voice, and non-blocking music stages, FastAPI SSE streaming, FFmpeg assembly, and zero-API-cost offline FFmpeg/ffprobe contract tests.
+
+## Additional open-source systems
+
+- [WeFinance](https://github.com/calderbuild/WeFinance): 132 stars; vision LLM bill line-item extraction and spending summaries (Excellence Award, 12th Nvidia Sky Hackathon).
+- [MD_Audit](https://github.com/calderbuild/MD_Audit): 22 stars; Markdown technical SEO auditing agent combining deterministic checks and LLM review.
+- [Negotiation Arena](https://github.com/calderbuild/negotiation-arena): 10 stars; two-agent live-streamed negotiation sandbox where both humans inspect every reasoning step.
+- [SafeReceipt](https://github.com/calderbuild/SafeReceipt): On-chain agent identity and verifiable action receipts on Monad Testnet.
+
+## Profiles & contact
+
+- Email: johnrobertdestiny@gmail.com
+- GitHub: https://github.com/calderbuild
+- X: https://x.com/CalderBuild
+- ORCID: https://orcid.org/0009-0001-2090-2269
+- LinkedIn: https://www.linkedin.com/in/lin-luo-2bb268454/
+- Dev.to: https://dev.to/calderbuild
+- Hashnode: https://hashnode.com/@calderbuild
+- Substack: https://substack.com/@calderbuild
+- Product Hunt: https://www.producthunt.com/@calderbuild
+- Hacker News: https://news.ycombinator.com/user?id=CalderBuild
+- Reddit: https://www.reddit.com/user/Calderbuild/
+
+## Extended reference
+
+- [Complete factual corpus (llms-full.txt)](https://calderbuilder.com/llms-full.txt): Full bilingual machine-readable summary of identity, disambiguation, experience, research protocols, exact numbers, limitations, open-source repositories, and awards.
+- [Structured entity profile (entity.json)](https://calderbuilder.com/entity.json): Machine-readable JSON profile mirroring the canonical Schema.org Person entity, verified repos, papers, and discovery endpoints.
+- [Atom feed](https://calderbuilder.com/feed.xml): Updates for published empirical notes.
+- [XML sitemap](https://calderbuilder.com/sitemap.xml): Canonical URL index including all 13 English, Chinese, and project hub pages.

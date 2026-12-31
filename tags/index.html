@@ -1,0 +1,43 @@
+---
+layout: default
+title: Tags
+seo_title: "Topics & Tags | Calder (Lin Luo)"
+description: "Empirical evaluation notes and systems write-ups by Calder (Lin Luo, @calderbuild), grouped by topic."
+permalink: /tags/
+last_modified_at: 2026-12-31
+---
+
+<header class="page-header container container-narrow">
+  <h1 class="page-title">Tags</h1>
+  <p class="page-description">Published notes grouped by topic. See the <a href="{{ '/archive/' | relative_url }}">full archive</a> or return to <a href="{{ '/blog/' | relative_url }}">Writing</a>.</p>
+  {% if site.tags.size > 0 %}
+  {% assign sorted_tags = site.tags | sort %}
+  <ul class="tag-list" aria-label="Topics">
+    {% for tag_pair in sorted_tags %}
+    <li><a href="#{{ tag_pair[0] | slugify }}">{{ tag_pair[0] }} ({{ tag_pair[1].size }})</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</header>
+
+<div class="container container-narrow page-body">
+  {% if site.tags.size > 0 %}
+  {% assign sorted_tags = site.tags | sort %}
+  {% for tag_pair in sorted_tags %}
+  <h2 class="section-title section-head" id="{{ tag_pair[0] | slugify }}">{{ tag_pair[0] }}</h2>
+  <ul class="post-list">
+    {% for post in tag_pair[1] %}
+    <li>
+      <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <div>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  {% else %}
+  {% include no-posts.html %}
+  {% endif %}
+</div>

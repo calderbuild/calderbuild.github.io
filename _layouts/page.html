@@ -1,0 +1,32 @@
+---
+layout: default
+---
+
+<header class="page-header container container-narrow">
+  {% if page.parent_url and page.parent_label %}
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ page.parent_url | relative_url }}" class="breadcrumb-link">
+      {% include icon.html name="arrow-left" size=14 %}
+      <span>{{ page.parent_label }}</span>
+    </a>
+  </nav>
+  {% endif %}
+  <h1 class="page-title">{{ page.title }}</h1>
+  {% if page.lede %}<p class="page-description">{{ page.lede }}</p>{% endif %}
+</header>
+
+<div class="prose container container-narrow">
+  {{ content }}
+</div>
+
+{% if page.next_url %}
+  {% include journey.html
+    next_heading=page.next_heading
+    next_title=page.next_title
+    next_desc=page.next_desc
+    next_url=page.next_url
+    next_label=page.next_label
+    alt_url=page.alt_url
+    alt_label=page.alt_label
+  %}
+{% endif %}

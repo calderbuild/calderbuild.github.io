@@ -1,0 +1,37 @@
+---
+layout: default
+title: Archive
+seo_title: "Archive | Calder (Lin Luo)"
+description: "Empirical evaluation notes and systems write-ups by Calder (Lin Luo, @calderbuild), listed by year."
+permalink: /archive/
+last_modified_at: 2026-12-31
+---
+
+<header class="page-header container container-narrow">
+  <h1 class="page-title">Archive</h1>
+  <p class="page-description">Every published evaluation note and systems write-up, listed chronologically. Browse by <a href="{{ '/tags/' | relative_url }}">topic</a> or return to <a href="{{ '/blog/' | relative_url }}">Writing</a>.</p>
+</header>
+
+<div class="container container-narrow page-body">
+  {% if site.posts.size > 0 %}
+  {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in posts_by_year %}
+  <h2 class="section-title section-head">{{ year.name }}</h2>
+  <ul class="post-list">
+    {% for post in year.items %}
+    {% assign words = post.content | number_of_words %}
+    {% assign mins = words | divided_by: 220 | plus: 1 %}
+    <li>
+      <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}<span class="post-readtime">{{ mins }} min read</span></time>
+      <div>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  {% else %}
+  {% include no-posts.html %}
+  {% endif %}
+</div>

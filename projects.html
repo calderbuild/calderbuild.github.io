@@ -1,0 +1,75 @@
+---
+layout: default
+title: Projects
+seo_title: "Projects by Calder (calderbuild) | MeetSpot, VibeDoc, QualityAgent, AgentCut"
+og_title: "Projects by Calder (calderbuild) | MeetSpot, VibeDoc, QualityAgent, AgentCut"
+description: "14 open-source AI agents, empirical LLM evaluation studies, and deterministic guardrail tools by Calder (Lin Luo, @calderbuild): QualityAgent (IEEE IRAI 2026), MeetSpot (541 stars), VibeDoc (380 stars), WeFinance (132 stars), AgentCut (72 stars), MD_Audit."
+permalink: /projects/
+last_modified_at: 2026-12-31
+---
+{% assign all_projects = site.data.projects %}
+{% assign research_projects = all_projects | where: "category", "research" %}
+{% assign system_projects = all_projects | where: "category", "systems" %}
+{% assign tool_projects = all_projects | where: "category", "tools" %}
+{% assign hackathons = site.data.hackathons %}
+{% assign awarded = hackathons | where_exp: "h", "h.result" %}
+
+<header class="page-header container">
+  <h1 class="page-title">Projects</h1>
+  <p class="page-description">{{ all_projects.size }} research prototypes, open-source agents, and tools across 76 original public repos (1,377 GitHub stars). Every entry starts with the problem, then what it does, then the proof.</p>
+  <div class="entity-brief entity-brief--inline">
+    <p class="entity-brief-label">Portfolio Summary</p>
+    <p>Calder (Lin Luo, @calderbuild) ships open-source AI agents, deterministic guardrails, and empirical LLM evaluation research across 76 original GitHub repositories totaling 1,377 stars. Dedicated overviews cover <a href="{{ '/projects/qualityagent/' | relative_url }}">QualityAgent</a> (IEEE IRAI 2026), <a href="{{ '/projects/meetspot/' | relative_url }}">MeetSpot</a> (541 stars), <a href="{{ '/projects/vibedoc/' | relative_url }}">VibeDoc</a> (380 stars), and <a href="{{ '/projects/agentcut/' | relative_url }}">AgentCut</a> (72 stars), alongside WeFinance (132) and MD_Audit (22).</p>
+  </div>
+</header>
+
+<section class="section" aria-labelledby="catalog-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="catalog-title">All work</h2>
+      <span class="post-meta" data-filter-status>{{ all_projects.size }} projects</span>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter projects by category">
+      <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="filter-count">{{ all_projects.size }}</span></button>
+      <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">Research &amp; Evals <span class="filter-count">{{ research_projects.size }}</span></button>
+      <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Open Source <span class="filter-count">{{ system_projects.size }}</span></button>
+      <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">Tools <span class="filter-count">{{ tool_projects.size }}</span></button>
+    </div>
+
+    {% include work.html projects=all_projects %}
+  </div>
+</section>
+
+<section class="section" id="hackathons" aria-labelledby="hack-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" id="hack-title">Hackathon log</h2>
+      <span class="post-meta">{{ hackathons.size }} builds, {{ awarded.size }} awarded or published</span>
+    </div>
+    <table class="log">
+      <thead>
+        <tr><th scope="col">Event</th><th scope="col">Project</th><th scope="col">Result</th></tr>
+      </thead>
+      <tbody>
+        {% for h in hackathons %}
+        <tr>
+          <td>{{ h.event }}</td>
+          <td>{% if h.url %}<a href="{{ h.url }}" rel="noopener">{{ h.project }}</a>{% else %}{{ h.project }}{% endif %}</td>
+          <td>{% if h.result %}{{ h.result }}{% else %}<span class="muted">Shipped</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% include journey.html
+  next_heading="Next step"
+  next_title="Read the empirical evaluation notes"
+  next_desc="See the ablation tables, failure audits, and prompt-sensitivity experiments behind QualityAgent, MeetSpot, and production guardrails."
+  next_url="/blog/"
+  next_label="Read writing"
+  alt_url="/about/"
+  alt_label="About & contact"
+%}

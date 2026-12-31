@@ -1,0 +1,67 @@
+{%- assign j_heading = include.next_heading | default: include.eyebrow -%}
+{%- assign j_href = nil -%}
+{%- if include.next_url -%}
+  {%- if include.next_url contains '://' or include.next_url contains 'mailto:' -%}
+    {%- assign j_href = include.next_url -%}
+  {%- else -%}
+    {%- assign j_href = include.next_url | relative_url -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign a_href = nil -%}
+{%- if include.alt_url -%}
+  {%- if include.alt_url contains '://' or include.alt_url contains 'mailto:' -%}
+    {%- assign a_href = include.alt_url -%}
+  {%- else -%}
+    {%- assign a_href = include.alt_url | relative_url -%}
+  {%- endif -%}
+{%- endif -%}
+<aside class="journey-band" aria-label="{{ j_heading | default: 'Continue exploring' }}">
+  <div class="container">
+    <div class="journey-panel">
+      {% if j_heading and include.next_title %}
+      <div class="journey-rail">
+        <h2 class="journey-heading">{{ j_heading }}</h2>
+      </div>
+      <div class="journey-body">
+        <p class="journey-title">{{ include.next_title }}</p>
+        {% if include.next_desc %}<p class="journey-desc">{{ include.next_desc }}</p>{% endif %}
+        <div class="journey-actions">
+          {% if j_href and include.next_label %}
+          <a href="{{ j_href }}" class="btn btn-primary">
+            <span>{{ include.next_label }}</span>
+            {% include icon.html name="arrow-right" size=15 %}
+          </a>
+          {% endif %}
+          {% if a_href and include.alt_label %}
+          <a href="{{ a_href }}" class="btn">
+            {% if include.alt_url contains 'mailto:' %}{% include icon.html name="mail" size=15 %}{% endif %}
+            <span>{{ include.alt_label }}</span>
+            {% unless include.alt_url contains 'mailto:' %}{% include icon.html name="arrow-right" size=15 %}{% endunless %}
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      {% else %}
+      <div class="journey-body journey-body--solo">
+        {% if include.next_title or j_heading %}<h2 class="journey-title">{{ include.next_title | default: j_heading }}</h2>{% endif %}
+        {% if include.next_desc %}<p class="journey-desc">{{ include.next_desc }}</p>{% endif %}
+        <div class="journey-actions">
+          {% if j_href and include.next_label %}
+          <a href="{{ j_href }}" class="btn btn-primary">
+            <span>{{ include.next_label }}</span>
+            {% include icon.html name="arrow-right" size=15 %}
+          </a>
+          {% endif %}
+          {% if a_href and include.alt_label %}
+          <a href="{{ a_href }}" class="btn">
+            {% if include.alt_url contains 'mailto:' %}{% include icon.html name="mail" size=15 %}{% endif %}
+            <span>{{ include.alt_label }}</span>
+            {% unless include.alt_url contains 'mailto:' %}{% include icon.html name="arrow-right" size=15 %}{% endunless %}
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,141 @@
+# calderbuilder.com
+# Jekyll Configuration
+
+title: "Calder (Lin Luo)"
+short_title: "Calder"
+legal_name: "Lin Luo"
+zh_name: "罗林"
+handle: "calderbuild"
+description: "Calder (Lin Luo) is an AI agent and empirical evaluation engineer building multi-agent workflows with deterministic guardrails. First author of QualityAgent (IEEE IRAI 2026) and maintainer of MeetSpot (541 stars)."
+description_zh: "Calder（罗林 / Lin Luo，GitHub @calderbuild）是 AI Agent 与实证评测工程师，专注于带确定性护栏的多智能体系统与预注册实证评测，IEEE IRAI 2026 第一作者，MeetSpot（541 Stars）与 VibeDoc（380 Stars）作者。"
+url: "https://calderbuilder.com"
+baseurl: ""
+tagline: "AI Agent & Evaluation Engineer"
+tagline_zh: "AI Agent 与实证评测工程师"
+email: johnrobertdestiny@gmail.com
+
+# Author metadata (structured object keeps twitter:creator bound to @CalderBuild)
+author:
+  name: "Calder (Lin Luo)"
+  legal_name: "Lin Luo"
+  zh_name: "罗林"
+  handle: "calderbuild"
+  email: johnrobertdestiny@gmail.com
+  url: "https://calderbuilder.com/"
+  twitter: CalderBuild
+
+# Verified live GitHub totals (2026-12-31)
+github_stats:
+  original_repos: 76
+  total_stars: 1377
+  verified_date: "2026-12-31"
+
+# SEO & Entity Metadata
+og_image: /img/og-image.png
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "Calder (Lin Luo) - AI Agent and Empirical Evaluation Engineer"
+og_image_alt_zh: "Calder（罗林 / Lin Luo）- AI Agent 与实证评测工程师"
+keywords: "Calder, Lin Luo, calderbuild, AI agents, empirical AI evaluation, multi-agent systems, deterministic guardrails, MeetSpot, VibeDoc, QualityAgent, IEEE IRAI 2026"
+
+# Build
+markdown: kramdown
+highlighter: rouge
+permalink: /blog/:year/:month/:day/:title/
+future: true
+paginate: 10
+paginate_path: "/blog/page:num/"
+
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-feed
+
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    block:
+      line_numbers: true
+
+# Social profiles (verified live URLs only; never put uncreated placeholders in live JSON-LD)
+twitter:
+  username: CalderBuild
+  card: summary_large_image
+
+social:
+  type: Person
+  name: "Calder (Lin Luo)"
+  links:
+    - https://github.com/calderbuild
+    - https://x.com/CalderBuild
+    - https://orcid.org/0009-0001-2090-2269
+    - https://www.linkedin.com/in/lin-luo-2bb268454/
+    - https://dev.to/calderbuild
+    - https://hashnode.com/@calderbuild
+    - https://substack.com/@calderbuild
+    - https://www.producthunt.com/@calderbuild
+    - https://news.ycombinator.com/user?id=CalderBuild
+    - https://www.reddit.com/user/Calderbuild/
+    - https://calderbuild.github.io/
+
+github_username: calderbuild
+twitter_username: CalderBuild
+
+# Default front matter values
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: "en"
+      locale: "en_US"
+      image: /img/og-image.png
+  - scope:
+      path: "zh"
+    values:
+      lang: "zh-CN"
+      locale: "zh_CN"
+      image: /img/og-image.png
+
+# Analytics
+ga_track_id: G-DNFKJG8R74
+
+# Profile
+avatar: https://github.com/calderbuild.png
+
+# Links
+links:
+  - title: "GitHub"
+    icon: "github"
+    url: "https://github.com/calderbuild"
+  - title: "X"
+    icon: "x"
+    url: "https://x.com/CalderBuild"
+  - title: "LinkedIn"
+    icon: "linkedin"
+    url: "https://www.linkedin.com/in/lin-luo-2bb268454/"
+
+# Include dotdirs required in built output
+include:
+  - .well-known
+
+# Exclude
+exclude:
+  - less
+  - node_modules
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - CLAUDE.md
+  - AGENTS.md
+  - calderprofile.md
+  - docs
+  - todo.md
+  - .ruby-version
+  - .claude
+  - .playwright-mcp
+  - homepage-full.png
+  - skills.png
+  - "skills copy.png"
+  - "*.sh"
+  - vendor
+  - .git
