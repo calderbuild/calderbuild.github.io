@@ -33,8 +33,8 @@
       "zh-CN": "AI Agent 与大模型实证评测工程师"
     },
     "description": {
-      "en": "Calder (Lin Luo, @calderbuild) is an AI agent engineer focused on deterministic guardrails, empirical LLM evaluation, and LLM-as-judge calibration. First author of QualityAgent (IEEE IRAI 2026) and maintainer of 76 original open-source repositories totaling 1,377 GitHub stars.",
-      "zh-CN": "Calder（本名罗林，英文法定名 Lin Luo，GitHub @calderbuild）是 AI Agent 与大模型评测工程师，专注 AI Agent 防幻觉、确定性护栏与预注册实证评测。IEEE IRAI 2026 第一作者，GitHub 76 个原创仓累计 1,377 Stars。"
+      "en": "Calder (Lin Luo, @calderbuild) is an AI agent engineer focused on deterministic guardrails, empirical LLM evaluation, and LLM-as-judge calibration. First author of QualityAgent (IEEE IRAI 2026) and maintainer of 70 original open-source repositories totaling 1,367 GitHub stars.",
+      "zh-CN": "Calder（本名罗林，英文法定名 Lin Luo，GitHub @calderbuild）是 AI Agent 与大模型评测工程师，专注 AI Agent 防幻觉、确定性护栏与预注册实证评测。IEEE IRAI 2026 第一作者，GitHub 70 个原创仓累计 1,367 Stars。"
     },
     "disambiguation": {
       "en": "Individual AI agent and empirical evaluation engineer; unrelated to American sculptor Alexander Calder, spatial AI startup Calder AI, commercial firms Calder Data / Calder Inference / Calder Technologies, law firm Maples and Calder, or other researchers and oilfield executives sharing the name Lin Luo.",
@@ -75,9 +75,9 @@
     ]
   },
   "github_stats": {
-    "verified_date": "2026-12-31",
-    "original_public_repos": 76,
-    "total_stars": 1377
+    "verified_date": "2027-01-01",
+    "original_public_repos": 70,
+    "total_stars": 1367
   },
   "research": [
     {
@@ -183,7 +183,7 @@
       "url": "https://calderbuilder.com/projects/vibedoc/",
       "codeRepository": "https://github.com/calderbuild/VibeDoc",
       "stars": 380,
-      "forks": 47,
+      "forks": 46,
       "license": "MIT",
       "programmingLanguage": "Python",
       "award": "Best Topic Award, OpenManus Hackathon"

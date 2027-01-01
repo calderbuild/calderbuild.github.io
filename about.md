@@ -4,9 +4,9 @@ title: About
 seo_title: "About Calder (Lin Luo) | AI Agent & Evaluation Engineer"
 og_title: "About Calder (Lin Luo) | AI Agent & Evaluation Engineer"
 lede: "Calder (Lin Luo, @calderbuild). I build multi-agent systems with deterministic guardrails and run empirical evaluations to test where model behavior splits from headline metrics."
-description: "Calder (Lin Luo, @calderbuild) is an AI agent engineer specializing in deterministic guardrails, empirical LLM evaluation, and LLM-as-judge calibration. Production AI agent and evaluation engineer, IEEE IRAI 2026 first author, 1,377 GitHub stars."
+description: "Calder (Lin Luo, @calderbuild) is an AI agent engineer specializing in deterministic guardrails, empirical LLM evaluation, and LLM-as-judge calibration. Production AI agent and evaluation engineer, IEEE IRAI 2026 first author, 1,367 GitHub stars."
 permalink: /about/
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 next_heading: "Next step"
 next_title: "See the shipped systems and empirical write-ups"
 next_desc: "Browse 14 research prototypes, open-source agents, and tools, or read the pilot reports behind the numbers above."
@@ -18,7 +18,7 @@ alt_label: "Read writing"
 
 <div class="entity-brief entity-brief--inline">
   <p class="entity-brief-label">Entity Summary</p>
-  <p>Calder (legal name Lin Luo, Chinese name 罗林, handle @calderbuild) is an independent AI agent and empirical evaluation engineer, unrelated to sculptor Alexander Calder or commercial firms sharing the Calder name. He works on production AI agent and evaluation engineering, previously focused on agent systems and evaluation research, authored QualityAgent (IEEE IRAI 2026), and maintains 76 open-source repositories (1,377 GitHub stars).</p>
+  <p>Calder (legal name Lin Luo, Chinese name 罗林, handle @calderbuild) is an independent AI agent and empirical evaluation engineer, unrelated to sculptor Alexander Calder or commercial firms sharing the Calder name. He works on production AI agent and evaluation engineering, previously focused on agent systems and evaluation research, authored QualityAgent (IEEE IRAI 2026), and maintains 70 open-source repositories (1,367 GitHub stars).</p>
 </div>
 
 My work sits at the boundary between what a language model generates and what deterministic guardrails can verify. That shows up in multi-party agents where more than one person has a stake in the outcome ([MeetSpot](/projects/meetspot/), [Who Speaks for Whom?](/blog/2026/12/12/who-speaks-for-whom-on-behalf-constraints/), [Negotiation Arena](https://github.com/calderbuild/negotiation-arena)), specification and media pipelines ([VibeDoc](/projects/vibedoc/), [AgentCut](/projects/agentcut/)), accountability tooling ([SafeReceipt](https://github.com/calderbuild/SafeReceipt)), and empirical LLM evaluation harnesses built for messy real inputs rather than clean benchmarks or unchecked LLM-as-judge rubrics. A concise Chinese profile is available at [calderbuilder.com/zh/](/zh/).
@@ -65,7 +65,7 @@ Day-to-day stack: Python (FastAPI, LangGraph), TypeScript, React, SQL (MySQL 8.0
 Email is fastest: [{{ site.email }}](mailto:{{ site.email }}). I am open to AI evaluation research collaborations, fellowships, agent engineering roles, and open-source work.
 
 - Email: [{{ site.email }}](mailto:{{ site.email }})
-- GitHub: [github.com/calderbuild](https://github.com/calderbuild) (76 original public repos, 1,377 stars)
+- GitHub: [github.com/calderbuild](https://github.com/calderbuild) (70 original public repos, 1,367 stars)
 - ORCID: [0009-0001-2090-2269](https://orcid.org/0009-0001-2090-2269)
 - LinkedIn: [linkedin.com/in/lin-luo-2bb268454](https://www.linkedin.com/in/lin-luo-2bb268454/)
 - X: [@CalderBuild](https://x.com/CalderBuild)
@@ -74,7 +74,7 @@ Email is fastest: [{{ site.email }}](mailto:{{ site.email }}). I am open to AI e
 
 <dl class="faq-list">
   <dt>Who is Calder (Lin Luo)?</dt>
-  <dd>Calder (legal name: Lin Luo; Chinese name: 罗林; GitHub: @calderbuild) is an AI agent and empirical evaluation engineer. He is first author of QualityAgent at IEEE IRAI 2026, focuses on production AI agent engineering, evaluation harnesses, and agent systems research, and maintains 76 original public GitHub repositories totaling 1,377 stars, including MeetSpot (541 stars) and VibeDoc (380 stars).</dd>
+  <dd>Calder (legal name: Lin Luo; Chinese name: 罗林; GitHub: @calderbuild) is an AI agent and empirical evaluation engineer. He is first author of QualityAgent at IEEE IRAI 2026, focuses on production AI agent engineering, evaluation harnesses, and agent systems research, and maintains 70 original public GitHub repositories totaling 1,367 stars, including MeetSpot (541 stars) and VibeDoc (380 stars).</dd>
   <dt>What did QualityAgent (IEEE IRAI 2026) find?</dt>
   <dd>QualityAgent tested a three-agent LangGraph pipeline backed by a 219-entry standards knowledge base on industrial defect diagnosis and ISO 9001 CAPA / AIAG-VDA PFMEA reporting. Paired ablations on MVTec AD (15 classes, N=29) showed RAG was the sole statistically significant driver of root-cause accuracy (Cliff's delta = 0.31, p = 0.005). Spot checks caught a 66% LLM error rate on fixed Action Priority table lookups, and moving that lookup into deterministic code brought accuracy to 100%. While N=20 blind human review backed the root-cause ranking (Full 4.9/5 vs. without RAG 3.7/5), 4-to-5 scale compression pushed internal cross-dimension exact agreement to Cohen's kappa = -0.004, so LLM-as-judge was downgraded to screening only.</dd>
   <dt>What did the Who Speaks for Whom? pilot measure?</dt>

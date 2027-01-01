@@ -8,5 +8,8 @@
   }
   window.gtag = gtag;
   gtag('js', new Date());
-  gtag('config', gaId);
+  gtag('config', gaId, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
 })();

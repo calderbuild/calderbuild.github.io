@@ -8,7 +8,7 @@ description: "VibeDoc by Calder (Lin Luo, @calderbuild) is an open-source AI PRD
 permalink: /projects/vibedoc/
 parent_url: /projects/
 parent_label: "Projects"
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 next_heading: "Next project"
 next_title: "Inspect MeetSpot and AgentCut"
 next_desc: "See how Calder applies structured pipelines and deterministic checks across multi-party venue selection and six-agent video assembly."
@@ -35,7 +35,7 @@ VibeDoc inserts a structured specification stage before implementation starts. G
 | --- | --- |
 | Author | Calder (Lin Luo, [@calderbuild](https://github.com/calderbuild)) |
 | Repository | [github.com/calderbuild/VibeDoc](https://github.com/calderbuild/VibeDoc) |
-| GitHub stats (2026-12-31) | 380 stars, 47 forks |
+| GitHub stats (2027-01-01) | 380 stars, 46 forks |
 | License & stack | MIT license; Python, Gradio, Qwen, structured prompt workflows |
 | Award | Best Topic Award, OpenManus Hackathon |
 
@@ -49,7 +49,7 @@ VibeDoc focuses on pre-code clarity, while companion open-source projects from `
   <dt>What does VibeDoc generate from a product idea?</dt>
   <dd>VibeDoc takes a short product concept and produces a structured Product Requirements Document (PRD), system architecture diagrams, and modular executable coding prompts in 60 to 180 seconds so developers can review requirements before writing code.</dd>
   <dt>Who built VibeDoc and how is it licensed?</dt>
-  <dd>VibeDoc is maintained by Calder (Lin Luo, GitHub @calderbuild) under the MIT license at github.com/calderbuild/VibeDoc. It holds 380 GitHub stars and 47 forks (verified Dec 2026) and won the Best Topic Award at the OpenManus Hackathon.</dd>
+  <dd>VibeDoc is maintained by Calder (Lin Luo, GitHub @calderbuild) under the MIT license at github.com/calderbuild/VibeDoc. It holds 380 GitHub stars and 46 forks (verified Jan 2027) and won the Best Topic Award at the OpenManus Hackathon.</dd>
   <dt>What stack does VibeDoc run on?</dt>
   <dd>VibeDoc is written in Python using Gradio, Qwen models, and structured multi-stage prompt templates designed to feed directly into AI coding assistants.</dd>
 </dl>
