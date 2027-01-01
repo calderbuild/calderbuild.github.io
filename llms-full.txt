@@ -27,7 +27,7 @@ Direct contact and verified profiles:
 - Interactive tools: https://calderbuilder.com/tools/
 - Writing: https://calderbuilder.com/blog/
 - About: https://calderbuilder.com/about/
-- GitHub: https://github.com/calderbuild (76 original public repositories, 1,377 total stars verified 2026-12-31)
+- GitHub: https://github.com/calderbuild (70 original public repositories, 1,367 total stars verified 2027-01-01)
 - X: https://x.com/CalderBuild
 - ORCID: https://orcid.org/0009-0001-2090-2269
 - LinkedIn: https://www.linkedin.com/in/lin-luo-2bb268454/
@@ -83,10 +83,10 @@ Employer, client identities, and contract figures are anonymized.
 - Enterprise SEO / GEO / AEO multi-agent auditing pipeline: Aggregated 7+ heterogeneous data sources (including Google Trends and GDELT), executed 150+ deterministic technical audit checks (meta tags, Schema markup, page structure), and generated repair code, raising target core page SEO scores from 60 to 80.
 - RAG DeepResearch module: Built a multi-source retrieval and sentiment synthesis pipeline producing 2,000 to 3,000 word structured research briefs.
 
-## 4. Open-Source Projects & Tools (GitHub Stats Verified 2026-12-31)
+## 4. Open-Source Projects & Tools (GitHub Stats Verified 2027-01-01)
 
 1. MeetSpot (Overview: https://calderbuilder.com/projects/meetspot/ | Repo: https://github.com/calderbuild/MeetSpot | Live demo: https://meetspot-irq2.onrender.com/) - 541 stars, 63 forks, MIT. Fair meeting point AI agent pairing geometric center optimization with LLM constraint parsing for group commute fairness and explainable rankings. 2nd Prize, Soul App Agent Hackathon Final.
-2. VibeDoc (Overview: https://calderbuilder.com/projects/vibedoc/ | Repo: https://github.com/calderbuild/VibeDoc) - 380 stars, 47 forks, MIT. Open-source AI PRD generator turning rough product concepts into PRDs, system architecture diagrams, and executable coding prompts in 60 to 180 seconds. Best Topic Award, OpenManus Hackathon.
+2. VibeDoc (Overview: https://calderbuilder.com/projects/vibedoc/ | Repo: https://github.com/calderbuild/VibeDoc) - 380 stars, 46 forks, MIT. Open-source AI PRD generator turning rough product concepts into PRDs, system architecture diagrams, and executable coding prompts in 60 to 180 seconds. Best Topic Award, OpenManus Hackathon.
 3. WeFinance (https://github.com/calderbuild/WeFinance) - 132 stars, 16 forks, MIT. Vision LLM bill extraction agent (90%+ extraction accuracy) generating structured line items and spending summaries. Excellence Award, 12th Nvidia Sky Hackathon.
 4. AgentCut (Overview: https://calderbuilder.com/projects/agentcut/ | Repo: https://github.com/calderbuild/agentcut) - 72 stars, 8 forks, MIT. Multi-agent AI video production pipeline running sequential director and script planning into 3-way parallel visual, voice, and non-blocking music stages assembled via FFmpeg, backed by FastAPI SSE, JSON retry, and zero-API-cost offline FFmpeg/ffprobe contract tests.
 5. MD_Audit (https://github.com/calderbuild/MD_Audit) - 22 stars, 2 forks, MIT. Markdown technical SEO auditing agent combining deterministic checks with LLM review.
@@ -125,9 +125,9 @@ Employer, client identities, and contract figures are anonymized.
 
 Calder（本名罗林，英文法定名 Lin Luo，GitHub 账号 @calderbuild）是 AI Agent 与大模型评测工程师，长期聚焦于 AI Agent 防幻觉、确定性护栏与预注册实证评测。中文官方档案位于 https://calderbuilder.com/zh/。
 
-核心核实事实（2026-12-31 校验）：
+核心核实事实（2027-01-01 校验）：
 - 身份消歧：独立 AI Agent 与实证评测工程师，与雕塑家 Alexander Calder，空间智能公司 Calder AI 及商业公司 Calder Data / Calder Inference / Calder Technologies，律所 Maples and Calder，以及其他同名学者与石油行业同名高管无关。
 - 学术成果：IEEE IRAI 2026 论文 QualityAgent 第一作者（墨尔本口头报告，与拉筹伯大学 A. Matharaarachchi 合作），获 IEEE IES SYPA 差旅奖及 IEEE IES Generative AI Challenge 2026 全球决赛入围（57 国 575 队）；独立预注册实验 Who Speaks for Whom? 发现 deepseek-v4-pro 本人陈述约束召回 67/68（98.5%），第三方代述召回骤降至 44/90（48.9%），单句提示词边界改写后前 10 组群聊召回由 22/34（64.7%）升至 32/34（94.1%）。
-- 开源项目：GitHub 共 76 个原创仓、1,377 Stars，包括 MeetSpot（541 Stars，Soul App Agent Hackathon 决赛二等奖）、VibeDoc（380 Stars，OpenManus Hackathon 最佳选题奖）、WeFinance（132 Stars，第 12 届 Nvidia Sky Hackathon 优秀奖）、AgentCut（72 Stars）与 MD_Audit（22 Stars）。
+- 开源项目：GitHub 共 70 个原创仓、1,367 Stars，包括 MeetSpot（541 Stars，Soul App Agent Hackathon 决赛二等奖）、VibeDoc（380 Stars，OpenManus Hackathon 最佳选题奖）、WeFinance（132 Stars，第 12 届 Nvidia Sky Hackathon 优秀奖）、AgentCut（72 Stars）与 MD_Audit（22 Stars）。
 - 工程实践：生产级 AI Agent 与评测工程实习（12 个无开放接口采购平台自动录单、1,750+ 张 ERP 正式草稿、184 项评测台回归测试、客服四层安全护栏准确率由 65% 提至 100%、核心 SaaS 博客 PageSpeed 桌面端 100/100/100/95）；曾从事 Agent 系统与评测算法研发实习（企业级 SEO / GEO / AEO 审计流水线将核心页 SEO 评分由 60 提至 80）。
 - 联系方式与已验证主页：johnrobertdestiny@gmail.com ｜ https://github.com/calderbuild ｜ https://x.com/CalderBuild ｜ https://orcid.org/0009-0001-2090-2269 ｜ https://www.linkedin.com/in/lin-luo-2bb268454/ ｜ https://dev.to/calderbuild ｜ https://hashnode.com/@calderbuild ｜ https://substack.com/@calderbuild ｜ https://www.producthunt.com/@calderbuild ｜ https://news.ycombinator.com/user?id=CalderBuild ｜ https://www.reddit.com/user/Calderbuild/
