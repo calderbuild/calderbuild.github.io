@@ -929,6 +929,126 @@
         }
       ]
     }
+{%- elsif page.url == '/tools/' -%}
+    ,
+    {
+      "@type": "CollectionPage",
+      "@id": {{ canonical_url | append: '#collection' | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "name": {{ page.seo_title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "inLanguage": {{ page_lang | jsonify }},
+      "dateModified": {{ page.last_modified_at | date: '%Y-%m-%d' | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "author": { "@id": {{ person_id | jsonify }} },
+      "mainEntity": { "@id": {{ canonical_url | append: '#itemlist' | jsonify }} },
+      "breadcrumb": { "@id": {{ canonical_url | append: '#breadcrumb' | jsonify }} }
+    },
+    {
+      "@type": "ItemList",
+      "@id": {{ canonical_url | append: '#itemlist' | jsonify }},
+      "name": "Interactive evaluation tools by Calder (Lin Luo)",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebApplication",
+            "@id": {{ '/tools/llm-judge-kappa/#app' | absolute_url | jsonify }},
+            "name": "LLM Judge Kappa Calculator",
+            "url": {{ '/tools/llm-judge-kappa/' | absolute_url | jsonify }},
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any (Client-side Web Browser)",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "author": { "@id": {{ person_id | jsonify }} }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebApplication",
+            "@id": {{ '/tools/pfmea-ap/#app' | absolute_url | jsonify }},
+            "name": "PFMEA Action Priority Lookup",
+            "url": {{ '/tools/pfmea-ap/' | absolute_url | jsonify }},
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any (Client-side Web Browser)",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "author": { "@id": {{ person_id | jsonify }} }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ canonical_url | append: '#breadcrumb' | jsonify }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": {{ canonical_url | jsonify }} }
+      ]
+    }
+{%- elsif page.url == '/tools/llm-judge-kappa/' or page.url == '/tools/pfmea-ap/' -%}
+    ,
+    {
+      "@type": "WebPage",
+      "@id": {{ canonical_url | append: '#webpage' | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "name": {{ page.seo_title | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "inLanguage": {{ page_lang | jsonify }},
+      "dateModified": {{ page.last_modified_at | date: '%Y-%m-%d' | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "mainEntity": { "@id": {{ canonical_url | append: '#app' | jsonify }} },
+      "breadcrumb": { "@id": {{ canonical_url | append: '#breadcrumb' | jsonify }} }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": {{ canonical_url | append: '#app' | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (Client-side Web Browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": {{ page.app_features | jsonify }},
+      "author": { "@id": {{ person_id | jsonify }} },
+      "isBasedOn": {
+        "@id": {{ site.url | append: page.app_based_on.id | jsonify }},
+        "url": {{ page.app_based_on.url | absolute_url | jsonify }},
+        "name": {{ page.app_based_on.name | jsonify }}
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": {{ canonical_url | append: '#faq' | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "inLanguage": {{ page_lang | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "about": { "@id": {{ canonical_url | append: '#app' | jsonify }} },
+      "mainEntity": [
+        {%- for faq in page.faqs %}
+        {
+          "@type": "Question",
+          "name": {{ faq.q | jsonify }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ faq.a | jsonify }} }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ canonical_url | append: '#breadcrumb' | jsonify }},
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": {{ '/tools/' | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": {{ canonical_url | jsonify }} }
+      ]
+    }
 {%- else -%}
     ,
     {

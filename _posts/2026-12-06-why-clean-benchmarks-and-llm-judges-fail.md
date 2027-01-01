@@ -4,7 +4,7 @@ title: "Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone"
 subtitle: "Three concrete evaluation failures from an IEEE IRAI 2026 paper and production multi-agent work, and the four checks I run now."
 description: "Empirical lessons from QualityAgent (IEEE IRAI 2026) and production agent auditing: why fixed lookups beat LLMs, why human ranking agreement can hide kappa = -0.004 collapse, and why clean benchmarks flatter brittle systems."
 date: 2026-12-06 10:00:00 +0800
-updated: 2026-12-14 10:00:00 +0800
+updated: 2027-01-01 10:00:00 +0800
 author: "Calder (Lin Luo)"
 tags:
   - Empirical Evaluation
@@ -25,7 +25,7 @@ Two numbers from our experiments mattered more than any demo screenshot:
 1. On a paired ablation over MVTec AD (15 classes, N=29 paired samples), running the exact same 29 defect images with and without retrieval showed that RAG was the sole statistically significant driver of root-cause accuracy (Cliff's delta = 0.31, p = 0.005). Adding extra agent turns without standards grounding did not carry the gain.
 2. In AIAG-VDA PFMEA, Action Priority (`High`, `Medium`, `Low`) is a fixed function of Severity, Occurrence, and Detection. Spot checks caught the LLM getting 66% of those lookups wrong while sounding completely confident. Moving that mapping into deterministic code (`fix_deterministic_fields`) brought accuracy to 100%.
 
-Whenever an output field follows a closed table, formula, or schema rule, asking a language model to guess it is unforced error.
+Whenever an output field follows a closed table, formula, or schema rule, asking a language model to guess it is unforced error. You can run the same check on your own rows with the [PFMEA Action Priority lookup](/tools/pfmea-ap/), which compares LLM answers against the 2019 table.
 
 ## 2. System-level ranking agreement can hide item-level judge collapse
 
@@ -42,7 +42,7 @@ Looking inside the item-level scores told a different story. Because most output
 | Blind human review (N=20) | Full 4.9/5 > w/o RAG 3.7/5 on root cause, 4-5 scale compression | Directional corroboration of system ranking |
 | Internal cross-dimension audit | Exact agreement Cohen's kappa = -0.004 across dimensions | Downgraded LLM-as-judge to a screening layer only |
 
-The lesson is simple: never treat an LLM judge as an independent oracle, especially when scores compress near the ceiling of a 5-point scale.
+The lesson is simple: never treat an LLM judge as an independent oracle, especially when scores compress near the ceiling of a 5-point scale. The [LLM judge kappa calculator](/tools/llm-judge-kappa/) reports kappa per dimension and flags that compression on your own ratings.
 
 ## 3. Clean benchmarks flatter production reliability
 

@@ -1,0 +1,70 @@
+---
+layout: default
+title: "Tools"
+seo_title: "LLM Judge Kappa and PFMEA Action Priority Tools | Calder (Lin Luo)"
+og_title: "LLM Judge Kappa and PFMEA Action Priority Tools | Calder (Lin Luo)"
+description: "Two free browser tools by Calder (Lin Luo): a Cohen's kappa calculator for LLM-as-judge audits with timeout accounting, and an AIAG-VDA 2019 PFMEA Action Priority lookup with batch LLM answer checking. No uploads, no API keys."
+permalink: /tools/
+last_modified_at: 2027-01-01
+extra_css:
+  - /css/tools.css
+---
+<div class="container tools-shell">
+  <header class="tools-header">
+    <h1 class="page-title">Check the judge, then check the table</h1>
+    <p class="page-description">Two calculators for failures I measured in QualityAgent: an LLM judge that agreed with humans no better than chance, and a language model that got fixed PFMEA lookups wrong. Load a preset or paste your own rows.</p>
+  </header>
+
+  <div class="tools-cards">
+    <article class="tools-card">
+      <h2><a href="{{ '/tools/llm-judge-kappa/' | relative_url }}">LLM Judge Kappa Calculator</a></h2>
+      <p>Measures how far an LLM judge agrees with human ratings once chance agreement is removed.</p>
+      <dl>
+        <dt>Computes</dt>
+        <dd>Cohen's kappa, linear and quadratic weighted kappa, confusion matrix, per-dimension breakdown, scale-compression warnings, and pass rate with timeouts counted.</dd>
+        <dt>Input</dt>
+        <dd>CSV or TSV with <code>human,llm</code>, or <code>id,dimension,human,llm,status</code>.</dd>
+        <dt>Presets</dt>
+        <dd>QualityAgent scale compression, timeout denominator trap, well-calibrated judge.</dd>
+        <dt>Evidence</dt>
+        <dd><a href="{{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | relative_url }}">Overall kappa of -0.004 under 4-to-5 scale compression</a></dd>
+      </dl>
+      <a class="btn btn-primary" href="{{ '/tools/llm-judge-kappa/' | relative_url }}"><span>Open the kappa calculator</span> {% include icon.html name="arrow-right" size=15 %}</a>
+    </article>
+
+    <article class="tools-card">
+      <h2><a href="{{ '/tools/pfmea-ap/' | relative_url }}">PFMEA Action Priority Lookup</a></h2>
+      <p>Reads High, Medium, or Low from the AIAG-VDA 2019 table and checks LLM answers against it.</p>
+      <dl>
+        <dt>Computes</dt>
+        <dd>Action Priority and RPN for any Severity, Occurrence, and Detection rating, plus LLM error rate and under-classified rows across a batch.</dd>
+        <dt>Input</dt>
+        <dd>Three ratings from 1 to 10, or CSV/TSV with <code>s,o,d</code> and an optional <code>llm_ap</code> column.</dd>
+        <dt>Presets</dt>
+        <dd>LLM lookup audit, equal RPN with different AP, band boundary matrix.</dd>
+        <dt>Evidence</dt>
+        <dd><a href="{{ '/projects/qualityagent/' | relative_url }}">66% LLM lookup error, 100% accuracy once the table moved into code</a></dd>
+      </dl>
+      <a class="btn btn-primary" href="{{ '/tools/pfmea-ap/' | relative_url }}"><span>Open the AP lookup</span> {% include icon.html name="arrow-right" size=15 %}</a>
+    </article>
+  </div>
+
+  <section class="tools-section" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Your rows stay in the browser</h2>
+    <ul class="tools-facts">
+      <li>{% include icon.html name="check" size=15 %} 100% client-side</li>
+      <li>{% include icon.html name="check" size=15 %} Zero data uploads</li>
+      <li>{% include icon.html name="check" size=15 %} Strict CSP</li>
+      <li>{% include icon.html name="check" size=15 %} Zero third-party API keys</li>
+    </ul>
+    <p class="tools-small">Parsing and math run in static JavaScript served from this site. Google Analytics counts page views here as it does across the site, and it does not receive pasted text or files.</p>
+  </section>
+
+  <section class="tools-section" aria-labelledby="related-title">
+    <h2 id="related-title">Where these came from</h2>
+    <ul>
+      <li><a href="{{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | relative_url }}">Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone</a>: the judge audit, the lookup audit, and the timeout rule.</li>
+      <li><a href="{{ '/projects/qualityagent/' | relative_url }}">QualityAgent (IEEE IRAI 2026)</a>: the paper behind both measurements.</li>
+    </ul>
+  </section>
+</div>

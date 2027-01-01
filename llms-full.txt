@@ -1,6 +1,6 @@
 # Calder (Lin Luo / 罗林) - Complete Factual Reference
 
-Updated: 2026-12-31
+Updated: 2027-01-01
 Canonical URL (EN): https://calderbuilder.com/
 Canonical URL (ZH): https://calderbuilder.com/zh/
 Directory index: https://calderbuilder.com/llms.txt
@@ -24,6 +24,7 @@ Direct contact and verified profiles:
 - Website (ZH): https://calderbuilder.com/zh/
 - Projects catalog: https://calderbuilder.com/projects/
 - Flagship hubs: https://calderbuilder.com/projects/qualityagent/ | https://calderbuilder.com/projects/meetspot/ | https://calderbuilder.com/projects/vibedoc/ | https://calderbuilder.com/projects/agentcut/
+- Interactive tools: https://calderbuilder.com/tools/
 - Writing: https://calderbuilder.com/blog/
 - About: https://calderbuilder.com/about/
 - GitHub: https://github.com/calderbuild (76 original public repositories, 1,377 total stars verified 2026-12-31)
@@ -96,6 +97,13 @@ Employer, client identities, and contract figures are anonymized.
 10. AgentLens (https://github.com/calderbuild/agentlens) - MCP JSON-RPC session recorder and visual trace debugger.
 11. Groundskeeper (https://github.com/calderbuild/groundskeeper) - Writes dbt models from a live DataHub catalog and verifies SQL before surfacing results.
 12. Quorum (https://github.com/calderbuild/quorum) - Serializable, auditable shared memory for agent fleets backed by CockroachDB.
+
+### Interactive Browser Tools
+
+- Index: https://calderbuilder.com/tools/
+- Scope shared by both tools: static JavaScript, no dataset upload, no API key, CSV or TSV input by paste or local file. All built-in presets are synthetic.
+- LLM Judge Kappa Calculator (https://calderbuilder.com/tools/llm-judge-kappa/): Computes unweighted, linear weighted, and quadratic weighted Cohen's kappa, observed and chance agreement, percent within one point, a confusion matrix, and a per-dimension breakdown. Reports kappa as undefined when both raters use one shared category. Warns when at least 80% of ratings sit in the top two or bottom two levels, and when kappa falls below 0.20. Also compares pass rates with timeouts counted and dropped (28 passes, 4 failures, and 8 timeouts give 70.0% versus 87.5%). Its QualityAgent preset matches the published summary kappas and is not the original study data.
+- PFMEA Action Priority Lookup (https://calderbuilder.com/tools/pfmea-ap/): Returns High, Medium, or Low from the AIAG-VDA 2019 (1st Edition) table for all 1,000 Severity, Occurrence, and Detection combinations, shows RPN for comparison, and audits batches of LLM answers for error rate and under-classified rows. It does not cover FMEA-MSR.
 
 ## 5. Awards & Community
 

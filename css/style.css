@@ -747,6 +747,18 @@ h1, h2, h3, h4 {
   transform: translateX(3px);
 }
 
+/* Markdown table alignment (classes assigned in _layouts/default.html) */
+.prose .cell-left { text-align: left; }
+.prose .cell-center { text-align: center; }
+.prose .cell-right { text-align: right; }
+
+/* One-line pointer to /tools/ below the journey cards */
+.tools-strip {
+  margin-top: var(--space-md);
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
 /* Sections */
 .section {
   padding: var(--space-2xl) 0;
@@ -1806,6 +1818,7 @@ dl.faq-list > dd {
 
 .footer-meta-links {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-md);
   list-style: none;
   font-size: 0.84rem;
@@ -1892,6 +1905,7 @@ dl.faq-list > dd {
     padding-top: 0.45rem;
     border-top: 1px solid var(--rule);
     gap: 0.35rem;
+    flex-wrap: wrap;
   }
 
   .nav-links a {
