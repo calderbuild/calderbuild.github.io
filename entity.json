@@ -1,12 +1,13 @@
 {
   "@context": "https://schema.org",
   "schema_version": "1.0",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "canonical_site": "https://calderbuilder.com/",
   "discovery_endpoints": {
     "homepage_en": "https://calderbuilder.com/",
     "homepage_zh": "https://calderbuilder.com/zh/",
     "projects": "https://calderbuilder.com/projects/",
+    "tools": "https://calderbuilder.com/tools/",
     "about": "https://calderbuilder.com/about/",
     "writing": "https://calderbuilder.com/blog/",
     "sitemap": "https://calderbuilder.com/sitemap.xml",
@@ -133,6 +134,32 @@
         "deepseek_flash_relayed": "84/90 (93.3%)",
         "single_sentence_edit_10_chats": "22/34 (64.7%) -> 32/34 (94.1%)"
       }
+    }
+  ],
+  "interactive_tools": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://calderbuilder.com/tools/llm-judge-kappa/#app",
+      "name": "LLM Judge Kappa Calculator",
+      "url": "https://calderbuilder.com/tools/llm-judge-kappa/",
+      "description": "Cohen's kappa, linear and quadratic weighted kappa, confusion matrix, per-dimension breakdown, scale-compression warnings, and timeout-inclusive pass rates from CSV or TSV.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (Client-side Web Browser)",
+      "isAccessibleForFree": true,
+      "author": { "@id": "https://calderbuilder.com/#person" },
+      "isBasedOn": "https://calderbuilder.com/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://calderbuilder.com/tools/pfmea-ap/#app",
+      "name": "PFMEA Action Priority Lookup",
+      "url": "https://calderbuilder.com/tools/pfmea-ap/",
+      "description": "AIAG-VDA 2019 Action Priority lookup for Severity, Occurrence, and Detection, with batch CSV or TSV auditing of LLM answers and under-classification flags.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (Client-side Web Browser)",
+      "isAccessibleForFree": true,
+      "author": { "@id": "https://calderbuilder.com/#person" },
+      "isBasedOn": "https://calderbuilder.com/projects/qualityagent/"
     }
   ],
   "flagship_repositories": [

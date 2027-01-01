@@ -8,7 +8,7 @@ description: "QualityAgent (IEEE IRAI 2026, first author Lin Luo / Calder) conve
 permalink: /projects/qualityagent/
 parent_url: /projects/
 parent_label: "Projects"
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 next_heading: "Full empirical lessons"
 next_title: "Read why clean benchmarks and LLM-as-judge fail"
 next_desc: "See the complete ablation breakdown, deterministic lookup audit, and production OCR failure comparisons from QualityAgent and B2B work."
@@ -37,6 +37,8 @@ Every design claim was audited through paired ablations, deterministic field che
 | Deterministic lookup audit | Fixed AIAG-VDA Action Priority table (`Severity`, `Occurrence`, `Detection`) | LLM lookups had a 66% error rate while sounding confident | Moved table mapping into deterministic code (`fix_deterministic_fields`), bringing lookup accuracy to 100% |
 | Blind human review | N=20 blind evaluations | Directionally supported root-cause ranking (Full RAG 4.9/5 vs. w/o RAG 3.7/5) | Confirmed system-level ranking direction |
 | Cross-dimension judge calibration | Internal exact agreement under 4-to-5 scale compression | Overall Cohen's kappa fell to -0.004 (`root cause` 0.419, `consistency` 0.375, `completeness` -0.017, `actionability` -0.154) | Downgraded LLM-as-judge to a screening layer only |
+
+Two browser tools apply the same checks to your own data: the [PFMEA Action Priority lookup](/tools/pfmea-ap/) audits LLM answers against the fixed table, and the [LLM judge kappa calculator](/tools/llm-judge-kappa/) measures judge agreement by dimension. Their presets are synthetic and do not contain the study's data.
 
 ## Publication and Honors
 

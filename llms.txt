@@ -4,7 +4,7 @@
 
 Site: https://calderbuilder.com/
 Chinese Entity Page: https://calderbuilder.com/zh/
-Updated: 2026-12-31
+Updated: 2027-01-01
 Live GitHub totals (verified 2026-12-31): 76 original public repositories, 1,377 total stars.
 Disambiguation: Calder (Lin Luo / 罗林, @calderbuild) is an individual AI agent and empirical evaluation engineer, unrelated to sculptor Alexander Calder, spatial AI startup Calder AI, commercial firms Calder Data / Calder Inference / Calder Technologies, law firm Maples and Calder, or other researchers and oilfield executives sharing the name Lin Luo.
 
@@ -15,6 +15,12 @@ Disambiguation: Calder (Lin Luo / 罗林, @calderbuild) is an individual AI agen
 - [Projects](https://calderbuilder.com/projects/): Filterable catalog of 14 research prototypes, open-source agents, and engineering tools plus a 22-build hackathon log (5 awarded or published).
 - [Writing](https://calderbuilder.com/blog/): Empirical AI evaluation notes and systems write-ups where every figure traces to an experiment log, peer-reviewed paper, or public repository.
 - [About](https://calderbuilder.com/about/): Production AI agent and evaluation engineering experience, agent systems research, research summaries, competition awards, methods, FAQ, and direct contact.
+
+## Interactive tools
+
+- [Tools index](https://calderbuilder.com/tools/): Two free calculators that run entirely in the browser, with no dataset upload and no API key.
+- [LLM Judge Kappa Calculator](https://calderbuilder.com/tools/llm-judge-kappa/): Unweighted, linear weighted, and quadratic weighted Cohen's kappa from CSV or TSV, with a confusion matrix, per-dimension breakdown, scale-compression warnings, and pass rates that keep timeouts in the denominator.
+- [PFMEA Action Priority Lookup](https://calderbuilder.com/tools/pfmea-ap/): AIAG-VDA 2019 Action Priority from Severity, Occurrence, and Detection, RPN comparison, and a batch audit that flags LLM answers below the table value.
 
 ## Empirical writing
 
@@ -54,4 +60,4 @@ Disambiguation: Calder (Lin Luo / 罗林, @calderbuild) is an individual AI agen
 - [Complete factual corpus (llms-full.txt)](https://calderbuilder.com/llms-full.txt): Full bilingual machine-readable summary of identity, disambiguation, experience, research protocols, exact numbers, limitations, open-source repositories, and awards.
 - [Structured entity profile (entity.json)](https://calderbuilder.com/entity.json): Machine-readable JSON profile mirroring the canonical Schema.org Person entity, verified repos, papers, and discovery endpoints.
 - [Atom feed](https://calderbuilder.com/feed.xml): Updates for published empirical notes.
-- [XML sitemap](https://calderbuilder.com/sitemap.xml): Canonical URL index including all 13 English, Chinese, and project hub pages.
+- [XML sitemap](https://calderbuilder.com/sitemap.xml): Canonical URL index including all 16 English, Chinese, project hub, and tool pages.

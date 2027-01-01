@@ -22,9 +22,15 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@600;700;800&display=swap"></noscript>
 
   <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+  {%- for href in page.extra_css %}
+  <link rel="stylesheet" href="{{ href | relative_url }}">
+  {%- endfor %}
   <link rel="icon" type="image/svg+xml" href="{{ '/img/favicon.svg' | relative_url }}">
   <link rel="icon" type="image/x-icon" href="{{ '/img/favicon.ico' | relative_url }}">
   <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  {%- for src in page.extra_js %}
+  <script defer src="{{ src | relative_url }}"></script>
+  {%- endfor %}
 
   {% feed_meta %}
 
@@ -47,6 +53,7 @@
         <li><a href="{{ '/' | relative_url }}" hreflang="en" lang="en">English</a></li>
         {% endif %}
         <li><a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} aria-current="page"{% endif %}>{% if is_zh %}项目{% else %}Projects{% endif %}</a></li>
+        <li><a href="{{ '/tools/' | relative_url }}"{% if page.url contains '/tools/' %} aria-current="page"{% endif %}>{% if is_zh %}工具{% else %}Tools{% endif %}</a></li>
         {% if site.posts.size > 0 %}
         <li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' or page.url == '/archive/' or page.url contains '/tags/' %} aria-current="page"{% endif %}>{% if is_zh %}文章{% else %}Writing{% endif %}</a></li>
         {% endif %}
@@ -67,7 +74,18 @@
   </header>
 
   <main id="main">
-    {{ content }}
+    {%- comment -%} Markdown table alignment arrives as inline styles, which the CSP blocks. Emit classes instead. {%- endcomment -%}
+    {%- assign page_html = content -%}
+    {%- assign cell_tags = 'th,td' | split: ',' -%}
+    {%- assign cell_aligns = 'left,center,right' | split: ',' -%}
+    {%- for tag in cell_tags -%}
+      {%- for align in cell_aligns -%}
+        {%- capture inline_cell -%}<{{ tag }} style="text-align: {{ align }}">{%- endcapture -%}
+        {%- capture class_cell -%}<{{ tag }} class="cell-{{ align }}">{%- endcapture -%}
+        {%- assign page_html = page_html | replace: inline_cell, class_cell -%}
+      {%- endfor -%}
+    {%- endfor %}
+    {{ page_html }}
   </main>
 
   <footer class="site-footer">
@@ -125,6 +143,7 @@
           {% else %}
           <li><a href="{{ '/zh/' | relative_url }}" hreflang="zh-CN" lang="zh-CN">中文主页</a></li>
           {% endif %}
+          <li><a href="{{ '/tools/' | relative_url }}">{% if is_zh %}工具{% else %}Tools{% endif %}</a></li>
           {% if site.posts.size > 0 %}
           <li><a href="{{ '/archive/' | relative_url }}">Archive</a></li>
           <li><a href="{{ '/tags/' | relative_url }}">Tags</a></li>

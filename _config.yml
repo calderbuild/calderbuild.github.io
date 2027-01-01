@@ -129,6 +129,7 @@ exclude:
   - AGENTS.md
   - calderprofile.md
   - docs
+  - tests
   - todo.md
   - .ruby-version
   - .claude

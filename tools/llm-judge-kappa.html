@@ -1,0 +1,142 @@
+---
+layout: default
+title: "LLM Judge Kappa Calculator"
+seo_title: "LLM Judge Kappa Calculator: Cohen's and Weighted Kappa | Calder (Lin Luo)"
+og_title: "LLM Judge Kappa Calculator: Cohen's and Weighted Kappa | Calder (Lin Luo)"
+description: "Free in-browser calculator for LLM-as-judge audits: Cohen's kappa, linear and quadratic weighted kappa, confusion matrix, per-dimension breakdown, scale-compression warnings, and pass rates with timeouts counted. CSV or TSV, no upload."
+permalink: /tools/llm-judge-kappa/
+last_modified_at: 2027-01-01
+app_features:
+  - "Unweighted, linear weighted, and quadratic weighted Cohen's kappa"
+  - "Confusion matrix and per-dimension breakdown"
+  - "Scale-compression and low-kappa warnings"
+  - "Pass rate with timeouts kept in the denominator"
+app_based_on:
+  id: /blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/#article
+  url: /blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/
+  name: "Why I Stopped Trusting Clean Benchmarks and LLM-as-Judge Alone"
+extra_css:
+  - /css/tools.css
+extra_js:
+  - /assets/js/kappa-core.js
+  - /assets/js/kappa-ui.js
+faqs:
+  - q: "Why can an LLM judge look aligned with humans and still have near-zero kappa?"
+    a: "Kappa subtracts the agreement two raters would reach by chance. When most scores land on 4 and 5, chance agreement is already high, so a judge can land within one point of humans nearly every time and still score near zero. In the QualityAgent audit, 4-to-5 scale compression came with an overall kappa of -0.004."
+  - q: "When should I use linear or quadratic weighted kappa?"
+    a: "Use weighted kappa when ratings are ordered, such as a 1 to 5 score. Linear weights penalize a miss in proportion to its distance, and quadratic weights penalize large misses far more than one-point misses. Use unweighted kappa for unordered labels, or when only an exact match counts."
+  - q: "Why must timeouts stay in the pass-rate denominator?"
+    a: "A timed-out run is a run that did not pass. With 28 passes, 4 failures, and 8 timeouts, the pass rate is 28 of 40, or 70.0%. Dropping the timeouts reports 28 of 32, or 87.5%, which overstates the result by 17.5 percentage points."
+  - q: "Is my evaluation data uploaded anywhere?"
+    a: "No. Parsing and statistics run in your browser with static JavaScript from this site, and pasted text or files are never sent to a server. The site uses Google Analytics for page views, which does not receive your dataset."
+---
+<div class="container tools-shell" data-kappa-app>
+  <header class="tools-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/tools/' | relative_url }}" class="breadcrumb-link">{% include icon.html name="arrow-left" size=14 %} <span>Tools</span></a>
+    </nav>
+    <h1 class="page-title">LLM Judge Kappa Calculator</h1>
+    <p class="page-description">Paste human and LLM ratings to see whether the judge agrees with people more than chance would. The first preset, synthetic data built to match QualityAgent's published kappas, lands within one point 87.5% of the time and still scores -0.004.</p>
+  </header>
+
+  <noscript><p class="notice notice--caution">The calculator needs JavaScript. The method and answers below are readable without it.</p></noscript>
+
+  <div data-workbench hidden>
+    <section class="tool-panel" aria-labelledby="input-title">
+      <h2 class="tool-label" id="input-title">Ratings</h2>
+      <div class="tool-row" role="group" aria-label="Example datasets" data-presets></div>
+      <p class="tool-note" data-source-note></p>
+      <label class="tool-label" for="kappa-input">CSV or TSV rows</label>
+      <textarea class="tool-textarea" id="kappa-input" data-input spellcheck="false" autocomplete="off"></textarea>
+      <div class="tool-row">
+        <label class="tool-file"><span>Load .csv or .tsv</span><input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" data-file></label>
+        <button type="button" class="tool-chip" data-clear>Clear</button>
+        <label class="tool-label" for="kappa-scale">Rating scale</label>
+        <select class="tool-select" id="kappa-scale" data-scale>
+          <option value="auto">Auto</option>
+          <option value="1-3">1 to 3</option>
+          <option value="1-4">1 to 4</option>
+          <option value="1-5">1 to 5</option>
+          <option value="1-7">1 to 7</option>
+          <option value="1-10">1 to 10</option>
+          <option value="0-10">0 to 10</option>
+        </select>
+      </div>
+      <p class="tool-status" role="status" aria-live="polite" data-status></p>
+      <ul class="tool-errors" data-errors hidden></ul>
+    </section>
+
+    <section data-results aria-label="Results" hidden>
+      <ul class="notice-list" data-warnings></ul>
+      <div data-agreement>
+        <dl class="kpi-grid" data-kpis></dl>
+        <div class="tool-columns">
+          <div class="tool-panel">
+            <h2 class="tool-label">Confusion matrix</h2>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Confusion matrix"><table class="tool-table matrix-table" data-matrix></table></div>
+          </div>
+          <div class="tool-panel" data-dimensions-panel>
+            <h2 class="tool-label">By dimension</h2>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Agreement by dimension">
+              <table class="tool-table">
+                <thead><tr><th scope="col">Dimension</th><th scope="col">n</th><th scope="col">Kappa</th><th scope="col">Quadratic</th><th scope="col">Exact</th><th scope="col">Reading</th></tr></thead>
+                <tbody data-dimensions></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tool-row tools-section">
+      <button type="button" class="btn btn-primary" data-copy disabled>{% include icon.html name="copy" size=15 %} <span>Copy Markdown summary</span></button>
+    </div>
+
+    <section class="tools-section" aria-labelledby="timeout-title">
+      <h2 id="timeout-title">What dropped timeouts do to a pass rate</h2>
+      <p>Datasets with a <code>status</code> column fill these fields automatically. Errored runs count as timed out because neither returned a verdict.</p>
+      <div class="tool-panel">
+        <div class="sim-inputs">
+          <div><label class="tool-label" for="sim-passed">Passed</label><input class="tool-number" id="sim-passed" type="number" min="0" step="1" inputmode="numeric" value="28" data-sim-passed></div>
+          <div><label class="tool-label" for="sim-failed">Failed</label><input class="tool-number" id="sim-failed" type="number" min="0" step="1" inputmode="numeric" value="4" data-sim-failed></div>
+          <div><label class="tool-label" for="sim-timedout">Timed out</label><input class="tool-number" id="sim-timedout" type="number" min="0" step="1" inputmode="numeric" value="8" data-sim-timedout></div>
+        </div>
+        <div class="sim-bar">
+          <label class="tool-label" for="sim-true-bar">Timeouts counted</label>
+          <progress class="tool-progress" id="sim-true-bar" max="100" value="0" data-sim-true-bar></progress>
+          <output data-sim-true-value>n/a</output>
+        </div>
+        <div class="sim-bar">
+          <label class="tool-label" for="sim-inflated-bar">Timeouts dropped</label>
+          <progress class="tool-progress" id="sim-inflated-bar" max="100" value="0" data-tone="mid" data-sim-inflated-bar></progress>
+          <output data-sim-inflated-value>n/a</output>
+        </div>
+        <p class="tool-status" role="status" aria-live="polite" data-sim-message></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="tools-section" aria-labelledby="method-title">
+    <h2 id="method-title">How the numbers are computed</h2>
+    <p>Cohen's kappa is <code>(Po - Pe) / (1 - Pe)</code>, where <code>Po</code> is observed agreement and <code>Pe</code> is the agreement expected from each rater's label frequencies. Weighted kappa gives partial credit by distance: <code>1 - |i - j| / (K - 1)</code> for linear and <code>1 - ((i - j) / (K - 1))^2</code> for quadratic, across <code>K</code> ordered levels.</p>
+    <ul>
+      <li>If both raters used one shared category, <code>Pe</code> is 1 and kappa is reported as undefined.</li>
+      <li>A compression warning appears when at least 80% of all ratings sit in the top two or bottom two levels of a scale with four or more levels.</li>
+      <li>Kappa below 0.20 is flagged as slight agreement. At 0 or below, keep the LLM judge as a screening layer only.</li>
+      <li>Auto scale assumes 1 to 5 when whole-number ratings fit that range and reach 4 or 5. Otherwise it uses the levels present in your data.</li>
+      <li>Malformed rows are listed by line number and excluded.</li>
+    </ul>
+    <p>The QualityAgent preset is illustrative synthetic data. I built its 80 ratings to match the published summary kappas (overall -0.004, root cause 0.419, consistency 0.375, completeness -0.017, actionability -0.154). It does not contain the study's original ratings. The <a href="{{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | relative_url }}">write-up on where LLM judges fail</a> covers the real audit.</p>
+    <p>If the field you are judging follows a fixed table, skip the judge and compute it. The <a href="{{ '/tools/pfmea-ap/' | relative_url }}">PFMEA Action Priority lookup</a> is one example.</p>
+  </section>
+
+  <section class="tools-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <dl class="faq-list">
+      {%- for faq in page.faqs %}
+      <dt>{{ faq.q | escape }}</dt>
+      <dd>{{ faq.a | escape }}</dd>
+      {%- endfor %}
+    </dl>
+  </section>
+</div>

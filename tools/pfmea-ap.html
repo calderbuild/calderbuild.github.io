@@ -1,0 +1,204 @@
+---
+layout: default
+title: "PFMEA Action Priority Lookup"
+seo_title: "AIAG-VDA PFMEA Action Priority (AP) Calculator and LLM Audit | Calder"
+og_title: "AIAG-VDA PFMEA Action Priority (AP) Calculator and LLM Audit | Calder"
+description: "Look up AIAG-VDA 2019 PFMEA Action Priority from Severity, Occurrence, and Detection, compare it with RPN, and audit a CSV of LLM answers for under-classified High rows. Runs in the browser with no upload."
+permalink: /tools/pfmea-ap/
+last_modified_at: 2027-01-01
+app_features:
+  - "AIAG-VDA 2019 Action Priority lookup for all 1,000 Severity, Occurrence, and Detection combinations"
+  - "Interactive band matrix with RPN comparison"
+  - "Batch CSV and TSV audit of LLM Action Priority answers"
+  - "Corrected CSV and Markdown export"
+app_based_on:
+  id: /#qualityagent
+  url: /projects/qualityagent/
+  name: "QualityAgent: Multi-Agent Framework for Automated Industrial Defect Diagnosis and CAPA Generation"
+extra_css:
+  - /css/tools.css
+extra_js:
+  - /assets/js/pfmea-core.js
+  - /assets/js/pfmea-ui.js
+factors:
+  - { key: s, name: Severity, value: 9 }
+  - { key: o, name: Occurrence, value: 4 }
+  - { key: d, name: Detection, value: 2 }
+d_bands: ["7-10", "5-6", "2-4", "1-1"]
+ap_rows:
+  - { s: "9-10", span: 5, o: "8-10", ap: "HHHH" }
+  - { s: "9-10", o: "6-7", ap: "HHHH" }
+  - { s: "9-10", o: "4-5", ap: "HHHM" }
+  - { s: "9-10", o: "2-3", ap: "HMLL" }
+  - { s: "9-10", o: "1-1", ap: "LLLL" }
+  - { s: "7-8", span: 5, o: "8-10", ap: "HHHH" }
+  - { s: "7-8", o: "6-7", ap: "HHHM" }
+  - { s: "7-8", o: "4-5", ap: "HMMM" }
+  - { s: "7-8", o: "2-3", ap: "MMLL" }
+  - { s: "7-8", o: "1-1", ap: "LLLL" }
+  - { s: "4-6", span: 5, o: "8-10", ap: "HHMM" }
+  - { s: "4-6", o: "6-7", ap: "MMML" }
+  - { s: "4-6", o: "4-5", ap: "MLLL" }
+  - { s: "4-6", o: "2-3", ap: "LLLL" }
+  - { s: "4-6", o: "1-1", ap: "LLLL" }
+  - { s: "2-3", span: 5, o: "8-10", ap: "MMLL" }
+  - { s: "2-3", o: "6-7", ap: "LLLL" }
+  - { s: "2-3", o: "4-5", ap: "LLLL" }
+  - { s: "2-3", o: "2-3", ap: "LLLL" }
+  - { s: "2-3", o: "1-1", ap: "LLLL" }
+  - { s: "1-1", span: 1, o: "1-10", ap: "LLLL" }
+faqs:
+  - q: "How is PFMEA Action Priority determined under AIAG-VDA 2019?"
+    a: "Action Priority is read from a fixed table using Severity, Occurrence, and Detection ratings from 1 to 10. The result is High, Medium, or Low. Nothing is multiplied, and the table gives the most weight to severity, then occurrence, then detection."
+  - q: "Why can two failure modes with the same RPN have different Action Priorities?"
+    a: "RPN multiplies the three ratings, so a severe, less frequent failure can equal a mild, frequent one. Severity 9, occurrence 4, detection 2 and severity 3, occurrence 6, detection 4 both give an RPN of 72, yet the table rates the first High and the second Low."
+  - q: "Why should an LLM not look up Action Priority?"
+    a: "The table is closed and every answer is known, so generating the answer can only add errors. In QualityAgent, spot checks found the model wrong on 66% of these lookups. Moving the table into code (fix_deterministic_fields) brought lookup accuracy to 100%."
+  - q: "Does this tool upload my PFMEA rows?"
+    a: "No. The lookup and the batch audit run in your browser with static JavaScript from this site, and pasted rows or files are never sent to a server. The site uses Google Analytics for page views, which does not receive your PFMEA data."
+---
+<div class="container tools-shell" data-pfmea-app>
+  <header class="tools-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/tools/' | relative_url }}" class="breadcrumb-link">{% include icon.html name="arrow-left" size=14 %} <span>Tools</span></a>
+    </nav>
+    <h1 class="page-title">PFMEA Action Priority Lookup</h1>
+    <p class="page-description">Set Severity, Occurrence, and Detection to read the AIAG-VDA 2019 Action Priority. Paste a batch to find every row where an LLM answered differently from the table.</p>
+  </header>
+
+  <noscript><p class="notice notice--caution">The controls and batch audit need JavaScript. The full table below is readable without it.</p></noscript>
+
+  <section class="tool-panel" aria-label="Single lookup" data-needs-js hidden>
+    <div class="factor-grid">
+      {%- for factor in page.factors %}
+      <fieldset class="factor">
+        <legend class="tools-offscreen">{{ factor.name }}</legend>
+        <div class="factor-head">
+          <label class="tool-label" for="{{ factor.key }}-number">{{ factor.name }} ({{ factor.key | upcase }})</label>
+          <input class="tool-number" id="{{ factor.key }}-number" type="number" min="1" max="10" step="1" inputmode="numeric" value="{{ factor.value }}" aria-describedby="{{ factor.key }}-description" data-{{ factor.key }}-number>
+        </div>
+        <input type="range" min="1" max="10" step="1" value="{{ factor.value }}" aria-label="{{ factor.name }} slider" data-{{ factor.key }}-range>
+        <div class="factor-steps" role="group" aria-label="{{ factor.name }} quick pick">
+          {%- for n in (1..10) %}
+          <button type="button" class="tool-chip" value="{{ n }}" aria-label="{{ factor.name }} {{ n }}" aria-pressed="false" data-step="{{ factor.key }}">{{ n }}</button>
+          {%- endfor %}
+        </div>
+        <p class="factor-description" id="{{ factor.key }}-description" data-{{ factor.key }}-description></p>
+      </fieldset>
+      {%- endfor %}
+    </div>
+    <div class="ap-result" role="status" aria-live="polite" data-result>
+      <div>
+        <p class="tool-label">Action Priority</p>
+        <p class="ap-label" data-ap-label></p>
+      </div>
+      <div>
+        <p data-ap-guidance></p>
+        <p class="tools-small" data-ap-rpn></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools-section" aria-labelledby="table-title">
+    <h2 id="table-title">AIAG-VDA 2019 Action Priority table</h2>
+    <p>The outlined cell is the current lookup. Select any cell to jump to its bands.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Action Priority table">
+      <table class="tool-table matrix-table ap-table">
+        <caption>One result for each Severity, Occurrence, and Detection band, AIAG-VDA FMEA Handbook, 1st Edition (2019).</caption>
+        <thead>
+          <tr>
+            <th scope="col">Severity</th>
+            <th scope="col">Occurrence</th>
+            {%- for d in page.d_bands %}
+            <th scope="col">Detection {{ d | replace: '1-1', '1' }}</th>
+            {%- endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for row in page.ap_rows %}
+          <tr>
+            {%- if row.span %}
+            <th scope="rowgroup" rowspan="{{ row.span }}">{{ row.s | replace: '1-1', '1' }}</th>
+            {%- endif %}
+            {%- assign o_label = row.o -%}
+            {%- if o_label == '1-1' -%}{%- assign o_label = '1' -%}{%- endif %}
+            <th scope="row">{{ o_label }}</th>
+            {%- for d in page.d_bands %}
+            {%- assign ap = row.ap | slice: forloop.index0 -%}
+            {%- if ap == 'H' -%}{%- assign ap_name = 'High' -%}{%- elsif ap == 'M' -%}{%- assign ap_name = 'Medium' -%}{%- else -%}{%- assign ap_name = 'Low' -%}{%- endif %}
+            <td><button type="button" class="ap-cell" data-cell data-ap="{{ ap }}" data-s="{{ row.s }}" data-o="{{ row.o }}" data-d="{{ d }}" aria-pressed="false" disabled>{{ ap_name }}</button></td>
+            {%- endfor %}
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tools-section" aria-labelledby="batch-title" data-needs-js hidden>
+    <h2 id="batch-title">Audit a batch of LLM answers</h2>
+    <p>Paste <code>id,failure_mode,severity,occurrence,detection,llm_ap</code>, or just <code>s,o,d</code>. Every row gets the table answer, and rows with an LLM answer are compared against it.</p>
+    <div class="tool-panel">
+      <div class="tool-row" role="group" aria-label="Example datasets" data-presets></div>
+      <p class="tool-note" data-source-note></p>
+      <label class="tool-label" for="pfmea-input">CSV or TSV rows</label>
+      <textarea class="tool-textarea" id="pfmea-input" data-input spellcheck="false" autocomplete="off"></textarea>
+      <div class="tool-row">
+        <label class="tool-file"><span>Load .csv or .tsv</span><input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" data-file></label>
+        <button type="button" class="tool-chip" data-clear>Clear</button>
+      </div>
+      <p class="tool-status" role="status" aria-live="polite" data-status></p>
+      <ul class="tool-errors" data-errors hidden></ul>
+      <div class="tool-row">
+        <button type="button" class="tool-chip" data-download disabled>Download corrected CSV</button>
+        <button type="button" class="tool-chip" data-copy-csv disabled>Copy corrected CSV</button>
+        <button type="button" class="tool-chip" data-copy-markdown disabled>Copy Markdown audit summary</button>
+      </div>
+    </div>
+    <div data-results hidden>
+      <dl class="kpi-grid" data-kpis></dl>
+      <div class="tool-panel">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Row-by-row audit">
+          <table class="tool-table">
+            <thead><tr><th scope="col">ID</th><th scope="col">Failure mode</th><th scope="col">S</th><th scope="col">O</th><th scope="col">D</th><th scope="col">RPN</th><th scope="col">Table AP</th><th scope="col">LLM AP</th><th scope="col">Result</th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+        <p class="tools-small" data-rows-note></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tools-section" aria-labelledby="code-title">
+    <h2 id="code-title">Put the table in code, outside the prompt</h2>
+    <p>Action Priority has 1,000 possible inputs and one correct answer for each. A model that generates the answer can be wrong while sounding certain, and a dangerous miss looks the same as a correct one. Let the model draft the failure mode and propose ratings for review, then compute the priority:</p>
+    <pre class="tool-code" tabindex="0"><code data-reference-snippet>S_LOWS, O_LOWS, D_LOWS = (9, 7, 4, 2, 1), (8, 6, 4, 2, 1), (7, 5, 2, 1)
+AP_TABLE = (
+    ("HHHH", "HHHH", "HHHM", "HMLL", "LLLL"),  # severity 9-10
+    ("HHHH", "HHHM", "HMMM", "MMLL", "LLLL"),  # severity 7-8
+    ("HHMM", "MMML", "MLLL", "LLLL", "LLLL"),  # severity 4-6
+    ("MMLL", "LLLL", "LLLL", "LLLL", "LLLL"),  # severity 2-3
+    ("LLLL", "LLLL", "LLLL", "LLLL", "LLLL"),  # severity 1
+)
+
+def band(lows, rating):
+    if type(rating) is not int or not 1 &lt;= rating &lt;= 10:
+        raise ValueError(f"rating must be an integer from 1 to 10, got {rating!r}")
+    return next(i for i, low in enumerate(lows) if rating &gt;= low)
+
+def lookup_action_priority(s, o, d):
+    return AP_TABLE[band(S_LOWS, s)][band(O_LOWS, o)][band(D_LOWS, d)]</code></pre>
+    <p>QualityAgent does this in a step called <code>fix_deterministic_fields</code>. It replaced LLM lookups that were wrong 66% of the time and brought lookup accuracy to 100%. See the <a href="{{ '/projects/qualityagent/' | relative_url }}">QualityAgent paper summary</a> and the <a href="{{ '/blog/2026/12/06/why-clean-benchmarks-and-llm-judges-fail/' | relative_url }}">evaluation write-up</a>. For fields that do need judgment, measure the judge first with the <a href="{{ '/tools/llm-judge-kappa/' | relative_url }}">LLM judge kappa calculator</a>.</p>
+    <p class="tools-small">All three batch presets are synthetic. Rating descriptions are short paraphrases, so use the AIAG-VDA handbook for the full criteria. This table covers DFMEA and PFMEA. The handbook's monitoring and system response supplement (FMEA-MSR) uses a different one.</p>
+  </section>
+
+  <section class="tools-section" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <dl class="faq-list">
+      {%- for faq in page.faqs %}
+      <dt>{{ faq.q | escape }}</dt>
+      <dd>{{ faq.a | escape }}</dd>
+      {%- endfor %}
+    </dl>
+  </section>
+</div>
